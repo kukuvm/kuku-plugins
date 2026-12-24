@@ -50,8 +50,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "文件夹映射", "en": "Folder Sync" },
-        "short_label": { "zh-CN": "映射", "en": "Sync" },
+        "label": {
+          "zh-CN": "文件夹映射",
+          "en": "Folder Sync"
+        },
+        "short_label": {
+          "zh-CN": "映射",
+          "en": "Sync"
+        },
         "tooltip": {
           "zh-CN": "配置本地与远程设备的差异文件夹同步",
           "en": "Configure diff folder sync between local and remote devices"
@@ -66,8 +72,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "文件夹映射", "en": "Folder Sync" },
-        "short_label": { "zh-CN": "映射", "en": "Sync" },
+        "label": {
+          "zh-CN": "文件夹映射",
+          "en": "Folder Sync"
+        },
+        "short_label": {
+          "zh-CN": "映射",
+          "en": "Sync"
+        },
         "tooltip": {
           "zh-CN": "打开文件夹映射工作台",
           "en": "Open folder sync workspace"
@@ -153,6 +165,70 @@
         "zh-CN": "保护远程只读镜像目录",
         "en": "Protect Read-only Mirror Targets"
       }
+    }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Map local directories to remote device paths and perform on-demand diff sync in bidirectional, push, pull, or read-only mirror mode.",
+      "zh-CN": "将本地目录映射至远端路径，支持双向、推送、拉取与只读镜像四种按需差异同步模式。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Folder Mapping & Sync in Plugin Center.\n2. Click Folder Sync on a device card or open its workspace tab.\n3. Pick local/remote paths, direction, and exclude patterns, then preview the diff plan before syncing.",
+          "zh-CN": "1. 在插件中心启用文件夹映射与同步。\n2. 在设备卡片或工作台打开映射面板。\n3. 选择本地/远端路径、同步方向与忽略规则，预览差异后再执行同步。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Keep Protect Read-only Mirror Targets enabled to prevent accidental overwrites. Default excludes skip .git, node_modules, .DS_Store, and *.tmp.",
+          "zh-CN": "建议保持“保护只读镜像目标”开启以防误覆盖。默认忽略 .git、node_modules、.DS_Store 与 *.tmp。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with diff planner, exclude rules, and standalone ABI v1.3 UI.",
+            "zh-CN": "官方插件首个正式版本，提供差异规划器、忽略规则与独立 ABI v1.3 界面。"
+          }
+        }
+      ]
     }
   ]
 }

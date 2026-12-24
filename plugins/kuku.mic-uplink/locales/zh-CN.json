@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "麦克风上行与虚拟麦克风",
+  "description": "显式授权的语音上行传输与被控端虚拟麦克风注入",
+  "guide": {
+    "summary": "经显式授权与状态提示后，将主控端麦克风音频上行注入被控端虚拟麦克风，并支持回声抑制。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用麦克风上行插件。\n2. 建立会话后点击工具栏麦克风按钮。\n3. 被控端确认提示后即可通话，随时可一键关闭。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "仅在用户显式开启时采集并发送音频，插件不会本地留存录音。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.toolbar, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供工具栏开关与回声抑制设置。"
+      }
+    ]
+  },
+  "messages": {}
+}

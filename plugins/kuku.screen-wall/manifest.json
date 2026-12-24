@@ -48,8 +48,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "多机屏幕墙", "en": "Screen Wall" },
-        "short_label": { "zh-CN": "屏幕墙", "en": "Wall" },
+        "label": {
+          "zh-CN": "多机屏幕墙",
+          "en": "Screen Wall"
+        },
+        "short_label": {
+          "zh-CN": "屏幕墙",
+          "en": "Wall"
+        },
         "icon": "monitor",
         "action": "open_workspace"
       }
@@ -81,6 +87,70 @@
         "zh-CN": "缩略图刷新间隔 (秒)",
         "en": "Thumbnail Refresh Interval (s)"
       }
+    }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with auto-cycling previews.",
+      "zh-CN": "在可定制的网格电视墙中同时监控多台远程主机画面，支持置顶与轮播预览。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, adjust grid columns, and click any tile to jump into full control.",
+          "zh-CN": "1. 在插件中心启用多屏电视墙插件。\n2. 打开电视墙工作台标签。\n3. 置顶常用设备并调整列数，点击任意画面即可进入全屏控制。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Lowering preview FPS or tile count reduces bandwidth usage when monitoring many hosts simultaneously.",
+          "zh-CN": "同时监控多台主机时，可适当调低预览帧率或列数以节省带宽。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with multi-host grid layout and quick jump.",
+            "zh-CN": "官方插件首个正式版本，提供多主机网格布局与快速切换控制。"
+          }
+        }
+      ]
     }
   ]
 }

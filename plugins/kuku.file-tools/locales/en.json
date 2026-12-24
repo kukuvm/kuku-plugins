@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "File Manager & APK Tools",
+  "description": "Dual-pane file manager, file clipboard sync, scope sandbox, and APK installer",
+  "guide": {
+    "summary": "Transfer files between local and remote devices, sync clipboard items, and install APK packages on Android targets.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable File Manager & APK Tools in Plugin Center.\n2. Open the Files workspace tab to browse both endpoints.\n3. Drag, push, pull, or select an APK file to install on supported Android hosts."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Transfer concurrency and clipboard file sync limits can be tuned inside plugin settings. Only user-selected directories are accessed."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone file manager and APK helper UI."
+      }
+    ]
+  },
+  "messages": {}
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "应用启动器与图标",
+  "description": "列出并一键启动被控 Android 设备的应用，支持桌面快捷方式、WebClip 与 APK 快速安装入口。",
+  "guide": {
+    "summary": "浏览、固定并一键启动远端主机应用，支持图标缓存与快捷启动入口。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用应用启动器。\n2. 打开应用工作台标签或点击设备操作按钮。\n3. 点击任意应用图标即可在目标主机启动。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "图标缓存按需在本地按设备存储。窄带网络下可在插件设置中调整缓存与刷新选项。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供独立 ABI v1.3 界面、应用工作台与图标同步。"
+      }
+    ]
+  },
+  "messages": {}
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "Remote Power & WoL",
+  "description": "LAN Wake-on-LAN magic packets and custom Power Webhook triggers",
+  "guide": {
+    "summary": "Send Wake-on-LAN magic packets, trigger remote reboot/shutdown commands, and configure power webhook alerts.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Remote Power & WoL in Plugin Center.\n2. Open Power Control from a device card action menu.\n3. Enter the target MAC address and subnet broadcast address for Wake-on-LAN."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Remote shutdown and reboot actions execute only after explicit confirmation inside the device dialog."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with Wake-on-LAN and safe power actions UI."
+      }
+    ]
+  },
+  "messages": {}
+}

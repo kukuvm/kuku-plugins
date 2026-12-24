@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "AI MCP Gateway",
+  "description": "Expose local device and terminal controls safely via MCP",
+  "guide": {
+    "summary": "Expose a guarded local MCP gateway so approved AI agents can inspect devices and invoke safe automation tools without SSH.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable AI MCP Gateway on a desktop host.\n2. Configure the listen port (default 17580) and allowed tool scopes in Settings.\n3. Connect your MCP client to the local endpoint with your issued token."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "This plugin only runs on desktop hosts and is disabled by default on mobile and web clients."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone MCP gateway configuration panel."
+      }
+    ]
+  },
+  "messages": {}
+}

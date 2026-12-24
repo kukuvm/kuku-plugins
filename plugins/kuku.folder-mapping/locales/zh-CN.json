@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "文件夹映射与同步",
+  "description": "类似端口映射的跨端目录映射与按需差异同步，支持双向、推送、拉取与只读镜像模式。",
+  "guide": {
+    "summary": "将本地目录映射至远端路径，支持双向、推送、拉取与只读镜像四种按需差异同步模式。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用文件夹映射与同步。\n2. 在设备卡片或工作台打开映射面板。\n3. 选择本地/远端路径、同步方向与忽略规则，预览差异后再执行同步。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "建议保持“保护只读镜像目标”开启以防误覆盖。默认忽略 .git、node_modules、.DS_Store 与 *.tmp。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供差异规划器、忽略规则与独立 ABI v1.3 界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

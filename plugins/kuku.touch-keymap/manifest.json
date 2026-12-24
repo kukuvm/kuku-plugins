@@ -54,11 +54,19 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "触控键位", "en": "Keymap" },
-        "short_label": { "zh-CN": "键位", "en": "Keys" },
+        "label": {
+          "zh-CN": "触控键位",
+          "en": "Keymap"
+        },
+        "short_label": {
+          "zh-CN": "键位",
+          "en": "Keys"
+        },
         "icon": "gamepad",
         "action": "open_drawer",
-        "drawer": { "width": 340 }
+        "drawer": {
+          "width": 340
+        }
       }
     },
     {
@@ -89,6 +97,70 @@
         "zh-CN": "默认透明度 (%)",
         "en": "Default Opacity (%)"
       }
+    }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Overlay customizable virtual touch buttons, joysticks, and swipe pads on mobile screens for game and desktop shortcuts.",
+      "zh-CN": "在移动端画面叠加可自定义虚拟按键、摇杆与划动盘，用于游戏与桌面快捷操作。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Touch Keymap Overlay in Plugin Center.\n2. Start a remote session and toggle the keymap button on the stage toolbar.\n3. Load a built-in preset or edit control positions and import/export share codes.",
+          "zh-CN": "1. 在插件中心启用触控虚拟键位插件。\n2. 进入会话后点击工具栏键位按钮。\n3. 可加载内置预设、拖拽编辑键位或导入导出分享码。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Supports offline kuku-keymap://v1 share codes with ref-counted modifier key arbitration.",
+          "zh-CN": "支持离线 kuku-keymap://v1 分享码与修饰键引用计数仲裁。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with stage overlay, toolbar toggle, and preset editor.",
+            "zh-CN": "官方插件首个正式版本，提供画面浮层、工具栏开关与预设编辑器。"
+          }
+        }
+      ]
     }
   ]
 }

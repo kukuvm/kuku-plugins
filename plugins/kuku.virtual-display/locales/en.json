@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "Virtual Display & Wireless Screen",
+  "description": "Headless virtual display driver (VDD) and wireless second screen",
+  "guide": {
+    "summary": "Create virtual monitors or attach wireless extended displays so headless hosts can render crisp desktop resolutions.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Virtual Display & Wireless Screen in Plugin Center.\n2. Click Virtual Display on a connected host card.\n3. Select desired resolution and refresh rate to add or remove a virtual screen."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Virtual monitor creation depends on host OS driver availability (e.g., Windows IDD or macOS virtual display)."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with resolution presets and wireless screen toggle."
+      }
+    ]
+  },
+  "messages": {}
+}

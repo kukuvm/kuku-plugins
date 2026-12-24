@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "远程电源与唤醒 (WoL)",
+  "description": "局域网 Wake-on-LAN 魔术包与自定义 Webhook 电源开关",
+  "guide": {
+    "summary": "支持远程网络唤醒（WoL）、远程关机/重启及电源事件 Webhook 通知。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用远程开机与电源控制插件。\n2. 从设备卡片操作菜单打开电源控制。\n3. 配置目标 MAC 地址与广播地址即可发送唤醒包。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "关机与重启操作需在弹窗中二次确认后才会下发执行。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供网络唤醒与安全电源操作界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

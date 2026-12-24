@@ -85,5 +85,69 @@
         "en": "Auto-Match HiDPI Resolution"
       }
     }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Create virtual monitors or attach wireless extended displays so headless hosts can render crisp desktop resolutions.",
+      "zh-CN": "为无头主机或扩展场景创建虚拟显示器或连接无线副屏，输出清晰桌面分辨率。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Virtual Display & Wireless Screen in Plugin Center.\n2. Click Virtual Display on a connected host card.\n3. Select desired resolution and refresh rate to add or remove a virtual screen.",
+          "zh-CN": "1. 在插件中心启用虚拟显示器与无线副屏插件。\n2. 在已连接主机卡片点击虚拟显示器。\n3. 选择分辨率与刷新率即可增删虚拟屏幕。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Virtual monitor creation depends on host OS driver availability (e.g., Windows IDD or macOS virtual display).",
+          "zh-CN": "虚拟显示器能力依赖被控端系统驱动（如 Windows IDD 或 macOS 虚拟显示接口）。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with resolution presets and wireless screen toggle.",
+            "zh-CN": "官方插件首个正式版本，提供分辨率预设与无线副屏控制界面。"
+          }
+        }
+      ]
+    }
   ]
 }

@@ -89,5 +89,69 @@
         "en": "Hybrid Codec Policy"
       }
     }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Toggle experimental KuKu-GFX hybrid lossless screen tile encoding alongside H.264/HEVC/AV1 streams for sharp desktop text.",
+      "zh-CN": "在视频流基础上启用实验性 KuKu-GFX 无损分块混合编码，提升桌面文字与代码清晰度。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable KuKu-GFX Hybrid Lab in Plugin Center.\n2. Configure tile compression level and fallback threshold in Settings.\n3. Connect to a compatible host to activate hybrid tile patching.",
+          "zh-CN": "1. 在插件中心启用 KuKu-GFX 混合编码实验室。\n2. 在设置中配置分块压缩级别与熔断阈值。\n3. 连接支持该能力的主机后自动生效。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Built-in circuit breakers automatically fall back to pure video frames if decoding lags or drops occur.",
+          "zh-CN": "内置零黑屏熔断保护，若解码超时或异常将自动回退至纯视频流。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with experimental hybrid tile controls.",
+            "zh-CN": "官方插件首个正式版本，提供实验性混合分块编码控制界面。"
+          }
+        }
+      ]
+    }
   ]
 }

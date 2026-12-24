@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "触控虚拟键位映射",
+  "description": "8 类虚拟按键/摇杆覆盖层、可视化编辑器与预设方案库",
+  "guide": {
+    "summary": "在移动端画面叠加可自定义虚拟按键、摇杆与划动盘，用于游戏与桌面快捷操作。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用触控虚拟键位插件。\n2. 进入会话后点击工具栏键位按钮。\n3. 可加载内置预设、拖拽编辑键位或导入导出分享码。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "支持离线 kuku-keymap://v1 分享码与修饰键引用计数仲裁。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供画面浮层、工具栏开关与预设编辑器。"
+      }
+    ]
+  },
+  "messages": {}
+}

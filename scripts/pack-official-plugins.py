@@ -55,6 +55,16 @@ def validate_manifest(manifest: dict, src: Path) -> list[str]:
         lower = str(perm).strip().lower()
         if any(lower.startswith(pref) for pref in FORBIDDEN_PREFIXES):
             errs.append(f"{src}: forbidden core permission '{perm}'")
+    guide = manifest.get("guide")
+    if not isinstance(guide, dict) or not isinstance(guide.get("summary"), dict) or not str(guide["summary"].get("en", "")).strip():
+        errs.append(f"{src}: guide.summary.en is required")
+    if not isinstance(guide, dict) or not isinstance(guide.get("sections"), list) or not guide["sections"]:
+        errs.append(f"{src}: guide.sections must be a non-empty array")
+    changelog = manifest.get("changelog")
+    if not isinstance(changelog, list) or not changelog:
+        errs.append(f"{src}: changelog must be a non-empty array")
+    elif not any(isinstance(e, dict) and e.get("version") == ver for e in changelog):
+        errs.append(f"{src}: changelog must include an entry for version '{ver}'")
     return errs
 
 
@@ -183,6 +193,11 @@ def main() -> int:
                 "size_bytes": size_bytes,
                 "signed": bool(sig_hex),
                 "signature_hex": sig_hex,
+                "display_name": manifest.get("display_name", {}),
+                "description": manifest.get("description", {}),
+                "i18n": manifest.get("i18n", {"default_locale": "en", "locales_dir": "locales", "supported_locales": ["en"]}),
+                "guide": manifest.get("guide"),
+                "changelog": manifest.get("changelog", []),
             }
         )
 

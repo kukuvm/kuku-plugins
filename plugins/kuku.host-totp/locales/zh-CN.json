@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "主机 TOTP 验证器",
+  "description": "本机离线身份验证器（6 位动态口令）二次连接验证、恢复码与受信任控制端策略",
+  "guide": {
+    "summary": "使用本地 AEAD 加密存储的离线 RFC 6238 动态口令为被控端提供二次连接校验。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在被控端启用主机 TOTP 动态口令插件。\n2. 在设置中绑定验证器 App。\n3. 选择关闭、仅 TOTP 或密码加 TOTP 模式。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "默认可免验已信任主控端，也可开启严格模式要求每次校验。请妥善离线保存恢复码。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供离线本地 AEAD 密钥存储与校验策略配置。"
+      }
+    ]
+  },
+  "messages": {}
+}

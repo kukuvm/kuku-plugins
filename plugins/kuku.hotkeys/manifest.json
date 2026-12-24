@@ -59,5 +59,69 @@
     "老板键",
     "热键"
   ],
-  "settings_schema": []
+  "settings_schema": [],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Customize global shortcuts, boss key hide/show behavior, and remote hotkey pass-through rules.",
+      "zh-CN": "自定义全局快捷键、老板键快速隐藏与远端系统热键透传规则。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Hotkeys & Boss Key in Plugin Center.\n2. Open Settings to assign custom key combos for hiding windows or toggling remote input.\n3. Save to apply immediately across active sessions.",
+          "zh-CN": "1. 在插件中心启用快捷键与老板键插件。\n2. 在设置中自定义老板键及输入切换组合键。\n3. 保存后立即在当前会话生效。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Some OS-reserved shortcuts may require accessibility or input monitoring permission on desktop hosts.",
+          "zh-CN": "部分系统级热键在桌面端可能需要辅助功能或输入监控权限才能拦截。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with standalone hotkeys configuration UI.",
+            "zh-CN": "官方插件首个正式版本，提供独立快捷键与老板键配置界面。"
+          }
+        }
+      ]
+    }
+  ]
 }

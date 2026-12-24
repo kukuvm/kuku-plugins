@@ -51,8 +51,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "应用启动器", "en": "App Launcher" },
-        "short_label": { "zh-CN": "应用", "en": "Apps" },
+        "label": {
+          "zh-CN": "应用启动器",
+          "en": "App Launcher"
+        },
+        "short_label": {
+          "zh-CN": "应用",
+          "en": "Apps"
+        },
         "icon": "layers",
         "action": "open_workspace"
       }
@@ -62,8 +68,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "远程应用", "en": "Remote Apps" },
-        "short_label": { "zh-CN": "应用", "en": "Apps" },
+        "label": {
+          "zh-CN": "远程应用",
+          "en": "Remote Apps"
+        },
+        "short_label": {
+          "zh-CN": "应用",
+          "en": "Apps"
+        },
         "icon": "layers",
         "action": "open_modal"
       }
@@ -103,6 +115,70 @@
         "zh-CN": "显示系统内置应用",
         "en": "Show system apps"
       }
+    }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Browse, pin, and launch applications directly on connected remote hosts with cached icons and quick shortcuts.",
+      "zh-CN": "浏览、固定并一键启动远端主机应用，支持图标缓存与快捷启动入口。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable App Launcher in Plugin Center.\n2. Open the Apps workspace tab or use the device action button.\n3. Click any app tile to launch it on the selected host.",
+          "zh-CN": "1. 在插件中心启用应用启动器。\n2. 打开应用工作台标签或点击设备操作按钮。\n3. 点击任意应用图标即可在目标主机启动。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Icon caches are refreshed automatically on demand and stored locally per device. Disable auto-refresh in plugin settings on slow narrowband links.",
+          "zh-CN": "图标缓存按需在本地按设备存储。窄带网络下可在插件设置中调整缓存与刷新选项。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with standalone ABI v1.3 UI, app launcher workspace, and icon sync.",
+            "zh-CN": "官方插件首个正式版本，提供独立 ABI v1.3 界面、应用工作台与图标同步。"
+          }
+        }
+      ]
     }
   ]
 }

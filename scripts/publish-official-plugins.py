@@ -127,6 +127,18 @@ def main() -> int:
             args.dry_run,
         )
 
+        changelog = item.get("changelog", [])
+        matching_entry = next(
+            (e for e in changelog if isinstance(e, dict) and e.get("version") == ver),
+            None,
+        )
+        manifest_i18n = {
+            "display_name": item.get("display_name", {}),
+            "description": item.get("description", {}),
+            "i18n": item.get("i18n", {}),
+            "guide": item.get("guide"),
+            "changelog": changelog,
+        }
         payload = {
             "pluginId": pid,
             "version": ver,
@@ -135,6 +147,8 @@ def main() -> int:
             "signatureHex": sig.lower(),
             "downloadUrl": f"{cdn_base}/{rel_file}",
             "fileSizeBytes": int(item.get("size_bytes", 0)),
+            "manifestI18nJson": manifest_i18n,
+            "changelogEntry": matching_entry,
         }
         if args.dry_run:
             print(f"[DRY-RUN] POST /api/admin/plugins/official -> {json.dumps(payload)}")

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "端口映射与 SOCKS5",
+  "description": "TCP 本地转发 (-L) 与内网动态 SOCKS5 (-D) 隧道",
+  "guide": {
+    "summary": "基于加密 KuKu 会话建立 TCP 端口映射与本地 SOCKS5 代理隧道，无需暴露公网端口。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用端口映射与 SOCKS5 插件。\n2. 在设备卡片点击端口映射添加转发规则。\n3. 启用规则或开启自动重连即可自动恢复隧道。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "桌面端与移动端支持端口映射，网页端受浏览器限制不支持本地端口监听。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供 TCP/SOCKS5 规则界面与自动重连选项。"
+      }
+    ]
+  },
+  "messages": {}
+}

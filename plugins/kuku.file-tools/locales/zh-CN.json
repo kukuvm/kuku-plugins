@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "高级文件传输与 APK 工具",
+  "description": "双栏文件管理、剪贴板文件同步、目录沙箱与 APK 批量安装",
+  "guide": {
+    "summary": "支持本地与远端设备之间的文件互传、剪贴板文件同步及 Android 设备 APK 安装。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用文件管理与 APK 工具。\n2. 打开文件工作台浏览两端目录。\n3. 支持推送、拉取或选择 APK 安装到受控 Android 设备。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "传输并发数与剪贴板文件同步开关可在插件设置中配置，仅访问用户显式选择的目录。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供独立文件管理与 APK 工具界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

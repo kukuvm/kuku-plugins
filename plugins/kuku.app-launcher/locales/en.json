@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "App Launcher & Icons",
+  "description": "List and launch apps on remote Android devices with desktop shortcuts, WebClip links, and quick APK install entry.",
+  "guide": {
+    "summary": "Browse, pin, and launch applications directly on connected remote hosts with cached icons and quick shortcuts.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable App Launcher in Plugin Center.\n2. Open the Apps workspace tab or use the device action button.\n3. Click any app tile to launch it on the selected host."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Icon caches are refreshed automatically on demand and stored locally per device. Disable auto-refresh in plugin settings on slow narrowband links."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone ABI v1.3 UI, app launcher workspace, and icon sync."
+      }
+    ]
+  },
+  "messages": {}
+}

@@ -102,5 +102,69 @@
         "en": "Show stopped emulator instances"
       }
     }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Discover, inspect, and launch KuKuVM Android virtual machines and compatible emulators directly inside the device list.",
+      "zh-CN": "在设备列表中发现、查看并快速管理 KuKuVM Android 虚拟机及其他兼容模拟器实例。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable KuKuVM & Emulator Support in Plugin Center.\n2. Local and remote emulator groups will appear automatically in your device list.\n3. Use the device action menu to start, stop, or connect to individual VM instances.",
+          "zh-CN": "1. 在插件中心启用 KuKuVM 与模拟器支持插件。\n2. 设备列表中将自动展示虚拟机分组。\n3. 可通过设备操作菜单启停或直连单个实例。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Uses the extensible emulator provider registry so additional emulator integrations can be added cleanly.",
+          "zh-CN": "基于可扩展模拟器 Provider 注册表构建，便于后续接入更多模拟器。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with emulator provider integration UI.",
+            "zh-CN": "官方插件首个正式版本，提供模拟器 Provider 集成管理界面。"
+          }
+        }
+      ]
+    }
   ]
 }

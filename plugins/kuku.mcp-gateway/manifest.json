@@ -71,5 +71,69 @@
         "en": "Listen Port"
       }
     }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Expose a guarded local MCP gateway so approved AI agents can inspect devices and invoke safe automation tools without SSH.",
+      "zh-CN": "提供受控的本地 MCP 网关，允许授权 AI Agent 在免 SSH 情况下安全查询设备与调用自动化工具。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable AI MCP Gateway on a desktop host.\n2. Configure the listen port (default 17580) and allowed tool scopes in Settings.\n3. Connect your MCP client to the local endpoint with your issued token.",
+          "zh-CN": "1. 在桌面端启用 AI MCP 网关。\n2. 在设置中配置监听端口（默认 17580）与工具权限范围。\n3. 使用签发的令牌连接本地 MCP 客户端。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "This plugin only runs on desktop hosts and is disabled by default on mobile and web clients.",
+          "zh-CN": "此插件仅支持桌面端主机运行，移动端与网页端默认不可用。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with standalone MCP gateway configuration panel.",
+            "zh-CN": "官方插件首个正式版本，提供独立 MCP 网关配置面板。"
+          }
+        }
+      ]
+    }
   ]
 }

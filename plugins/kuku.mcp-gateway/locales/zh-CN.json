@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "AI MCP 控制网关",
+  "description": "向本地 AI 工具安全暴露设备与终端 MCP 服务",
+  "guide": {
+    "summary": "提供受控的本地 MCP 网关，允许授权 AI Agent 在免 SSH 情况下安全查询设备与调用自动化工具。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在桌面端启用 AI MCP 网关。\n2. 在设置中配置监听端口（默认 17580）与工具权限范围。\n3. 使用签发的令牌连接本地 MCP 客户端。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "此插件仅支持桌面端主机运行，移动端与网页端默认不可用。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, device.list:read。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供独立 MCP 网关配置面板。"
+      }
+    ]
+  },
+  "messages": {}
+}

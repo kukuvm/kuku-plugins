@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "Microphone Uplink",
+  "description": "Consent-gated microphone audio uplink into a host virtual mic",
+  "guide": {
+    "summary": "Stream controller microphone audio to a host virtual microphone with explicit consent indicators and loopback echo suppression.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Microphone Uplink in Plugin Center.\n2. Start a remote session and click the Mic button on the stage toolbar.\n3. Confirm host consent and speak normally; toggle off anytime to stop capture."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Microphone audio is transmitted only while explicitly toggled on and never recorded by the plugin."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with stage toolbar toggle and echo suppression settings."
+      }
+    ]
+  },
+  "messages": {}
+}

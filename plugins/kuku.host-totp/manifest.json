@@ -62,5 +62,69 @@
     "动态口令",
     "恢复码"
   ],
-  "settings_schema": []
+  "settings_schema": [],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Protect unattended host connections with offline RFC 6238 Authenticator TOTP verification stored locally with AEAD encryption.",
+      "zh-CN": "使用本地 AEAD 加密存储的离线 RFC 6238 动态口令为被控端提供二次连接校验。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Host TOTP Authenticator on the host device.\n2. Open Settings to bind your authenticator app via QR code or secret.\n3. Choose off, totp_only, or password_and_totp verification policy.",
+          "zh-CN": "1. 在被控端启用主机 TOTP 动态口令插件。\n2. 在设置中绑定验证器 App。\n3. 选择关闭、仅 TOTP 或密码加 TOTP 模式。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Trusted controllers can be exempted by default or enforced strictly. Backup recovery codes should be stored offline.",
+          "zh-CN": "默认可免验已信任主控端，也可开启严格模式要求每次校验。请妥善离线保存恢复码。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with offline local AEAD secret storage and mode controls.",
+            "zh-CN": "官方插件首个正式版本，提供离线本地 AEAD 密钥存储与校验策略配置。"
+          }
+        }
+      ]
+    }
+  ]
 }

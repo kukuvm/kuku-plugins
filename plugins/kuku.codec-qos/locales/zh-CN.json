@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "编解码与码率调优",
+  "description": "视频编码器与 GPU 选择、省流模式、LAN/WAN/中继码率上限与高级诊断徽标",
+  "guide": {
+    "summary": "调整视频编码偏好、码率上限、目标帧率、省流模式及 P2P/中继回退策略。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用编解码与码率调优插件。\n2. 在设置中选择首选编码（自动/H.264/HEVC/AV1/VP9）与码率档位。\n3. 策略会在当前或下次会话生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "在 3M/5M 中继或移动热点下建议开启省流模式以降低带宽并保持操作跟手。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供动态平衡 QoS 与 P2P/中继策略调节。"
+      }
+    ]
+  },
+  "messages": {}
+}

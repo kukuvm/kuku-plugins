@@ -48,8 +48,14 @@
       "mode": "entry",
       "entry": "ui/index.html",
       "ui": {
-        "label": { "zh-CN": "电源与唤醒", "en": "Power & WoL" },
-        "short_label": { "zh-CN": "电源", "en": "Power" },
+        "label": {
+          "zh-CN": "电源与唤醒",
+          "en": "Power & WoL"
+        },
+        "short_label": {
+          "zh-CN": "电源",
+          "en": "Power"
+        },
         "icon": "power",
         "action": "open_modal"
       }
@@ -89,6 +95,70 @@
         "zh-CN": "Webhook 签名密钥",
         "en": "Webhook Signing Secret"
       }
+    }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Send Wake-on-LAN magic packets, trigger remote reboot/shutdown commands, and configure power webhook alerts.",
+      "zh-CN": "支持远程网络唤醒（WoL）、远程关机/重启及电源事件 Webhook 通知。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable Remote Power & WoL in Plugin Center.\n2. Open Power Control from a device card action menu.\n3. Enter the target MAC address and subnet broadcast address for Wake-on-LAN.",
+          "zh-CN": "1. 在插件中心启用远程开机与电源控制插件。\n2. 从设备卡片操作菜单打开电源控制。\n3. 配置目标 MAC 地址与广播地址即可发送唤醒包。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Remote shutdown and reboot actions execute only after explicit confirmation inside the device dialog.",
+          "zh-CN": "关机与重启操作需在弹窗中二次确认后才会下发执行。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with Wake-on-LAN and safe power actions UI.",
+            "zh-CN": "官方插件首个正式版本，提供网络唤醒与安全电源操作界面。"
+          }
+        }
+      ]
     }
   ]
 }

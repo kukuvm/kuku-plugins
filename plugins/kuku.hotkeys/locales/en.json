@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "Hotkeys & Boss Key",
+  "description": "Custom remote shortcut bindings and one-key Boss Key (mute audio & hide tray)",
+  "guide": {
+    "summary": "Customize global shortcuts, boss key hide/show behavior, and remote hotkey pass-through rules.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Hotkeys & Boss Key in Plugin Center.\n2. Open Settings to assign custom key combos for hiding windows or toggling remote input.\n3. Save to apply immediately across active sessions."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Some OS-reserved shortcuts may require accessibility or input monitoring permission on desktop hosts."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone hotkeys configuration UI."
+      }
+    ]
+  },
+  "messages": {}
+}

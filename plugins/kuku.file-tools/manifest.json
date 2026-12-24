@@ -89,5 +89,69 @@
         "en": "Open Folder After Receive"
       }
     }
+  ],
+  "i18n": {
+    "default_locale": "en",
+    "locales_dir": "locales",
+    "supported_locales": [
+      "en",
+      "zh-CN"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "en": "Transfer files between local and remote devices, sync clipboard items, and install APK packages on Android targets.",
+      "zh-CN": "支持本地与远端设备之间的文件互传、剪贴板文件同步及 Android 设备 APK 安装。"
+    },
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": {
+          "en": "Quick Start",
+          "zh-CN": "快速开始"
+        },
+        "body": {
+          "en": "1. Enable File Manager & APK Tools in Plugin Center.\n2. Open the Files workspace tab to browse both endpoints.\n3. Drag, push, pull, or select an APK file to install on supported Android hosts.",
+          "zh-CN": "1. 在插件中心启用文件管理与 APK 工具。\n2. 打开文件工作台浏览两端目录。\n3. 支持推送、拉取或选择 APK 安装到受控 Android 设备。"
+        }
+      },
+      {
+        "id": "usage-tips",
+        "title": {
+          "en": "Usage & Configuration",
+          "zh-CN": "使用与配置"
+        },
+        "body": {
+          "en": "Transfer concurrency and clipboard file sync limits can be tuned inside plugin settings. Only user-selected directories are accessed.",
+          "zh-CN": "传输并发数与剪贴板文件同步开关可在插件设置中配置，仅访问用户显式选择的目录。"
+        }
+      },
+      {
+        "id": "permissions",
+        "title": {
+          "en": "Permissions & Security",
+          "zh-CN": "权限与安全"
+        },
+        "body": {
+          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        }
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Initial official plugin release with standalone file manager and APK helper UI.",
+            "zh-CN": "官方插件首个正式版本，提供独立文件管理与 APK 工具界面。"
+          }
+        }
+      ]
+    }
   ]
 }

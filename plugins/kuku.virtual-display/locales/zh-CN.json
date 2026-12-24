@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "虚拟显示器与无线副屏",
+  "description": "无头虚拟屏 VDD 驱动管理与跨设备无线扩展副屏",
+  "guide": {
+    "summary": "为无头主机或扩展场景创建虚拟显示器或连接无线副屏，输出清晰桌面分辨率。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用虚拟显示器与无线副屏插件。\n2. 在已连接主机卡片点击虚拟显示器。\n3. 选择分辨率与刷新率即可增删虚拟屏幕。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "虚拟显示器能力依赖被控端系统驱动（如 Windows IDD 或 macOS 虚拟显示接口）。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供分辨率预设与无线副屏控制界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

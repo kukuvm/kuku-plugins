@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "KuKu-GFX 混合无损实验室",
+  "description": "实验性混合视频 + 无损图块文字锐化引擎开关",
+  "guide": {
+    "summary": "在视频流基础上启用实验性 KuKu-GFX 无损分块混合编码，提升桌面文字与代码清晰度。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用 KuKu-GFX 混合编码实验室。\n2. 在设置中配置分块压缩级别与熔断阈值。\n3. 连接支持该能力的主机后自动生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "内置零黑屏熔断保护，若解码超时或异常将自动回退至纯视频流。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供实验性混合分块编码控制界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

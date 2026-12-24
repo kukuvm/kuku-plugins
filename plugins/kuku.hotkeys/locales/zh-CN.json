@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "快捷键与老板键",
+  "description": "自定义远程控制快捷键映射与一键老板键（静音与隐藏托盘）",
+  "guide": {
+    "summary": "自定义全局快捷键、老板键快速隐藏与远端系统热键透传规则。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用快捷键与老板键插件。\n2. 在设置中自定义老板键及输入切换组合键。\n3. 保存后立即在当前会话生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "部分系统级热键在桌面端可能需要辅助功能或输入监控权限才能拦截。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供独立快捷键与老板键配置界面。"
+      }
+    ]
+  },
+  "messages": {}
+}

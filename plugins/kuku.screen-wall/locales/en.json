@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "Multi-Screen Wall",
+  "description": "Monitor and jump between multiple remote devices in a live grid",
+  "guide": {
+    "summary": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with auto-cycling previews.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, adjust grid columns, and click any tile to jump into full control."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Lowering preview FPS or tile count reduces bandwidth usage when monitoring many hosts simultaneously."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with multi-host grid layout and quick jump."
+      }
+    ]
+  },
+  "messages": {}
+}

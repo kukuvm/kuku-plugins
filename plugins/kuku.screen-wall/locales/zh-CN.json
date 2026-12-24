@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "多机屏幕墙",
+  "description": "在单窗口网格中实时监控并快速切换多台设备",
+  "guide": {
+    "summary": "在可定制的网格电视墙中同时监控多台远程主机画面，支持置顶与轮播预览。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用多屏电视墙插件。\n2. 打开电视墙工作台标签。\n3. 置顶常用设备并调整列数，点击任意画面即可进入全屏控制。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "同时监控多台主机时，可适当调低预览帧率或列数以节省带宽。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供多主机网格布局与快速切换控制。"
+      }
+    ]
+  },
+  "messages": {}
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "KuKuVM & Emulator Support",
+  "description": "Manage KuKuVM instances (start/stop/clone/grouping) via the extensible EmulatorProvider contract designed for future MuMu/LDPlayer/AVD emulator plugins.",
+  "guide": {
+    "summary": "Discover, inspect, and launch KuKuVM Android virtual machines and compatible emulators directly inside the device list.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable KuKuVM & Emulator Support in Plugin Center.\n2. Local and remote emulator groups will appear automatically in your device list.\n3. Use the device action menu to start, stop, or connect to individual VM instances."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Uses the extensible emulator provider registry so additional emulator integrations can be added cleanly."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with emulator provider integration UI."
+      }
+    ]
+  },
+  "messages": {}
+}

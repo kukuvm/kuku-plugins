@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "display_name": "KuKu-GFX Hybrid Lab",
+  "description": "Experimental hybrid video and lossless tile sharpness codec",
+  "guide": {
+    "summary": "Toggle experimental KuKu-GFX hybrid lossless screen tile encoding alongside H.264/HEVC/AV1 streams for sharp desktop text.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable KuKu-GFX Hybrid Lab in Plugin Center.\n2. Configure tile compression level and fallback threshold in Settings.\n3. Connect to a compatible host to activate hybrid tile patching."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Built-in circuit breakers automatically fall back to pure video frames if decoding lags or drops occur."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with experimental hybrid tile controls."
+      }
+    ]
+  },
+  "messages": {}
+}

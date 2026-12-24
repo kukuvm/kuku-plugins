@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "PIV 硬件安全密钥",
+  "description": "YubiKey / PIV 智能卡无密码鉴权与拔卡自动锁定",
+  "guide": {
+    "summary": "支持通过硬件 PIV 智能卡或安全密钥（槽位 9A/9D/9C）进行身份验证与便携版端到端密钥解锁。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在插件中心启用硬件 PIV 安全密钥插件。\n2. 插入兼容 PIV 的安全密钥并打开设置。\n3. 检测槽位后可选择双模或纯硬件解锁策略。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "建议保留备用密钥或口令，避免硬件丢失导致无法解密配置。"
+      },
+      {
+        "id": "permissions",
+        "title": "权限与安全",
+        "body": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方插件首个正式版本，提供硬件 PIV 状态检测与槽位策略界面。"
+      }
+    ]
+  },
+  "messages": {}
+}
