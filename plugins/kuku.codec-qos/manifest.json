@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "kuku.codec-qos",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "controller_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "ios",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "编解码与码率调优",
+    "en": "Codec & Bitrate Tuning"
+  },
+  "description": {
+    "zh-CN": "视频编码器与 GPU 选择、省流模式、LAN/WAN/中继码率上限与高级诊断徽标",
+    "en": "Video codec & GPU picker, Data Saver, LAN/WAN/relay bitrate ceilings, and diagnostics badges"
+  },
+  "category": "display",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "network.policy:read",
+    "network.policy:write",
+    "media.qos:write"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "编解码与码率",
+          "en": "Codec & QoS"
+        },
+        "icon": "sliders"
+      }
+    }
+  ],
+  "search_keywords": [
+    "codec",
+    "gpu",
+    "nvenc",
+    "qos",
+    "bitrate",
+    "data saver",
+    "编码",
+    "显卡",
+    "码率",
+    "省流"
+  ],
+  "settings_schema": [
+    {
+      "key": "show_diagnostics_badges",
+      "type": "boolean",
+      "scope": "controller",
+      "default": false,
+      "label": {
+        "zh-CN": "显示高级诊断徽标",
+        "en": "Show Diagnostics Badges"
+      }
+    }
+  ]
+}

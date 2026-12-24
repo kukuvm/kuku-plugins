@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "kuku.gamepad-vigem",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 3,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "android_full",
+    "ios"
+  ],
+  "display_name": {
+    "zh-CN": "实体手柄透传与虚拟手柄",
+    "en": "Gamepad Passthrough & ViGEm"
+  },
+  "description": {
+    "zh-CN": "跨端手柄采集与 Windows ViGEmBus / Linux uinput 虚拟映射",
+    "en": "Physical gamepad passthrough to Windows ViGEmBus or Linux uinput"
+  },
+  "category": "input",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:stage.toolbar",
+    "onSlot:settings.section",
+    "onExtSchema:ext.plugin.kuku.gamepad-vigem."
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.toolbar",
+    "session.input:inject",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "stage.toolbar",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "手柄透传",
+          "en": "Gamepad Passthrough"
+        },
+        "icon": "gamepad"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "手柄透传",
+          "en": "Gamepad Passthrough"
+        },
+        "icon": "gamepad"
+      }
+    }
+  ],
+  "search_keywords": [
+    "gamepad",
+    "controller",
+    "vigem",
+    "xbox",
+    "ds4",
+    "uinput",
+    "手柄",
+    "震动"
+  ],
+  "settings_schema": [
+    {
+      "key": "target_profile",
+      "type": "select",
+      "scope": "host",
+      "default": "x360",
+      "options": [
+        {
+          "value": "x360",
+          "label": {
+            "zh-CN": "Xbox 360",
+            "en": "Xbox 360"
+          }
+        },
+        {
+          "value": "ds4",
+          "label": {
+            "zh-CN": "DualShock 4",
+            "en": "DualShock 4"
+          }
+        }
+      ],
+      "label": {
+        "zh-CN": "虚拟手柄型号",
+        "en": "Virtual Gamepad Model"
+      }
+    },
+    {
+      "key": "rumble_enabled",
+      "type": "boolean",
+      "scope": "controller",
+      "default": true,
+      "label": {
+        "zh-CN": "启用震动回传",
+        "en": "Enable Rumble Feedback"
+      }
+    }
+  ]
+}

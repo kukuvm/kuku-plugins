@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Remote Power &amp; WoL</title>
+    <style>
+      :root { --kuku-bg: #f8fafc; --kuku-surface: #fff; --kuku-fg: #0f172a; --kuku-muted: #64748b; --kuku-border: #e2e8f0; --kuku-primary: #2563eb; --kuku-primary-fg: #fff; --kuku-danger: #dc2626; --kuku-radius: 8px; --kuku-font: system-ui, sans-serif; }
+      body { margin: 0; padding: 12px; font: 12.5px/1.45 var(--kuku-font); color: var(--kuku-fg); background: var(--kuku-bg); }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      .card { background: var(--kuku-surface); border: 1px solid var(--kuku-border); border-radius: var(--kuku-radius); padding: 10px; margin-bottom: 8px; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      input, select, button { font: inherit; font-size: 12px; padding: 6px 8px; border-radius: var(--kuku-radius); border: 1px solid var(--kuku-border); background: var(--kuku-surface); color: var(--kuku-fg); }
+      input { flex: 1; min-width: 140px; }
+      button { cursor: pointer; }
+      button.primary { background: var(--kuku-primary); color: var(--kuku-primary-fg); border-color: var(--kuku-primary); }
+      button.danger { background: var(--kuku-danger); color: #fff; border-color: var(--kuku-danger); }
+      pre { margin: 0; font-size: 11px; color: var(--kuku-muted); }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Remote Power &amp; WoL</h1>
+    <div class="card row">
+      <select id="device"></select>
+      <input id="broadcast" placeholder="255.255.255.255" />
+      <button id="saveBtn" type="button">Save</button>
+    </div>
+    <div class="card row">
+      <button id="wakeBtn" class="primary" type="button">Send Wake-on-LAN</button>
+      <button id="rebootBtn" type="button">Reboot</button>
+      <button id="shutdownBtn" class="danger" type="button">Shutdown</button>
+    </div>
+    <div class="card"><pre id="log">Ready.</pre></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

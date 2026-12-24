@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "kuku.labs-gfx",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "web"
+  ],
+  "display_name": {
+    "zh-CN": "KuKu-GFX 混合无损实验室",
+    "en": "KuKu-GFX Hybrid Lab"
+  },
+  "description": {
+    "zh-CN": "实验性混合视频 + 无损图块文字锐化引擎开关",
+    "en": "Experimental hybrid video and lossless tile sharpness codec"
+  },
+  "category": "display",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "实验图形",
+          "en": "Labs Graphics"
+        },
+        "icon": "sparkles"
+      }
+    }
+  ],
+  "search_keywords": [
+    "gfx",
+    "tile",
+    "lossless",
+    "lab",
+    "experimental",
+    "无损",
+    "图块",
+    "实验室"
+  ],
+  "settings_schema": [
+    {
+      "key": "hybrid_mode",
+      "type": "select",
+      "scope": "shared",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "zh-CN": "智能混合",
+            "en": "Auto Hybrid"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "zh-CN": "关闭",
+            "en": "Off"
+          }
+        }
+      ],
+      "label": {
+        "zh-CN": "混合编码策略",
+        "en": "Hybrid Codec Policy"
+      }
+    }
+  ]
+}

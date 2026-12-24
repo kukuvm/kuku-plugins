@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "kuku.vm-kukuvm",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "android_controller",
+    "ios",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "KuKuVM 与模拟器支持",
+    "en": "KuKuVM & Emulator Support"
+  },
+  "description": {
+    "zh-CN": "通过可扩展 EmulatorProvider 接口管理 KuKuVM 实例（启停、克隆、多开分组），并为后续 MuMu/雷电/AVD 等模拟器插件提供统一契约。",
+    "en": "Manage KuKuVM instances (start/stop/clone/grouping) via the extensible EmulatorProvider contract designed for future MuMu/LDPlayer/AVD emulator plugins."
+  },
+  "category": "ops",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:device.action",
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "device.list:read",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "device.action",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "KuKuVM",
+          "en": "KuKuVM"
+        },
+        "icon": "cpu"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "KuKuVM",
+          "en": "KuKuVM"
+        },
+        "icon": "cpu"
+      }
+    }
+  ],
+  "search_keywords": [
+    "kukuvm",
+    "vm",
+    "emulator",
+    "android",
+    "qemu",
+    "mumu",
+    "ldplayer",
+    "avd",
+    "模拟器",
+    "虚拟机"
+  ],
+  "settings_schema": [
+    {
+      "key": "auto_expand_vm_groups",
+      "type": "boolean",
+      "scope": "controller",
+      "default": true,
+      "label": {
+        "zh-CN": "自动展开虚拟机主机分组",
+        "en": "Auto-expand VM host groups"
+      }
+    },
+    {
+      "key": "show_stopped_instances",
+      "type": "boolean",
+      "scope": "controller",
+      "default": true,
+      "label": {
+        "zh-CN": "显示已停止的模拟器实例",
+        "en": "Show stopped emulator instances"
+      }
+    }
+  ]
+}

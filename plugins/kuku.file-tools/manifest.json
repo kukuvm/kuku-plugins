@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "kuku.file-tools",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "高级文件传输与 APK 工具",
+    "en": "File Manager & APK Tools"
+  },
+  "description": {
+    "zh-CN": "双栏文件管理、剪贴板文件同步、目录沙箱与 APK 批量安装",
+    "en": "Dual-pane file manager, file clipboard sync, scope sandbox, and APK installer"
+  },
+  "category": "ops",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:nav.workspace",
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.workspace",
+    "clipboard:readwrite",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "nav.workspace",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "文件工具",
+          "en": "File Tools"
+        },
+        "icon": "folder"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "文件工具",
+          "en": "File Tools"
+        },
+        "icon": "folder"
+      }
+    }
+  ],
+  "search_keywords": [
+    "file",
+    "transfer",
+    "apk",
+    "clipboard",
+    "sandbox",
+    "文件",
+    "传输",
+    "沙箱"
+  ],
+  "settings_schema": [
+    {
+      "key": "auto_open_target_dir",
+      "type": "boolean",
+      "scope": "controller",
+      "default": false,
+      "label": {
+        "zh-CN": "接收完成后打开目录",
+        "en": "Open Folder After Receive"
+      }
+    }
+  ]
+}

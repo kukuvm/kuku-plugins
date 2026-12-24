@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "kuku.host-totp",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "host_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "android_agent",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "主机 TOTP 验证器",
+    "en": "Host TOTP Authenticator"
+  },
+  "description": {
+    "zh-CN": "本机离线身份验证器（6 位动态口令）二次连接验证、恢复码与受信任控制端策略",
+    "en": "Offline host-side 6-digit authenticator verification, recovery codes, and trusted-controller policy"
+  },
+  "category": "security",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "主机 TOTP",
+          "en": "Host TOTP"
+        },
+        "icon": "shield"
+      }
+    }
+  ],
+  "search_keywords": [
+    "totp",
+    "authenticator",
+    "2fa",
+    "otp",
+    "recovery",
+    "验证器",
+    "动态口令",
+    "恢复码"
+  ],
+  "settings_schema": []
+}

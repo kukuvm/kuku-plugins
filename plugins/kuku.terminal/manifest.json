@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "kuku.terminal",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 3,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "远程终端与 SSH",
+    "en": "Remote Terminal & SSH"
+  },
+  "description": {
+    "zh-CN": "低延迟交互式远程终端与 SSH 回退连接",
+    "en": "Low-latency interactive remote terminal and SSH fallback"
+  },
+  "category": "ops",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:nav.workspace",
+    "onSlot:device.action",
+    "onSlot:settings.section",
+    "onExtSchema:ext.plugin.kuku.terminal."
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.toolbar",
+    "ui.workspace",
+    "device.list:read",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "nav.workspace",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "远程终端",
+          "en": "Remote Terminal"
+        },
+        "icon": "terminal"
+      }
+    },
+    {
+      "id": "device.action",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "远程终端",
+          "en": "Remote Terminal"
+        },
+        "icon": "terminal"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "远程终端",
+          "en": "Remote Terminal"
+        },
+        "icon": "terminal"
+      }
+    }
+  ],
+  "search_keywords": [
+    "terminal",
+    "shell",
+    "ssh",
+    "pty",
+    "console",
+    "终端",
+    "命令行"
+  ],
+  "settings_schema": [
+    {
+      "key": "font_size",
+      "type": "number",
+      "scope": "controller",
+      "default": 13,
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "label": {
+        "zh-CN": "终端字号",
+        "en": "Font Size"
+      }
+    },
+    {
+      "key": "default_shell",
+      "type": "select",
+      "scope": "host",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "zh-CN": "系统默认",
+            "en": "System Default"
+          }
+        },
+        {
+          "value": "zsh",
+          "label": {
+            "zh-CN": "zsh",
+            "en": "zsh"
+          }
+        },
+        {
+          "value": "bash",
+          "label": {
+            "zh-CN": "bash",
+            "en": "bash"
+          }
+        },
+        {
+          "value": "powershell",
+          "label": {
+            "zh-CN": "PowerShell",
+            "en": "PowerShell"
+          }
+        }
+      ],
+      "label": {
+        "zh-CN": "默认 Shell",
+        "en": "Default Shell"
+      }
+    }
+  ]
+}

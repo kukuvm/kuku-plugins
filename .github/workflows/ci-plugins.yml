@@ -1,0 +1,34 @@
+name: Plugins CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate every official plugin manifest & assets
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifests = sorted(Path("plugins").glob("*/manifest.json"))
+          assert manifests, "no manifests found"
+          for mp in manifests:
+              doc = json.loads(mp.read_text(encoding="utf-8"))
+              assert doc["id"].startswith("kuku."), mp
+              assert (mp.parent / "ui" / "index.html").is_file(), f"missing ui/index.html for {doc['id']}"
+              assert (mp.parent / "ui" / "app.js").is_file(), f"missing ui/app.js for {doc['id']}"
+          print(f"OK: validated {len(manifests)} plugin packages")
+          PY
+      - name: Pack all official .kpk archives
+        run: python3 scripts/pack-official-plugins.py --plugins-dir plugins --out-dir /tmp/kuku-kpk-ci

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "kuku.hotkeys",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "controller_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "快捷键与老板键",
+    "en": "Hotkeys & Boss Key"
+  },
+  "description": {
+    "zh-CN": "自定义远程控制快捷键映射与一键老板键（静音与隐藏托盘）",
+    "en": "Custom remote shortcut bindings and one-key Boss Key (mute audio & hide tray)"
+  },
+  "category": "input",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "快捷键",
+          "en": "Hotkeys"
+        },
+        "icon": "keyboard"
+      }
+    }
+  ],
+  "search_keywords": [
+    "shortcut",
+    "hotkey",
+    "boss key",
+    "tray",
+    "快捷键",
+    "老板键",
+    "热键"
+  ],
+  "settings_schema": []
+}

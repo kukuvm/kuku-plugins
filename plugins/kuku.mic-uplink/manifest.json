@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "kuku.mic-uplink",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 3,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "麦克风上行与虚拟麦克风",
+    "en": "Microphone Uplink"
+  },
+  "description": {
+    "zh-CN": "显式授权的语音上行传输与被控端虚拟麦克风注入",
+    "en": "Consent-gated microphone audio uplink into a host virtual mic"
+  },
+  "category": "input",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:stage.toolbar",
+    "onSlot:settings.section",
+    "onExtSchema:ext.plugin.kuku.mic-uplink."
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.toolbar",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "stage.toolbar",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "麦克风上行",
+          "en": "Mic Uplink"
+        },
+        "icon": "mic"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "麦克风上行",
+          "en": "Mic Uplink"
+        },
+        "icon": "mic"
+      }
+    }
+  ],
+  "search_keywords": [
+    "mic",
+    "microphone",
+    "audio",
+    "uplink",
+    "voice",
+    "麦克风",
+    "语音"
+  ],
+  "settings_schema": [
+    {
+      "key": "echo_suppression",
+      "type": "boolean",
+      "scope": "shared",
+      "default": true,
+      "label": {
+        "zh-CN": "下行环回自激抑制",
+        "en": "Loopback Echo Suppression"
+      }
+    }
+  ]
+}

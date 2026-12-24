@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "kuku.app-launcher",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "dual_peer",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "android_controller",
+    "ios",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "应用启动器与图标",
+    "en": "App Launcher & Icons"
+  },
+  "description": {
+    "zh-CN": "列出并一键启动被控 Android 设备的应用，支持桌面快捷方式、WebClip 与 APK 快速安装入口。",
+    "en": "List and launch apps on remote Android devices with desktop shortcuts, WebClip links, and quick APK install entry."
+  },
+  "category": "ops",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:nav.workspace",
+    "onSlot:device.action",
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.workspace",
+    "device.list:read",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "nav.workspace",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": { "zh-CN": "应用启动器", "en": "App Launcher" },
+        "short_label": { "zh-CN": "应用", "en": "Apps" },
+        "icon": "layers",
+        "action": "open_workspace"
+      }
+    },
+    {
+      "id": "device.action",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": { "zh-CN": "远程应用", "en": "Remote Apps" },
+        "short_label": { "zh-CN": "应用", "en": "Apps" },
+        "icon": "layers",
+        "action": "open_modal"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "custom_panel"
+    }
+  ],
+  "search_keywords": [
+    "apps",
+    "launcher",
+    "icon",
+    "shortcut",
+    "android",
+    "apk",
+    "应用",
+    "启动器"
+  ],
+  "settings_schema": [
+    {
+      "key": "auto_load_on_connect",
+      "type": "boolean",
+      "scope": "controller",
+      "default": false,
+      "label": {
+        "zh-CN": "连接设备后自动拉取应用列表",
+        "en": "Auto-load app list on connect"
+      }
+    },
+    {
+      "key": "show_system_apps",
+      "type": "boolean",
+      "scope": "controller",
+      "default": false,
+      "label": {
+        "zh-CN": "显示系统内置应用",
+        "en": "Show system apps"
+      }
+    }
+  ]
+}

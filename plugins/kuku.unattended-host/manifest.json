@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "kuku.unattended-host",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "host_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "无人值守与防休眠",
+    "en": "Unattended & Keep-Awake"
+  },
+  "description": {
+    "zh-CN": "系统防休眠保活、开机预登录与锁屏前后台守护服务控制",
+    "en": "System keep-awake guard and pre-login / lockscreen background host service controls"
+  },
+  "category": "ops",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "无人值守",
+          "en": "Unattended"
+        },
+        "icon": "clock"
+      }
+    }
+  ],
+  "search_keywords": [
+    "unattended",
+    "keep awake",
+    "sleep",
+    "prelogin",
+    "daemon",
+    "service",
+    "无人值守",
+    "防休眠",
+    "预登录",
+    "锁屏"
+  ],
+  "settings_schema": []
+}

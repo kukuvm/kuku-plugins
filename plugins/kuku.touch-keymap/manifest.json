@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "kuku.touch-keymap",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "controller_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "ios",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "触控虚拟键位映射",
+    "en": "Touch Keymap Overlay"
+  },
+  "description": {
+    "zh-CN": "8 类虚拟按键/摇杆覆盖层、可视化编辑器与预设方案库",
+    "en": "Virtual touch controls, visual editor, and keymap preset packs"
+  },
+  "category": "input",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:stage.overlay",
+    "onSlot:stage.toolbar",
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.toolbar",
+    "session.input:inject",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "stage.overlay",
+      "mode": "entry"
+    },
+    {
+      "id": "stage.toolbar",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": { "zh-CN": "触控键位", "en": "Keymap" },
+        "short_label": { "zh-CN": "键位", "en": "Keys" },
+        "icon": "gamepad",
+        "action": "open_drawer",
+        "drawer": { "width": 340 }
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "schema_auto"
+    }
+  ],
+  "search_keywords": [
+    "keymap",
+    "touch",
+    "joystick",
+    "preset",
+    "macro",
+    "键位",
+    "摇杆",
+    "映射"
+  ],
+  "settings_schema": [
+    {
+      "key": "default_opacity",
+      "type": "number",
+      "scope": "controller",
+      "default": 75,
+      "min": 15,
+      "max": 100,
+      "step": 5,
+      "label": {
+        "zh-CN": "默认透明度 (%)",
+        "en": "Default Opacity (%)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Release Official Plugins
+
+on:
+  push:
+    tags:
+      - "plugins-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pack and Ed25519-sign official .kpk archives
+        env:
+          KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX: ${{ secrets.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX }}
+        run: |
+          python3 scripts/pack-official-plugins.py \
+            --plugins-dir plugins \
+            --out-dir dist-kpk
+      - name: Publish signed artifacts to kuku-cloud (if configured)
+        if: ${{ env.KUKU_ADMIN_TOKEN != '' && env.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX != '' }}
+        env:
+          KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX: ${{ secrets.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX }}
+          KUKU_ADMIN_TOKEN: ${{ secrets.KUKU_ADMIN_TOKEN }}
+          KUKU_CLOUD_URL: ${{ vars.KUKU_CLOUD_URL || 'https://api.kukuvm.com' }}
+          KUKU_PLUGINS_CDN_BASE: ${{ vars.KUKU_PLUGINS_CDN_BASE || 'https://downloads.kukuvm.com' }}
+        run: |
+          python3 scripts/publish-official-plugins.py \
+            --index dist-kpk/catalog-index.json
+      - name: Upload GitHub Release assets on tags
+        if: startsWith(github.ref, 'refs/tags/plugins-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-kpk/catalog-index.json
+            dist-kpk/plugins/**/**/*.kpk

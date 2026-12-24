@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "kuku.screen-wall",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 2,
+  "topology": "controller_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android_full",
+    "web",
+    "store_bundled"
+  ],
+  "display_name": {
+    "zh-CN": "多机屏幕墙",
+    "en": "Multi-Screen Wall"
+  },
+  "description": {
+    "zh-CN": "在单窗口网格中实时监控并快速切换多台设备",
+    "en": "Monitor and jump between multiple remote devices in a live grid"
+  },
+  "category": "display",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:nav.workspace",
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings",
+    "ui.workspace",
+    "device.list:read",
+    "krp.ext:send"
+  ],
+  "slots": [
+    {
+      "id": "nav.workspace",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": { "zh-CN": "多机屏幕墙", "en": "Screen Wall" },
+        "short_label": { "zh-CN": "屏幕墙", "en": "Wall" },
+        "icon": "monitor",
+        "action": "open_workspace"
+      }
+    },
+    {
+      "id": "settings.section",
+      "mode": "schema_auto"
+    }
+  ],
+  "search_keywords": [
+    "wall",
+    "screen wall",
+    "grid",
+    "monitor",
+    "multi",
+    "屏幕墙",
+    "监控"
+  ],
+  "settings_schema": [
+    {
+      "key": "refresh_interval_sec",
+      "type": "number",
+      "scope": "controller",
+      "default": 3,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "label": {
+        "zh-CN": "缩略图刷新间隔 (秒)",
+        "en": "Thumbnail Refresh Interval (s)"
+      }
+    }
+  ]
+}

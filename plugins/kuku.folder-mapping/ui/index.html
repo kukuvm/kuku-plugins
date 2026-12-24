@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folder Mapping</title>
+    <style>
+      :root {
+        --kuku-bg: #f9fafb;
+        --kuku-surface: #ffffff;
+        --kuku-fg: #1f2937;
+        --kuku-muted: #6b7280;
+        --kuku-border: #d1d5db;
+        --kuku-primary: #2563eb;
+        --kuku-primary-fg: #ffffff;
+        --kuku-radius: 6px;
+        --kuku-font: system-ui, sans-serif;
+      }
+      body { font-family: var(--kuku-font); margin: 0; padding: 14px; font-size: 13px; color: var(--kuku-fg); background: var(--kuku-bg); }
+      h1 { font-size: 15px; margin: 0 0 8px; }
+      #status { color: var(--kuku-muted); }
+      .row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+      input, select, button { font-size: 12px; padding: 6px 8px; border-radius: var(--kuku-radius); border: 1px solid var(--kuku-border); background: var(--kuku-surface); color: var(--kuku-fg); }
+      input { flex: 1; min-width: 140px; }
+      button { cursor: pointer; background: var(--kuku-primary); color: var(--kuku-primary-fg); border-color: var(--kuku-primary); }
+      button.ghost { background: var(--kuku-surface); color: var(--kuku-fg); border-color: var(--kuku-border); }
+      pre { background: var(--kuku-surface); color: var(--kuku-fg); border: 1px solid var(--kuku-border); border-radius: var(--kuku-radius); padding: 8px; max-height: 180px; overflow: auto; font-size: 11px; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Folder Mapping (ABI v1.3)</h1>
+    <div id="status" class="row">Connecting to host bridge...</div>
+    <div class="row">
+      <select id="device"></select>
+      <select id="direction">
+        <option value="bidirectional">Bidirectional</option>
+        <option value="local_to_remote">Local -> Remote</option>
+        <option value="remote_to_local">Remote -> Local</option>
+        <option value="readonly_mirror">Read-only Mirror</option>
+      </select>
+    </div>
+    <div class="row">
+      <input id="localPath" placeholder="Local directory path" />
+      <input id="remotePath" placeholder="Remote directory path" />
+    </div>
+    <div class="row">
+      <button id="previewBtn" class="ghost" type="button">Preview Diff</button>
+      <button id="syncBtn" type="button">Sync Now</button>
+      <button id="saveBtn" class="ghost" type="button">Save Defaults</button>
+    </div>
+    <pre id="log">Ready.</pre>
+    <script src="./app.js"></script>
+  </body>
+</html>

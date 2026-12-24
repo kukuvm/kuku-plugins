@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "kuku.piv-security",
+  "version": "1.0.0",
+  "publisher": "kuku-official",
+  "trust_tier": "official",
+  "runtime_tier": 3,
+  "topology": "controller_only",
+  "min_app_semver": "0.1.9",
+  "host_plugin_api": 1,
+  "min_os_version": {
+    "windows": "6.1",
+    "macos": "11.0",
+    "linux_glibc": "2.28"
+  },
+  "supported_platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "display_name": {
+    "zh-CN": "PIV 硬件安全密钥",
+    "en": "Hardware PIV Security Key"
+  },
+  "description": {
+    "zh-CN": "YubiKey / PIV 智能卡无密码鉴权与拔卡自动锁定",
+    "en": "Smart-card PIV authentication and automatic lock on key removal"
+  },
+  "category": "security",
+  "license": "Apache-2.0",
+  "activation_events": [
+    "onSlot:settings.section"
+  ],
+  "permissions": [
+    "storage.local",
+    "ui.settings"
+  ],
+  "slots": [
+    {
+      "id": "settings.section",
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "PIV 安全",
+          "en": "PIV Security"
+        },
+        "icon": "lock"
+      }
+    }
+  ],
+  "search_keywords": [
+    "piv",
+    "yubikey",
+    "smartcard",
+    "hardware",
+    "key",
+    "智能卡",
+    "安全密钥"
+  ],
+  "settings_schema": [
+    {
+      "key": "lock_on_removal",
+      "type": "boolean",
+      "scope": "controller",
+      "default": true,
+      "label": {
+        "zh-CN": "拔卡自动锁定客户端",
+        "en": "Lock Client on Removal"
+      }
+    }
+  ]
+}

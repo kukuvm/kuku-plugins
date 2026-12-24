@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Launcher</title>
+    <style>
+      :root { --kuku-bg: #f8fafc; --kuku-surface: #fff; --kuku-fg: #0f172a; --kuku-muted: #64748b; --kuku-border: #e2e8f0; --kuku-primary: #2563eb; --kuku-primary-fg: #fff; --kuku-radius: 8px; --kuku-font: system-ui, sans-serif; }
+      body { margin: 0; padding: 12px; font: 12.5px/1.45 var(--kuku-font); color: var(--kuku-fg); background: var(--kuku-bg); }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+      input, select, button { font: inherit; font-size: 12px; padding: 6px 8px; border-radius: var(--kuku-radius); border: 1px solid var(--kuku-border); background: var(--kuku-surface); color: var(--kuku-fg); }
+      input { flex: 1; min-width: 160px; }
+      button.primary { background: var(--kuku-primary); color: var(--kuku-primary-fg); border-color: var(--kuku-primary); cursor: pointer; }
+      pre { margin: 0; padding: 8px; border-radius: var(--kuku-radius); border: 1px solid var(--kuku-border); background: var(--kuku-surface); font-size: 11px; color: var(--kuku-muted); }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">App Launcher (ABI v1.3)</h1>
+    <div class="row">
+      <select id="device"></select>
+      <input id="pkg" placeholder="com.example.app" />
+      <button id="launchBtn" class="primary" type="button">Launch Package</button>
+    </div>
+    <pre id="log">Select a remote Android device and enter a package name.</pre>
+    <script src="./app.js"></script>
+  </body>
+</html>

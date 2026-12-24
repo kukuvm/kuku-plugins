@@ -1,0 +1,787 @@
+{
+  "schema_version": 1,
+  "host_plugin_api": 1,
+  "abi_version": "1.3.0",
+  "plugin_count": 19,
+  "profiles": {
+    "minimal": {
+      "channel": "website",
+      "bundled_count": 0,
+      "bundled": []
+    },
+    "store": {
+      "channel": "store",
+      "bundled_count": 14,
+      "bundled": [
+        "kuku.terminal",
+        "kuku.screen-wall",
+        "kuku.file-tools",
+        "kuku.folder-mapping",
+        "kuku.app-launcher",
+        "kuku.vm-kukuvm",
+        "kuku.touch-keymap",
+        "kuku.virtual-display",
+        "kuku.mic-uplink",
+        "kuku.power-control",
+        "kuku.codec-qos",
+        "kuku.unattended-host",
+        "kuku.host-totp",
+        "kuku.hotkeys"
+      ]
+    },
+    "offline-full": {
+      "channel": "offline",
+      "bundled_count": 19,
+      "bundled": [
+        "kuku.terminal",
+        "kuku.port-mapping",
+        "kuku.mcp-gateway",
+        "kuku.screen-wall",
+        "kuku.file-tools",
+        "kuku.folder-mapping",
+        "kuku.app-launcher",
+        "kuku.vm-kukuvm",
+        "kuku.touch-keymap",
+        "kuku.gamepad-vigem",
+        "kuku.virtual-display",
+        "kuku.mic-uplink",
+        "kuku.power-control",
+        "kuku.piv-security",
+        "kuku.labs-gfx",
+        "kuku.codec-qos",
+        "kuku.unattended-host",
+        "kuku.host-totp",
+        "kuku.hotkeys"
+      ]
+    }
+  },
+  "plugins": [
+    {
+      "id": "kuku.app-launcher",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "android_controller",
+        "ios",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "应用启动器与图标",
+        "en": "App Launcher & Icons"
+      },
+      "description": {
+        "zh-CN": "列出并一键启动被控 Android 设备的应用，支持桌面快捷方式、WebClip 与 APK 快速安装入口。",
+        "en": "List and launch apps on remote Android devices with desktop shortcuts, WebClip links, and quick APK install entry."
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.workspace",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "nav.workspace",
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.app-launcher/manifest.json"
+    },
+    {
+      "id": "kuku.codec-qos",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "controller_only",
+      "category": "display",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "ios",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "编解码与码率调优",
+        "en": "Codec & Bitrate Tuning"
+      },
+      "description": {
+        "zh-CN": "视频编码器与 GPU 选择、省流模式、LAN/WAN/中继码率上限与高级诊断徽标",
+        "en": "Video codec & GPU picker, Data Saver, LAN/WAN/relay bitrate ceilings, and diagnostics badges"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "network.policy:read",
+        "network.policy:write",
+        "media.qos:write"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.codec-qos/manifest.json"
+    },
+    {
+      "id": "kuku.file-tools",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "高级文件传输与 APK 工具",
+        "en": "File Manager & APK Tools"
+      },
+      "description": {
+        "zh-CN": "双栏文件管理、剪贴板文件同步、目录沙箱与 APK 批量安装",
+        "en": "Dual-pane file manager, file clipboard sync, scope sandbox, and APK installer"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.workspace",
+        "clipboard:readwrite",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "nav.workspace",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.file-tools/manifest.json"
+    },
+    {
+      "id": "kuku.folder-mapping",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "文件夹映射与同步",
+        "en": "Folder Mapping & Sync"
+      },
+      "description": {
+        "zh-CN": "类似端口映射的跨端目录映射与按需差异同步，支持双向、推送、拉取与只读镜像模式。",
+        "en": "Cross-device folder mapping and on-demand diff sync with bidirectional, push, pull, and read-only mirror modes."
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.workspace",
+        "device.list:read",
+        "fs.scoped:readwrite",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "device.action",
+        "nav.workspace",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.folder-mapping/manifest.json"
+    },
+    {
+      "id": "kuku.gamepad-vigem",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "dual_peer",
+      "category": "input",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "android_full",
+        "ios"
+      ],
+      "store_bundled": false,
+      "display_name": {
+        "zh-CN": "实体手柄透传与虚拟手柄",
+        "en": "Gamepad Passthrough & ViGEm"
+      },
+      "description": {
+        "zh-CN": "跨端手柄采集与 Windows ViGEmBus / Linux uinput 虚拟映射",
+        "en": "Physical gamepad passthrough to Windows ViGEmBus or Linux uinput"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.toolbar",
+        "session.input:inject",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "stage.toolbar",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.gamepad-vigem/manifest.json"
+    },
+    {
+      "id": "kuku.host-totp",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "host_only",
+      "category": "security",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "android_agent",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "主机 TOTP 验证器",
+        "en": "Host TOTP Authenticator"
+      },
+      "description": {
+        "zh-CN": "本机离线身份验证器（6 位动态口令）二次连接验证、恢复码与受信任控制端策略",
+        "en": "Offline host-side 6-digit authenticator verification, recovery codes, and trusted-controller policy"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.host-totp/manifest.json"
+    },
+    {
+      "id": "kuku.hotkeys",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "controller_only",
+      "category": "input",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "快捷键与老板键",
+        "en": "Hotkeys & Boss Key"
+      },
+      "description": {
+        "zh-CN": "自定义远程控制快捷键映射与一键老板键（静音与隐藏托盘）",
+        "en": "Custom remote shortcut bindings and one-key Boss Key (mute audio & hide tray)"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.hotkeys/manifest.json"
+    },
+    {
+      "id": "kuku.labs-gfx",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "display",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web"
+      ],
+      "store_bundled": false,
+      "display_name": {
+        "zh-CN": "KuKu-GFX 混合无损实验室",
+        "en": "KuKu-GFX Hybrid Lab"
+      },
+      "description": {
+        "zh-CN": "实验性混合视频 + 无损图块文字锐化引擎开关",
+        "en": "Experimental hybrid video and lossless tile sharpness codec"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.labs-gfx/manifest.json"
+    },
+    {
+      "id": "kuku.mcp-gateway",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "host_only",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "store_bundled": false,
+      "display_name": {
+        "zh-CN": "AI MCP 控制网关",
+        "en": "AI MCP Gateway"
+      },
+      "description": {
+        "zh-CN": "向本地 AI 工具安全暴露设备与终端 MCP 服务",
+        "en": "Expose local device and terminal controls safely via MCP"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "device.list:read"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.mcp-gateway/manifest.json"
+    },
+    {
+      "id": "kuku.mic-uplink",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "dual_peer",
+      "category": "input",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "麦克风上行与虚拟麦克风",
+        "en": "Microphone Uplink"
+      },
+      "description": {
+        "zh-CN": "显式授权的语音上行传输与被控端虚拟麦克风注入",
+        "en": "Consent-gated microphone audio uplink into a host virtual mic"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.toolbar",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "stage.toolbar",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.mic-uplink/manifest.json"
+    },
+    {
+      "id": "kuku.piv-security",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "controller_only",
+      "category": "security",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "store_bundled": false,
+      "display_name": {
+        "zh-CN": "PIV 硬件安全密钥",
+        "en": "Hardware PIV Security Key"
+      },
+      "description": {
+        "zh-CN": "YubiKey / PIV 智能卡无密码鉴权与拔卡自动锁定",
+        "en": "Smart-card PIV authentication and automatic lock on key removal"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.piv-security/manifest.json"
+    },
+    {
+      "id": "kuku.port-mapping",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full"
+      ],
+      "store_bundled": false,
+      "display_name": {
+        "zh-CN": "端口映射与 SOCKS5",
+        "en": "Port Mapping & SOCKS5"
+      },
+      "description": {
+        "zh-CN": "TCP 本地转发 (-L) 与内网动态 SOCKS5 (-D) 隧道",
+        "en": "TCP port forwarding (-L) and dynamic LAN SOCKS5 (-D) tunnels"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.port-mapping/manifest.json"
+    },
+    {
+      "id": "kuku.power-control",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "ios",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "远程电源与唤醒 (WoL)",
+        "en": "Remote Power & WoL"
+      },
+      "description": {
+        "zh-CN": "局域网 Wake-on-LAN 魔术包与自定义 Webhook 电源开关",
+        "en": "LAN Wake-on-LAN magic packets and custom Power Webhook triggers"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.power-control/manifest.json"
+    },
+    {
+      "id": "kuku.screen-wall",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "controller_only",
+      "category": "display",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "多机屏幕墙",
+        "en": "Multi-Screen Wall"
+      },
+      "description": {
+        "zh-CN": "在单窗口网格中实时监控并快速切换多台设备",
+        "en": "Monitor and jump between multiple remote devices in a live grid"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.workspace",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "nav.workspace",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.screen-wall/manifest.json"
+    },
+    {
+      "id": "kuku.terminal",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "远程终端与 SSH",
+        "en": "Remote Terminal & SSH"
+      },
+      "description": {
+        "zh-CN": "低延迟交互式远程终端与 SSH 回退连接",
+        "en": "Low-latency interactive remote terminal and SSH fallback"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.toolbar",
+        "ui.workspace",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "nav.workspace",
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.terminal/manifest.json"
+    },
+    {
+      "id": "kuku.touch-keymap",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "controller_only",
+      "category": "input",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "ios",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "触控虚拟键位映射",
+        "en": "Touch Keymap Overlay"
+      },
+      "description": {
+        "zh-CN": "8 类虚拟按键/摇杆覆盖层、可视化编辑器与预设方案库",
+        "en": "Virtual touch controls, visual editor, and keymap preset packs"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "ui.toolbar",
+        "session.input:inject",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "stage.overlay",
+        "stage.toolbar",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.touch-keymap/manifest.json"
+    },
+    {
+      "id": "kuku.unattended-host",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "host_only",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "无人值守与防休眠",
+        "en": "Unattended & Keep-Awake"
+      },
+      "description": {
+        "zh-CN": "系统防休眠保活、开机预登录与锁屏前后台守护服务控制",
+        "en": "System keep-awake guard and pre-login / lockscreen background host service controls"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings"
+      ],
+      "slots": [
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.unattended-host/manifest.json"
+    },
+    {
+      "id": "kuku.virtual-display",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 3,
+      "topology": "dual_peer",
+      "category": "display",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "虚拟显示器与无线副屏",
+        "en": "Virtual Display & Wireless Screen"
+      },
+      "description": {
+        "zh-CN": "无头虚拟屏 VDD 驱动管理与跨设备无线扩展副屏",
+        "en": "Headless virtual display driver (VDD) and wireless second screen"
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.virtual-display/manifest.json"
+    },
+    {
+      "id": "kuku.vm-kukuvm",
+      "version": "1.0.0",
+      "publisher": "kuku-official",
+      "trust_tier": "official",
+      "runtime_tier": 2,
+      "topology": "dual_peer",
+      "category": "ops",
+      "license": "Apache-2.0",
+      "host_plugin_api": 1,
+      "supported_platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android_full",
+        "android_controller",
+        "ios",
+        "web",
+        "store_bundled"
+      ],
+      "store_bundled": true,
+      "display_name": {
+        "zh-CN": "KuKuVM 与模拟器支持",
+        "en": "KuKuVM & Emulator Support"
+      },
+      "description": {
+        "zh-CN": "通过可扩展 EmulatorProvider 接口管理 KuKuVM 实例（启停、克隆、多开分组），并为后续 MuMu/雷电/AVD 等模拟器插件提供统一契约。",
+        "en": "Manage KuKuVM instances (start/stop/clone/grouping) via the extensible EmulatorProvider contract designed for future MuMu/LDPlayer/AVD emulator plugins."
+      },
+      "permissions": [
+        "storage.local",
+        "ui.settings",
+        "device.list:read",
+        "krp.ext:send"
+      ],
+      "slots": [
+        "device.action",
+        "settings.section"
+      ],
+      "manifest_path": "plugins/kuku.vm-kukuvm/manifest.json"
+    }
+  ]
+}
