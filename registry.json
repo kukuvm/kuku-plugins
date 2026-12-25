@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_plugin_api": 1,
   "abi_version": "1.6.0",
-  "plugin_count": 19,
+  "plugin_count": 17,
   "profiles": {
     "minimal": {
       "channel": "website",
@@ -11,7 +11,7 @@
     },
     "store": {
       "channel": "store",
-      "bundled_count": 14,
+      "bundled_count": 12,
       "bundled": [
         "kuku.terminal",
         "kuku.screen-wall",
@@ -29,7 +29,7 @@
     },
     "offline-full": {
       "channel": "offline",
-      "bundled_count": 19,
+      "bundled_count": 17,
       "bundled": [
         "kuku.terminal",
         "kuku.port-mapping",

@@ -21,38 +21,101 @@
   var nextSeq = 1;
   var pendingRpc = {};
 
+  var hostReady = false;
+  var bootTimer = null;
+  var bootQueue = [];
+  var lastReportedError = "";
+  var reportedErrorCount = 0;
+  var SLOW_RPC_METHODS = {
+    "fs.pickUploadFiles": 60000,
+    "fs.pushFile": 60000,
+    "fs.pullFile": 60000,
+    "fs.listRemote": 60000,
+    "apps.pickApk": 60000,
+    "apps.installApk": 60000,
+    "portMapping.probeTarget": 60000,
+    "virtualDisplay.launch": 60000,
+    "powerControl.applyHostWolSetup": 60000,
+  };
+
+  function reportPluginError(raw) {
+    try {
+      var message = String((raw && (raw.message || raw)) || "Unhandled plugin error").slice(0, 400);
+      if (!message || message === lastReportedError || reportedErrorCount >= 5) return;
+      lastReportedError = message;
+      reportedErrorCount += 1;
+      window.parent.postMessage({ jsonrpc: "2.0", method: "plugin.error", params: { message: message } }, "*");
+    } catch (_e) {}
+  }
+
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("error", function (ev) {
+      reportPluginError((ev && (ev.error || ev.message)) || "Script error");
+    });
+    window.addEventListener("unhandledrejection", function (ev) {
+      reportPluginError((ev && ev.reason) || "Unhandled promise rejection");
+    });
+  }
+
+  function markHostReady() {
+    if (hostReady) return;
+    hostReady = true;
+    if (bootTimer) {
+      clearInterval(bootTimer);
+      bootTimer = null;
+    }
+    var queued = bootQueue.splice(0, bootQueue.length);
+    for (var qi = 0; qi < queued.length; qi += 1) {
+      var item = queued[qi];
+      if (item && pendingRpc[item.id]) {
+        try { window.parent.postMessage(item.reqMsg, "*"); } catch (_e) {}
+      }
+    }
+  }
+
+  function ensureBootHandshake() {
+    if (hostReady || bootTimer) return;
+    var ping = function () {
+      if (hostReady) {
+        if (bootTimer) { clearInterval(bootTimer); bootTimer = null; }
+        return;
+      }
+      try {
+        window.parent.postMessage({ jsonrpc: "2.0", id: "__boot__", method: "host.info", params: {} }, "*");
+      } catch (_e) {}
+    };
+    ping();
+    bootTimer = setInterval(ping, 150);
+  }
+
   function callRpc(method, params) {
     var id = nextSeq++;
     var reqMsg = { jsonrpc: "2.0", id: id, method: method, params: params || {} };
+    var timeoutMs = SLOW_RPC_METHODS[method] || 15000;
     return new Promise(function (resolve, reject) {
-      var retryTimer = setInterval(function () {
-        if (pendingRpc[id]) {
-          try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
-        } else {
-          clearInterval(retryTimer);
-        }
-      }, 180);
       var timeoutTimer = setTimeout(function () {
-        clearInterval(retryTimer);
         if (pendingRpc[id]) {
           delete pendingRpc[id];
           reject(new Error("rpc timeout: " + method));
         }
-      }, 1500);
+      }, timeoutMs);
       pendingRpc[id] = {
         reqMsg: reqMsg,
         resolve: function (val) {
-          clearInterval(retryTimer);
           clearTimeout(timeoutTimer);
           resolve(val);
         },
         reject: function (err) {
-          clearInterval(retryTimer);
           clearTimeout(timeoutTimer);
           reject(err);
         },
       };
-      try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+      if (hostReady) {
+        try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+      } else {
+        bootQueue.push({ id: id, reqMsg: reqMsg });
+        ensureBootHandshake();
+      }
     });
   }
 
@@ -1263,13 +1326,11 @@
     var msg = ev.data;
     if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
     if (msg.method === "event.host.ready") {
-      var pIds = Object.keys(pendingRpc);
-      for (var pi = 0; pi < pIds.length; pi += 1) {
-        var entry = pendingRpc[pIds[pi]];
-        if (entry && entry.reqMsg) {
-          try { window.parent.postMessage(entry.reqMsg, "*"); } catch (_e) {}
-        }
-      }
+      markHostReady();
+      return;
+    }
+    if (msg.id === "__boot__") {
+      markHostReady();
       return;
     }
     if (msg.method === "event.theme.tokensChanged" || msg.method === "event.theme.changed") { applyTokens(msg.params); return; }
@@ -1278,6 +1339,7 @@
     if (msg.method === "event.storage.changed") { reloadStoredConfig(); return; }
     var slot = pendingRpc[msg.id];
     if (!slot) return;
+    markHostReady();
     delete pendingRpc[msg.id];
     if (msg.error) slot.reject(new Error(msg.error.message || "RPC error"));
     else slot.resolve(msg.result);
