@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.toolbar, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.toolbar, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将麦克风上行与虚拟麦克风升级为独立 v1.1.0 Opus 语音带宽估算与回声抑制设置面板，内置 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,9 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "mic.consentNote": "语音采集仅在会话工具栏显式开启时生效，被控端全程展示状态提示，且绝不本地留存录音。",
+    "mic.echoSuppression": "下行环回自激抑制（防止被控端扬声器回声）",
+    "mic.title": "麦克风上行与虚拟麦克风"
+  }
 }

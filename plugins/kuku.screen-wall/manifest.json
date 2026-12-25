@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "kuku.screen-wall",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "kuku-official",
   "trust_tier": "official",
   "runtime_tier": 2,
@@ -18,6 +18,8 @@
     "macos",
     "linux",
     "android_full",
+    "android_controller",
+    "ios",
     "web",
     "store_bundled"
   ],
@@ -26,8 +28,8 @@
     "en": "Multi-Screen Wall"
   },
   "description": {
-    "zh-CN": "在单窗口网格中实时监控并快速切换多台设备",
-    "en": "Monitor and jump between multiple remote devices in a live grid"
+    "zh-CN": "在单窗口网格中实时监控、分组管理并快速切换多台设备",
+    "en": "Monitor, organize in custom folders, and jump between multiple remote devices in a live grid"
   },
   "category": "display",
   "license": "Apache-2.0",
@@ -40,6 +42,8 @@
     "ui.settings",
     "ui.workspace",
     "device.list:read",
+    "session.lifecycle:read",
+    "session.frame:snapshot",
     "krp.ext:send"
   ],
   "slots": [
@@ -70,8 +74,10 @@
     "screen wall",
     "grid",
     "monitor",
+    "folder",
     "multi",
     "屏幕墙",
+    "文件夹",
     "监控"
   ],
   "settings_schema": [
@@ -94,13 +100,21 @@
     "locales_dir": "locales",
     "supported_locales": [
       "en",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "es",
+      "de",
+      "pt-BR",
+      "ru",
+      "ko",
+      "fr"
     ]
   },
   "guide": {
     "summary": {
-      "en": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with auto-cycling previews.",
-      "zh-CN": "在可定制的网格电视墙中同时监控多台远程主机画面，支持置顶与轮播预览。"
+      "en": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with custom folders, incremental dHash thumbnails, and one-click session jumps.",
+      "zh-CN": "在可定制的网格屏幕墙中同时监控多台远程主机画面，支持自定义文件夹分组、增量缩略图刷新与一键进入远控/终端/文件传输。"
     },
     "sections": [
       {
@@ -110,8 +124,8 @@
           "zh-CN": "快速开始"
         },
         "body": {
-          "en": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, adjust grid columns, and click any tile to jump into full control.",
-          "zh-CN": "1. 在插件中心启用多屏电视墙插件。\n2. 打开电视墙工作台标签。\n3. 置顶常用设备并调整列数，点击任意画面即可进入全屏控制。"
+          "en": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, organize them into custom folders, adjust grid layout, and double-click any live tile to jump into full control.",
+          "zh-CN": "1. 在插件中心启用多机屏幕墙插件。\n2. 打开屏幕墙工作台标签。\n3. 置顶常用设备并创建自定义文件夹分类，调整网格列数，双击任意在线画面即可进入全屏控制。"
         }
       },
       {
@@ -121,8 +135,8 @@
           "zh-CN": "使用与配置"
         },
         "body": {
-          "en": "Lowering preview FPS or tile count reduces bandwidth usage when monitoring many hosts simultaneously.",
-          "zh-CN": "同时监控多台主机时，可适当调低预览帧率或列数以节省带宽。"
+          "en": "The plugin polls changed thumbnails using perceptual dHash diffing with bounded concurrency (4). Lowering refresh cadence or switching to All vs. folder view reduces bandwidth when monitoring many hosts.",
+          "zh-CN": "插件使用 dHash 感知哈希增量刷新缩略图并限制最大并发数（4），降低刷新频率或按文件夹分组查看可显著节省带宽。"
         }
       },
       {
@@ -132,13 +146,26 @@
           "zh-CN": "权限与安全"
         },
         "body": {
-          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+          "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send.\nThis reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP and can be updated independently via .kpk packages.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send。\n本参考插件运行在 KuKu 零同源隔离沙箱与严格 CSP 中，可独立通过 .kpk 插件包更新升级。"
         }
       }
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Extracted full Screen Wall workspace into standalone Tier-2 sandbox plugin (ABI 1.5.0) with custom folders, dHash incremental live thumbnails, batch AMOLED blackout, VM lifecycle controls, fullscreen toggle, and 10-locale translations.",
+            "zh-CN": "将完整屏幕墙工作台完全拆分为独立 Tier-2 隔离沙箱插件（ABI 1.5.0），完整支持自定义文件夹、dHash 增量缩略图、AMOLED 批量熄屏、虚拟机开关机、全屏切换及 10 国语言包。"
+          }
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-24",

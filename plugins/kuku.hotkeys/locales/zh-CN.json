@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将快捷键与老板键插件升级为独立 v1.1.0 组合键预览与快捷键配置启动面板，内置 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,24 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "hk.desc": "一键隐藏所有远控窗口、自动静音远端声音，并支持自定义全部远控画面操作快捷键。",
+    "hk.enableBossKey": "启用一键老板键",
+    "hk.errConflict": "当前热键已被系统或其他软件占用，请重新录制组合键。",
+    "hk.errGeneric": "全局老板键注册失败",
+    "hk.errNeedModifier": "请至少包含 Ctrl / Alt / Shift / Cmd 修饰键",
+    "hk.errUnsupportedKey": "暂不支持该按键组合，请换一个按键",
+    "hk.hideTray": "隐藏窗口时同时隐藏系统托盘图标",
+    "hk.muteAudio": "触发老板键时自动静音远端音频",
+    "hk.openShortcutsBtn": "自定义全部远控画面快捷键 →",
+    "hk.recordIdleHint": "点击右侧热键按钮可直接录制新组合键",
+    "hk.recordingBtn": "请按键…",
+    "hk.recordingHint": "请按下修饰键 + 字母/功能键（按 Esc 取消）…",
+    "hk.shortcutLabel": "老板键触发热键",
+    "hk.statusActive": "已生效",
+    "hk.statusConflict": "热键冲突",
+    "hk.statusOff": "未开启",
+    "hk.testBtn": "测试触发",
+    "hk.title": "快捷键与老板键"
+  }
 }

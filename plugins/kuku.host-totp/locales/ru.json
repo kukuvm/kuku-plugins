@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "locale": "ru",
+  "display_name": "Host TOTP Authenticator",
+  "description": "Offline host-side 6-digit authenticator verification, recovery codes, and trusted-controller policy",
+  "guide": {
+    "summary": "Protect unattended host connections with offline RFC 6238 Authenticator TOTP verification stored locally with AEAD encryption.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Host TOTP Authenticator on the host device.\n2. Open Settings to bind your authenticator app via QR code or secret.\n3. Choose off, totp_only, or password_and_totp verification policy."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Trusted controllers can be exempted by default or enforced strictly. Backup recovery codes should be stored offline."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Host TOTP Authenticator to zero-secret v1.1.0 posture inspector with trusted native setup dialog handoff and 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with offline local AEAD secret storage and mode controls."
+      }
+    ]
+  },
+  "messages": {
+    "ht.manageBtn": "Configure Authenticator & Recovery Codes",
+    "ht.notConfigured": "Not Bound",
+    "ht.title": "Host Offline TOTP 2FA",
+    "ht.zeroSecretNote": "Zero-secret boundary: TOTP seeds and recovery codes stay inside native AEAD storage and never enter the plugin iframe."
+  }
+}

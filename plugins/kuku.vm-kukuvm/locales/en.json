@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "Permissions & Security",
-        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted KuKuVM & EmulatorProvider manager, live VM instance start/stop/connect controls, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,15 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "vm.autoExpand": "Auto-expand VM host groups in device list",
+    "vm.connectBtn": "Connect",
+    "vm.countBadge": "{count} instances",
+    "vm.emptyHint": "Connect to a KuKuVM or compatible emulator host to manage Android virtual machines.",
+    "vm.instancesTitle": "Detected Virtual Machine Instances",
+    "vm.showStopped": "Show stopped emulator instances",
+    "vm.startBtn": "Start VM",
+    "vm.stopBtn": "Stop",
+    "vm.title": "KuKuVM & Emulator Providers"
+  }
 }

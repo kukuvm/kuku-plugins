@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将实体手柄透传与虚拟手柄升级为独立 v1.1.0 沙箱摇杆测试器与虚拟型号配置面板，支持 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,11 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "gp.connectHint": "连接 USB 或蓝牙物理手柄并按下任意按键，即可在此实时测试输入信号。",
+    "gp.detected": "已连接",
+    "gp.rumble": "启用手柄震动回传",
+    "gp.targetProfile": "被控端虚拟手柄型号",
+    "gp.title": "实体手柄透传与虚拟手柄"
+  }
 }

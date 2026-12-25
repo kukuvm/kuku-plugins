@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "KuKu-GFX 混合無損實驗室",
+  "description": "实验性混合视频 + 無損图块文字锐化引擎开关",
+  "guide": {
+    "summary": "在视频流基础上启用实验性 KuKu-GFX 無損分块混合編碼，提升桌面文字与代码清晰度。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用 KuKu-GFX 混合編碼實驗室。\n2. 在設定中配置分块压缩级别与熔断阈值。\n3. 連線支援该能力的主机后自动生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "内置零黑屏熔断保护，若解码超时或异常将自动回退至纯视频流。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, krp.ext:send。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将 KuKu-GFX 混合無損實驗室升级为独立 v1.1.0 無損图块开关与带宽评估面板，内置 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供实验性混合分块編碼控制界面。"
+      }
+    ]
+  },
+  "messages": {
+    "gfx.allowHost": "允许本机作为被控端发送混合無損文字图块流",
+    "gfx.circuitBreakerHint": "内置零黑屏熔断保护：全屏高动态画面或解码超时自动无缝回退纯硬體视频流。",
+    "gfx.modeAuto": "智能混合（视频底流 + 無損文字图块）",
+    "gfx.modeOff": "關閉（纯视频流）",
+    "gfx.policy": "混合無損編碼策略",
+    "gfx.title": "KuKu-GFX 混合無損實驗室"
+  }
+}

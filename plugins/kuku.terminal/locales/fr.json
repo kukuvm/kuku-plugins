@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "fr",
+  "display_name": "Remote Terminal & SSH",
+  "description": "Low-latency interactive remote terminal and SSH fallback",
+  "guide": {
+    "summary": "Open zero-SSH remote PTY shells across Windows, macOS, and Linux hosts with optional SSH fallback and customizable fonts.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Remote Terminal & SSH in Plugin Center.\n2. Open the Terminal workspace tab or click Terminal on any device card.\n3. Configure font size and preferred default shell inside plugin settings."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Runs as a core-compatible Store-bundled plugin using declared session and extension scopes only."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Remote Terminal & SSH plugin to standalone v1.1.0 sandbox launcher & host policy console (ABI 1.6.0) with 10-locale bundles."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with PTY terminal launcher and shell preferences."
+      }
+    ]
+  },
+  "messages": {
+    "tm.allowHost": "Allow incoming remote terminal sessions on this host",
+    "tm.defaultShell": "Preferred Shell",
+    "tm.disabled": "Disabled",
+    "tm.enabled": "Enabled",
+    "tm.fontSize": "Font Size (px)",
+    "tm.noConnected": "Connect to a remote device to open an interactive PTY terminal.",
+    "tm.openBtn": "Open PTY",
+    "tm.quickLaunch": "Connected Terminal Targets",
+    "tm.shellAuto": "System Default",
+    "tm.title": "Remote Terminal & SSH"
+  }
+}

@@ -1,46 +1,350 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 (function () {
-  var seq = 1;
-  var pending = {};
-  function call(method, params) {
-    var id = seq++;
+  "use strict";
+  (function stampSurfaceAttr() {
+    try {
+      var q = new URLSearchParams((window.location && window.location.search) || "");
+      var surfMode = q.get("surface") || "workspace";
+      var th = q.get("theme");
+      if (document.documentElement) {
+        document.documentElement.dataset.kukuSurface = surfMode;
+        if (th === "dark" || th === "light") {
+          document.documentElement.dataset.kukuTheme = th;
+        }
+      }
+    } catch (_e) {}
+  })();
+  var E = globalThis.KuKuTouchKeymapEngine;
+  var SVG_NS = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
+  var nextRpcId = 1;
+  var pendingRpc = {};
+
+  function getSurfaceMode() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var s = q.get("surface");
+      if (s === "settings" || s === "modal" || s === "workspace" || s === "toolbar") return s;
+    } catch (_e) {}
+    return "workspace";
+  }
+
+  function callRpc(method, params) {
+    var id = nextRpcId++;
+    var reqMsg = { jsonrpc: "2.0", id: id, method: method, params: params || {} };
     return new Promise(function (resolve, reject) {
-      pending[id] = { resolve: resolve, reject: reject };
-      window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params || {} }, "*");
+      var retryTimer = setInterval(function () {
+        if (pendingRpc[id]) {
+          try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+        } else {
+          clearInterval(retryTimer);
+        }
+      }, 180);
+      var timeoutTimer = setTimeout(function () {
+        clearInterval(retryTimer);
+        if (pendingRpc[id]) {
+          delete pendingRpc[id];
+          reject(new Error("rpc timeout: " + method));
+        }
+      }, 1500);
+      pendingRpc[id] = {
+        reqMsg: reqMsg,
+        resolve: function (val) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          resolve(val);
+        },
+        reject: function (err) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          reject(err);
+        },
+      };
+      try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
     });
   }
-  function applyTokens(p) {
-    if (!p) return;
-    if (p.theme) document.documentElement.dataset.kukuTheme = p.theme;
-    if (p.tokens) Object.keys(p.tokens).forEach(function (k) { if (k.indexOf("--kuku-") === 0) document.documentElement.style.setProperty(k, String(p.tokens[k])); });
+
+  function applyTokens(payload) {
+    if (!payload) return;
+    if (payload.theme) document.documentElement.dataset.kukuTheme = payload.theme;
+    if (payload.dir) document.documentElement.dir = payload.dir;
+    if (payload.tokens) {
+      var ks = Object.keys(payload.tokens);
+      for (var i = 0; i < ks.length; i += 1) {
+        if (ks[i].indexOf("--kuku-") === 0) {
+          document.documentElement.style.setProperty(ks[i], String(payload.tokens[ks[i]]));
+        }
+      }
+    }
   }
-  function applyLocale(locale) {
-    document.getElementById("title").textContent = String(locale || "").toLowerCase().indexOf("zh") === 0 ? "触控虚拟键位映射 (ABI v1.3)" : "Touch Keymap Overlay (ABI v1.3)";
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
   }
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function iconSvg(kind) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "15");
+    svg.setAttribute("height", "15");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    function add(tag, attrs) {
+      var c = document.createElementNS(SVG_NS, tag);
+      var ks = Object.keys(attrs);
+      for (var i = 0; i < ks.length; i += 1) c.setAttribute(ks[i], String(attrs[ks[i]]));
+      svg.appendChild(c);
+    }
+    if (kind === "folder") {
+      add("path", { d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" });
+    } else if (kind === "file") {
+      add("path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" });
+      add("polyline", { points: "14 2 14 8 20 8" });
+    } else if (kind === "refresh") {
+      add("path", { d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" });
+      add("path", { d: "M3 3v5h5" });
+      add("path", { d: "M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" });
+      add("path", { d: "M16 16h5v5" });
+    } else if (kind === "plus") {
+      add("line", { x1: 12, y1: 5, x2: 12, y2: 19 });
+      add("line", { x1: 5, y1: 12, x2: 19, y2: 12 });
+    } else if (kind === "trash") {
+      add("path", { d: "M3 6h18" });
+      add("path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" });
+      add("path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" });
+    } else if (kind === "upload") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "17 8 12 3 7 8" });
+      add("line", { x1: 12, y1: 3, x2: 12, y2: 15 });
+    } else if (kind === "download") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "7 10 12 15 17 10" });
+      add("line", { x1: 12, y1: 15, x2: 12, y2: 3 });
+    } else if (kind === "play") {
+      add("polygon", { points: "6 3 20 12 6 21 6 3" });
+    } else if (kind === "copy") {
+      add("rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 });
+      add("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" });
+    } else if (kind === "shield") {
+      add("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" });
+    } else if (kind === "terminal") {
+      add("polyline", { points: "4 17 10 11 4 5" });
+      add("line", { x1: 12, y1: 19, x2: 20, y2: 19 });
+    } else if (kind === "power") {
+      add("path", { d: "M18.36 6.64a9 9 0 1 1-12.73 0" });
+      add("line", { x1: 12, y1: 2, x2: 12, y2: 12 });
+    } else {
+      add("rect", { x: 2, y: 3, width: 20, height: 14, rx: 2 });
+      add("line", { x1: 8, y1: 21, x2: 16, y2: 21 });
+      add("line", { x1: 12, y1: 17, x2: 12, y2: 21 });
+    }
+    return svg;
+  }
+
+  function makeSwitch(checked, onToggle, disabled) {
+    var btn = el("button", "kp-switch" + (checked ? " is-on" : ""));
+    btn.type = "button";
+    btn.setAttribute("role", "switch");
+    btn.setAttribute("aria-checked", checked ? "true" : "false");
+    btn.disabled = Boolean(disabled);
+    btn.addEventListener("click", function () {
+      if (!btn.disabled) onToggle(!checked);
+    });
+    return btn;
+  }
+
+  var surface = getSurfaceMode();
+  var appEl = document.getElementById("app");
+  if (surface === "settings") appEl.classList.add("is-settings");
+
+  var state = {
+    messages: {},
+    config: { default_opacity: 75 },
+    km: { presets: [], activeProfileId: null, activeProfileName: "" },
+    shareInput: "",
+  };
+  function t(k) { return (state.messages && state.messages[k]) || k; }
+
+  function syncKm() {
+    return callRpc("keymap.getState", {})
+      .then(function (st) {
+        if (st && typeof st === "object") state.km = Object.assign(state.km, st);
+        render();
+      })
+      .catch(function () {});
+  }
+
+  function render() {
+    clearEl(appEl);
+    var body = el("div", "kp-body");
+    var card = el("div", "kp-card");
+    var head = el("div", "kp-card-row");
+    head.appendChild(el("div", "kp-title", t("km.title")));
+    if (state.km.activeProfileId) {
+      var offB = el("button", "kp-btn is-sm is-danger", t("km.disableBtn"));
+      offB.addEventListener("click", function () {
+        callRpc("keymap.disableActive", {}).then(function () { return syncKm(); });
+      });
+      head.appendChild(offB);
+    }
+    card.appendChild(head);
+
+    var opRow = el("div", "kp-card-row");
+    opRow.appendChild(el("span", "", t("km.opacity") + ": " + E.clampOpacity(state.config.default_opacity) + "%"));
+    var opIn = el("input");
+    opIn.type = "range";
+    opIn.min = "15";
+    opIn.max = "100";
+    opIn.step = "5";
+    opIn.value = String(E.clampOpacity(state.config.default_opacity));
+    opIn.addEventListener("change", function (ev) {
+      var v = E.clampOpacity(ev.target.value);
+      state.config.default_opacity = v;
+      render();
+      callRpc("config.set", { default_opacity: v }).catch(function () {});
+    });
+    opRow.appendChild(opIn);
+    card.appendChild(opRow);
+
+    var presets = Array.isArray(state.km.presets) ? state.km.presets : [];
+    if (presets.length) {
+      var pWrap = el("div", "kp-topbar-left");
+      presets.forEach(function (pr) {
+        var pid = pr.id || pr.preset_id;
+        var active = state.km.activeProfileId === pid;
+        var pb = el("button", "kp-btn is-sm" + (active ? " is-active" : ""), pr.name || pr.title || pid);
+        pb.addEventListener("click", function () {
+          callRpc("keymap.activatePreset", { presetId: pid }).then(function () { return syncKm(); });
+        });
+        pWrap.appendChild(pb);
+      });
+      card.appendChild(pWrap);
+    }
+
+    var shRow = el("div", "kp-topbar-left");
+    var shIn = el("input", "kp-input");
+    shIn.style.flex = "1";
+    shIn.placeholder = E.SHARE_PREFIX + "...";
+    shIn.value = state.shareInput;
+    shIn.addEventListener("input", function (ev) { state.shareInput = ev.target.value; });
+    shRow.appendChild(shIn);
+
+    var impB = el("button", "kp-btn is-sm is-primary", t("km.importBtn"));
+    impB.addEventListener("click", function () {
+      if (!E.isValidShareCode(state.shareInput)) {
+        callRpc("ui.toast", { message: t("km.invalidCode") });
+        return;
+      }
+      callRpc("keymap.importShareCode", { code: state.shareInput.trim() }).then(function () {
+        state.shareInput = "";
+        syncKm();
+      });
+    });
+    shRow.appendChild(impB);
+
+    var expB = el("button", "kp-btn is-sm", t("km.exportBtn"));
+    expB.disabled = !state.km.activeProfileId;
+    expB.addEventListener("click", function () {
+      callRpc("keymap.exportShareCode", {}).then(function (r) {
+        if (r && r.code) {
+          callRpc("hostControl.copyText", { text: r.code });
+          callRpc("ui.toast", { message: t("km.exported") });
+        }
+      });
+    });
+    shRow.appendChild(expB);
+    card.appendChild(shRow);
+    body.appendChild(card);
+    appEl.appendChild(body);
+  }
+
   window.addEventListener("message", function (ev) {
-    var m = ev.data;
-    if (!m || m.jsonrpc !== "2.0") return;
-    if (m.method === "event.theme.tokensChanged") { applyTokens(m.params); return; }
-    if (m.method === "event.locale.changed") { applyLocale(m.params && m.params.locale); return; }
-    var slot = pending[m.id];
-    if (!slot) return;
-    delete pending[m.id];
-    if (m.error) slot.reject(new Error(m.error.message || "RPC error"));
-    else slot.resolve(m.result);
+    var msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.method === "event.host.ready") {
+      var pIds = Object.keys(pendingRpc);
+      for (var pi = 0; pi < pIds.length; pi += 1) {
+        var entry = pendingRpc[pIds[pi]];
+        if (entry && entry.reqMsg) {
+          try { window.parent.postMessage(entry.reqMsg, "*"); } catch (_e) {}
+        }
+      }
+      return;
+    }
+    if (msg.id !== undefined && msg.id !== null && pendingRpc[msg.id]) {
+      var p = pendingRpc[msg.id]; delete pendingRpc[msg.id];
+      if (msg.error) p.reject(new Error(msg.error.message)); else p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "event.theme.tokensChanged" || msg.method === "event.theme.changed") applyTokens(msg.params);
+    else if (msg.method === "event.workspace.changed") syncKm();
   });
-  var op = document.getElementById("opacity");
-  var opVal = document.getElementById("opVal");
-  op.addEventListener("input", function () { opVal.textContent = op.value + "%"; });
-  document.getElementById("saveBtn").addEventListener("click", function () {
-    var val = Number(op.value || 75);
-    var preset = document.getElementById("preset").value;
-    call("config.set", { patch: { default_opacity: val } })
-      .then(function () { return call("ext.send", { schema: "ext.plugin.kuku.touch-keymap.preset", payload: { preset: preset, opacity: val } }); })
-      .then(function () { document.getElementById("log").textContent = "Applied " + preset + " @ " + val + "%"; })
-      .catch(function (e) { document.getElementById("log").textContent = e.message; });
+
+  Promise.all([
+    callRpc("ui.getDesignTokens", {}).catch(function () { return null; }),
+    callRpc("i18n.getBundle", {}).catch(function () { return null; }),
+    callRpc("config.get", {}).catch(function () { return {}; }),
+    callRpc("keymap.getState", {}).catch(function () { return {}; }),
+  ]).then(function (res) {
+    if (res[0]) applyTokens(res[0]);
+    if (res[1] && res[1].messages) state.messages = res[1].messages;
+    if (res[2]) state.config = Object.assign(state.config, res[2]);
+    if (res[3]) state.km = Object.assign(state.km, res[3]);
+    render();
   });
-  call("ui.getDesignTokens").then(applyTokens).catch(function () {});
-  call("host.info").then(function (info) { applyLocale(info.locale); }).catch(function () {});
-  call("config.get").then(function (cfg) {
-    if (cfg && cfg.default_opacity) { op.value = String(cfg.default_opacity); opVal.textContent = op.value + "%"; }
-  }).catch(function () {});
+
+
+  (function initSurfaceLifecycle() {
+    try {
+      var qs = (window.location && window.location.search) ? String(window.location.search) : "";
+      var isSettings = qs.indexOf("surface=settings") >= 0;
+      if (isSettings && document.documentElement) {
+        document.documentElement.dataset.kukuSurface = "settings";
+      }
+      var readySent = false;
+      var lastH = 0;
+      var report = function () {
+        var rootNode = document.getElementById("app") || document.body;
+        if (!rootNode) return;
+        if (!readySent && rootNode.childNodes && rootNode.childNodes.length > 0) {
+          readySent = true;
+          try {
+            window.parent.postMessage({ jsonrpc: "2.0", id: "ready", method: "ui.ready", params: {} }, "*");
+          } catch (_e) {}
+        }
+        if (isSettings) {
+          var h = Math.ceil(rootNode.scrollHeight || rootNode.offsetHeight || 0);
+          if (h > 40 && Math.abs(h - lastH) >= 2) {
+            lastH = h;
+            try {
+              window.parent.postMessage(
+                { jsonrpc: "2.0", method: "ui.reportHeight", params: { height: h + 4 } },
+                "*"
+              );
+            } catch (_e) {}
+          }
+        }
+      };
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(report);
+        var target = document.getElementById("app") || document.body;
+        if (target) ro.observe(target);
+      }
+      if (typeof MutationObserver === "function" && document.body) {
+        var mo = new MutationObserver(report);
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true });
+      }
+      setTimeout(report, 20);
+      setTimeout(report, 140);
+    } catch (_err) {}
+  })();
 })();

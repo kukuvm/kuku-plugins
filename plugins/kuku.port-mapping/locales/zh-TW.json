@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "連接埠映射与 SOCKS5",
+  "description": "TCP 本機轉發 (-L) 与内网动态 SOCKS5 (-D) 隧道",
+  "guide": {
+    "summary": "基于加密 KuKu 会话建立 TCP 連接埠映射与本機 SOCKS5 代理隧道，无需暴露公网連接埠。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用連接埠映射与 SOCKS5 外掛。\n2. 在裝置卡片点击連接埠映射新增轉發規則。\n3. 启用規則或開啟自动重连即可自动恢复隧道。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "桌面端与移动端支援連接埠映射，网页端受浏览器限制不支援本機連接埠監聽。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整 TCP 与 SOCKS5 連接埠映射控制台、9 类服务預設模板、目标探测、空闲連接埠分配、临时隧道管理及 10 国语言包完全拆分为独立 隔離沙箱外掛（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供 TCP/SOCKS5 規則界面与自动重连选项。"
+      }
+    ]
+  },
+  "messages": {
+    "pm.allowHost": "允许远端通过本机建立連接埠映射隧道",
+    "pm.autoReconnect": "断线重连后自动恢复隧道",
+    "pm.cancel": "取消",
+    "pm.closeBtn": "關閉",
+    "pm.connectTunnel": "建立隧道連線",
+    "pm.connecting": "連線中...",
+    "pm.copied": "已複製本機監聽地址",
+    "pm.editBtn": "編輯",
+    "pm.emptyRules": "目前裝置暂无連接埠映射規則。",
+    "pm.ephemeralTitle": "活动临时隧道",
+    "pm.freePort": "随机空闲連接埠",
+    "pm.invalidField": "请检查输入字段：{field}",
+    "pm.localPortPlaceholder": "本機監聽連接埠",
+    "pm.namePlaceholder": "規則名称",
+    "pm.newRule": "新建轉發規則",
+    "pm.noDevices": "暂无支援連接埠映射的裝置",
+    "pm.openBtn": "打开連接埠轉發管理器",
+    "pm.openWeb": "浏览器打开",
+    "pm.probeBtn": "连通性探测",
+    "pm.save": "儲存規則",
+    "pm.targetPortPlaceholder": "远端目标連接埠",
+    "pm.title": "連接埠映射与 SOCKS5",
+    "pm.webUnsupported": "网页端受浏览器沙箱限制无法監聽本機連接埠，请使用桌面或移动客户端。"
+  }
+}

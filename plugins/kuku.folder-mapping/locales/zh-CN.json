@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整文件夹映射差异规划器、Glob 忽略引擎、四模式同步执行器及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,29 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "fm.addBtn": "添加文件夹映射",
+    "fm.addRuleTitle": "新建文件夹映射规则",
+    "fm.dirBidir": "双向同步（本地 ⇄ 远端）",
+    "fm.dirPull": "拉取（远端 → 本地）",
+    "fm.dirPush": "推送（本地 → 远端）",
+    "fm.dirReadonly": "只读镜像（远端 → 本地）",
+    "fm.emptyRules": "暂未配置任何文件夹映射规则。",
+    "fm.localPathPlaceholder": "本地目录路径...",
+    "fm.noConnectedHost": "请先连接一台远端设备",
+    "fm.openBtn": "打开文件夹映射",
+    "fm.pathsRequired": "请填写完整的本地与远端目录路径。",
+    "fm.planSummary": "差异预览：↑ 上传 {up} · ↓ 下载 {down} · = 跳过 {skip} · 忽略 {excl}",
+    "fm.previewBtn": "预览差异",
+    "fm.readonlyGuard": "保护只读镜像目标目录",
+    "fm.remotePathPlaceholder": "远端目录路径...",
+    "fm.resolveBtn": "默认目录",
+    "fm.ruleCount": "{count} 条规则",
+    "fm.ruleNamePlaceholder": "规则备注名称（可选）",
+    "fm.subtitle": "跨设备目录映射与按需差异同步，支持 Glob 忽略规则。",
+    "fm.syncDone": "文件夹同步完成（{summary}）",
+    "fm.syncNow": "立即同步",
+    "fm.syncing": "同步中...",
+    "fm.title": "文件夹映射与同步"
+  }
 }

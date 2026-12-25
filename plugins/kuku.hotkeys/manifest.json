@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "kuku.hotkeys",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "kuku-official",
   "trust_tier": "official",
   "runtime_tier": 2,
@@ -65,7 +65,15 @@
     "locales_dir": "locales",
     "supported_locales": [
       "en",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "es",
+      "de",
+      "pt-BR",
+      "ru",
+      "ko",
+      "fr"
     ]
   },
   "guide": {
@@ -103,13 +111,26 @@
           "zh-CN": "权限与安全"
         },
         "body": {
-          "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-          "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+          "en": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+          "zh-CN": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
         }
       }
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Upgraded Hotkeys & Boss Key plugin to standalone v1.1.0 chord inspector & shortcut settings launcher with 10-locale bundles (ABI 1.6.0).",
+            "zh-CN": "将快捷键与老板键插件升级为独立 v1.1.0 组合键预览与快捷键配置启动面板，内置 10 国语言包（ABI 1.6.0）。"
+          }
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-24",

@@ -1,186 +1,358 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 (function () {
-  var META = {"id": "kuku.terminal", "titleZh": "远程终端与 SSH", "titleEn": "Remote Terminal & SSH", "descZh": "低延迟交互式远程终端与 SSH 回退连接", "descEn": "Low-latency interactive remote terminal and SSH fallback", "hasDevices": true, "hasExt": true, "extSchema": "terminal.action", "schema": [{"key": "font_size", "type": "number", "scope": "controller", "default": 13, "min": 10, "max": 24, "step": 1, "label": {"zh-CN": "终端字号", "en": "Font Size"}}, {"key": "default_shell", "type": "select", "scope": "host", "default": "auto", "options": [{"value": "auto", "label": {"zh-CN": "系统默认", "en": "System Default"}}, {"value": "zsh", "label": {"zh-CN": "zsh", "en": "zsh"}}, {"value": "bash", "label": {"zh-CN": "bash", "en": "bash"}}, {"value": "powershell", "label": {"zh-CN": "PowerShell", "en": "PowerShell"}}], "label": {"zh-CN": "默认 Shell", "en": "Default Shell"}}]};
-  var seq = 1;
-  var pending = {};
-  var isZh = false;
+  "use strict";
+  (function stampSurfaceAttr() {
+    try {
+      var q = new URLSearchParams((window.location && window.location.search) || "");
+      var surfMode = q.get("surface") || "workspace";
+      var th = q.get("theme");
+      if (document.documentElement) {
+        document.documentElement.dataset.kukuSurface = surfMode;
+        if (th === "dark" || th === "light") {
+          document.documentElement.dataset.kukuTheme = th;
+        }
+      }
+    } catch (_e) {}
+  })();
+  var E = globalThis.KuKuTerminalEngine;
+  var SVG_NS = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
+  var nextRpcId = 1;
+  var pendingRpc = {};
 
-  function call(method, params) {
-    var id = seq++;
+  function getSurfaceMode() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var s = q.get("surface");
+      if (s === "settings" || s === "modal" || s === "workspace" || s === "toolbar") return s;
+    } catch (_e) {}
+    return "workspace";
+  }
+
+  function callRpc(method, params) {
+    var id = nextRpcId++;
+    var reqMsg = { jsonrpc: "2.0", id: id, method: method, params: params || {} };
     return new Promise(function (resolve, reject) {
-      pending[id] = { resolve: resolve, reject: reject };
-      window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params || {} }, "*");
+      var retryTimer = setInterval(function () {
+        if (pendingRpc[id]) {
+          try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+        } else {
+          clearInterval(retryTimer);
+        }
+      }, 180);
+      var timeoutTimer = setTimeout(function () {
+        clearInterval(retryTimer);
+        if (pendingRpc[id]) {
+          delete pendingRpc[id];
+          reject(new Error("rpc timeout: " + method));
+        }
+      }, 1500);
+      pendingRpc[id] = {
+        reqMsg: reqMsg,
+        resolve: function (val) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          resolve(val);
+        },
+        reject: function (err) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          reject(err);
+        },
+      };
+      try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
     });
   }
 
-  function setLog(txt) {
-    var el = document.getElementById("log");
-    if (el) el.textContent = String(txt);
-  }
-
-  function applyTokens(p) {
-    if (!p) return;
-    if (p.theme) document.documentElement.dataset.kukuTheme = p.theme;
-    if (p.dir) document.documentElement.dir = p.dir;
-    if (p.tokens) {
-      Object.keys(p.tokens).forEach(function (k) {
-        if (k.indexOf("--kuku-") === 0) document.documentElement.style.setProperty(k, String(p.tokens[k]));
-      });
+  function applyTokens(payload) {
+    if (!payload) return;
+    if (payload.theme) document.documentElement.dataset.kukuTheme = payload.theme;
+    if (payload.dir) document.documentElement.dir = payload.dir;
+    if (payload.tokens) {
+      var ks = Object.keys(payload.tokens);
+      for (var i = 0; i < ks.length; i += 1) {
+        if (ks[i].indexOf("--kuku-") === 0) {
+          document.documentElement.style.setProperty(ks[i], String(payload.tokens[ks[i]]));
+        }
+      }
     }
   }
 
-  function renderConfigForm(cfg) {
-    var card = document.getElementById("cfgCard");
-    if (!card) return;
-    while (card.firstChild) card.removeChild(card.firstChild);
-    if (!META.schema || META.schema.length === 0) {
-      var empty = document.createElement("pre");
-      empty.textContent = isZh
-        ? "此模块由宿主原生设置管理，点击下方按钮可同步状态。"
-        : "Managed by host native settings. Configuration is synced automatically.";
-      card.appendChild(empty);
-      return;
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function iconSvg(kind) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "15");
+    svg.setAttribute("height", "15");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    function add(tag, attrs) {
+      var c = document.createElementNS(SVG_NS, tag);
+      var ks = Object.keys(attrs);
+      for (var i = 0; i < ks.length; i += 1) c.setAttribute(ks[i], String(attrs[ks[i]]));
+      svg.appendChild(c);
     }
-    var inputs = {};
-    META.schema.forEach(function (field) {
-      var row = document.createElement("div");
-      row.className = "row";
-      var lbl = document.createElement("label");
-      var labelObj = field.label || {};
-      lbl.textContent = (isZh ? labelObj["zh-CN"] : labelObj.en) || field.key;
-      row.appendChild(lbl);
-      var val = cfg && cfg[field.key] !== undefined ? cfg[field.key] : field.default;
-      var ctrl;
-      if (field.type === "boolean") {
-        ctrl = document.createElement("input");
-        ctrl.type = "checkbox";
-        ctrl.checked = Boolean(val);
-      } else if (field.type === "select") {
-        ctrl = document.createElement("select");
-        (field.options || []).forEach(function (opt) {
-          var o = document.createElement("option");
-          o.value = opt.value;
-          o.textContent = (isZh ? (opt.label && opt.label["zh-CN"]) : (opt.label && opt.label.en)) || opt.value;
-          ctrl.appendChild(o);
+    if (kind === "folder") {
+      add("path", { d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" });
+    } else if (kind === "file") {
+      add("path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" });
+      add("polyline", { points: "14 2 14 8 20 8" });
+    } else if (kind === "refresh") {
+      add("path", { d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" });
+      add("path", { d: "M3 3v5h5" });
+      add("path", { d: "M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" });
+      add("path", { d: "M16 16h5v5" });
+    } else if (kind === "plus") {
+      add("line", { x1: 12, y1: 5, x2: 12, y2: 19 });
+      add("line", { x1: 5, y1: 12, x2: 19, y2: 12 });
+    } else if (kind === "trash") {
+      add("path", { d: "M3 6h18" });
+      add("path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" });
+      add("path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" });
+    } else if (kind === "upload") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "17 8 12 3 7 8" });
+      add("line", { x1: 12, y1: 3, x2: 12, y2: 15 });
+    } else if (kind === "download") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "7 10 12 15 17 10" });
+      add("line", { x1: 12, y1: 15, x2: 12, y2: 3 });
+    } else if (kind === "play") {
+      add("polygon", { points: "6 3 20 12 6 21 6 3" });
+    } else if (kind === "copy") {
+      add("rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 });
+      add("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" });
+    } else if (kind === "shield") {
+      add("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" });
+    } else if (kind === "terminal") {
+      add("polyline", { points: "4 17 10 11 4 5" });
+      add("line", { x1: 12, y1: 19, x2: 20, y2: 19 });
+    } else if (kind === "power") {
+      add("path", { d: "M18.36 6.64a9 9 0 1 1-12.73 0" });
+      add("line", { x1: 12, y1: 2, x2: 12, y2: 12 });
+    } else {
+      add("rect", { x: 2, y: 3, width: 20, height: 14, rx: 2 });
+      add("line", { x1: 8, y1: 21, x2: 16, y2: 21 });
+      add("line", { x1: 12, y1: 17, x2: 12, y2: 21 });
+    }
+    return svg;
+  }
+
+  function makeSwitch(checked, onToggle, disabled) {
+    var btn = el("button", "kp-switch" + (checked ? " is-on" : ""));
+    btn.type = "button";
+    btn.setAttribute("role", "switch");
+    btn.setAttribute("aria-checked", checked ? "true" : "false");
+    btn.disabled = Boolean(disabled);
+    btn.addEventListener("click", function () {
+      if (!btn.disabled) onToggle(!checked);
+    });
+    return btn;
+  }
+
+  var surface = getSurfaceMode();
+  var appEl = document.getElementById("app");
+  if (surface === "settings") appEl.classList.add("is-settings");
+
+  var state = {
+    messages: {},
+    config: { font_size: 13, default_shell: "auto" },
+    hostState: { supported: false, allowRemoteTerminal: true },
+    hosts: [],
+  };
+  function t(k) { return (state.messages && state.messages[k]) || k; }
+
+  function render() {
+    clearEl(appEl);
+    var body = el("div", "kp-body");
+    var card = el("div", "kp-card");
+    var row1 = el("div", "kp-card-row");
+    row1.appendChild(el("div", "kp-title", t("tm.title")));
+    row1.appendChild(
+      el(
+        "span",
+        "kp-badge " + (state.hostState.allowRemoteTerminal ? "is-ok" : ""),
+        state.hostState.allowRemoteTerminal ? t("tm.enabled") : t("tm.disabled")
+      )
+    );
+    card.appendChild(row1);
+
+    if (state.hostState.supported) {
+      var allowRow = el("div", "kp-card-row");
+      allowRow.appendChild(el("span", "", t("tm.allowHost")));
+      allowRow.appendChild(
+        makeSwitch(Boolean(state.hostState.allowRemoteTerminal), function (next) {
+          state.hostState.allowRemoteTerminal = next;
+          render();
+          callRpc("hostControl.setPolicy", { allowRemoteTerminal: next }).catch(function () {});
+        })
+      );
+      card.appendChild(allowRow);
+    }
+
+    var g = el("div", "kp-grid-2");
+    var fBox = el("div", "kp-field");
+    fBox.appendChild(el("span", "kp-label", t("tm.fontSize")));
+    var fIn = el("input", "kp-input");
+    fIn.type = "number";
+    fIn.min = "10";
+    fIn.max = "24";
+    fIn.value = String(E.clampFontSize(state.config.font_size));
+    fIn.addEventListener("change", function (ev) {
+      var v = E.clampFontSize(ev.target.value);
+      state.config.font_size = v;
+      render();
+      callRpc("config.set", { font_size: v }).catch(function () {});
+    });
+    fBox.appendChild(fIn);
+    g.appendChild(fBox);
+
+    var sBox = el("div", "kp-field");
+    sBox.appendChild(el("span", "kp-label", t("tm.defaultShell")));
+    var sSel = el("select", "kp-select");
+    E.SHELLS.forEach(function (sh) {
+      var o = el("option", "", sh === "auto" ? t("tm.shellAuto") : sh);
+      o.value = sh;
+      o.selected = E.normalizeShell(state.config.default_shell) === sh;
+      sSel.appendChild(o);
+    });
+    sSel.addEventListener("change", function (ev) {
+      var sh = E.normalizeShell(ev.target.value);
+      state.config.default_shell = sh;
+      callRpc("config.set", { default_shell: sh }).catch(function () {});
+    });
+    sBox.appendChild(sSel);
+    g.appendChild(sBox);
+    card.appendChild(g);
+    body.appendChild(card);
+
+    var targets = E.collectTerminalTargets(state.hosts);
+    var launchCard = el("div", "kp-card");
+    launchCard.appendChild(el("strong", "", t("tm.quickLaunch")));
+    if (!targets.length) {
+      launchCard.appendChild(el("div", "kp-subtitle", t("tm.noConnected")));
+    } else {
+      targets.forEach(function (tg) {
+        var r = el("div", "kp-card-row");
+        r.appendChild(el("span", "", tg.label));
+        var b = el("button", "kp-btn is-sm is-primary");
+        b.appendChild(iconSvg("terminal"));
+        b.appendChild(el("span", "", t("tm.openBtn")));
+        b.addEventListener("click", function () {
+          callRpc("devices.openSession", { hostId: tg.hostId, targetId: tg.targetId, mode: "terminal" });
         });
-        ctrl.value = String(val !== undefined ? val : "");
-      } else if (field.type === "number") {
-        ctrl = document.createElement("input");
-        ctrl.type = "number";
-        if (field.min !== undefined) ctrl.min = String(field.min);
-        if (field.max !== undefined) ctrl.max = String(field.max);
-        if (field.step !== undefined) ctrl.step = String(field.step);
-        ctrl.value = String(val !== undefined ? val : 0);
-      } else {
-        ctrl = document.createElement("input");
-        ctrl.type = field.type === "secret" ? "password" : "text";
-        ctrl.value = String(val !== undefined ? val : "");
-      }
-      inputs[field.key] = { field: field, ctrl: ctrl };
-      row.appendChild(ctrl);
-      card.appendChild(row);
-    });
-
-    var actions = document.createElement("div");
-    actions.className = "row";
-    var saveBtn = document.createElement("button");
-    saveBtn.type = "button";
-    saveBtn.className = "primary";
-    saveBtn.textContent = isZh ? "保存配置" : "Save Config";
-    saveBtn.addEventListener("click", function () {
-      var patch = {};
-      Object.keys(inputs).forEach(function (k) {
-        var it = inputs[k];
-        if (it.field.type === "boolean") patch[k] = Boolean(it.ctrl.checked);
-        else if (it.field.type === "number") patch[k] = Number(it.ctrl.value);
-        else patch[k] = String(it.ctrl.value);
+        r.appendChild(b);
+        launchCard.appendChild(r);
       });
-      call("config.set", { patch: patch }).then(function () {
-        setLog(isZh ? "配置已保存。" : "Config saved.");
-        return call("ui.toast", { message: isZh ? "已保存" : "Saved" });
-      }).catch(function (e) { setLog(e.message); });
-    });
-    var resetBtn = document.createElement("button");
-    resetBtn.type = "button";
-    resetBtn.textContent = isZh ? "恢复默认" : "Reset";
-    resetBtn.addEventListener("click", function () {
-      call("config.reset").then(function () {
-        return call("config.get");
-      }).then(function (next) {
-        renderConfigForm(next || {});
-        setLog(isZh ? "已恢复默认配置。" : "Defaults restored.");
-      }).catch(function (e) { setLog(e.message); });
-    });
-    actions.appendChild(saveBtn);
-    actions.appendChild(resetBtn);
-    card.appendChild(actions);
-  }
-
-  function applyLocale(locale) {
-    isZh = String(locale || "").toLowerCase().indexOf("zh") === 0;
-    document.getElementById("title").textContent = (isZh ? META.titleZh : META.titleEn) + " (ABI v1.3)";
-    document.getElementById("desc").textContent = isZh ? META.descZh : META.descEn;
-    var devLbl = document.getElementById("devLabel");
-    if (devLbl) devLbl.textContent = isZh ? "目标设备" : "Device";
-    var refBtn = document.getElementById("refreshBtn");
-    if (refBtn) refBtn.textContent = isZh ? "刷新" : "Refresh";
-    var extBtn = document.getElementById("extPingBtn");
-    if (extBtn) extBtn.textContent = isZh ? "发送扩展指令" : "Send Action";
-    call("config.get").then(function (cfg) { renderConfigForm(cfg || {}); }).catch(function () { renderConfigForm({}); });
-  }
-
-  function loadDevices() {
-    if (!META.hasDevices) return;
-    call("devices.list").then(function (res) {
-      var sel = document.getElementById("devSelect");
-      if (!sel) return;
-      while (sel.firstChild) sel.removeChild(sel.firstChild);
-      var hosts = (res && res.hosts) || [];
-      if (hosts.length === 0) {
-        var empty = document.createElement("option");
-        empty.value = "";
-        empty.textContent = isZh ? "暂无设备" : "No devices";
-        sel.appendChild(empty);
-        return;
-      }
-      hosts.forEach(function (h) {
-        var o = document.createElement("option");
-        o.value = h.host_id;
-        o.textContent = (h.host_name || h.host_id) + (h.online ? "" : " (offline)");
-        sel.appendChild(o);
-      });
-      if (res && res.activeHostId) sel.value = res.activeHostId;
-    }).catch(function (e) { setLog(e.message); });
+    }
+    body.appendChild(launchCard);
+    appEl.appendChild(body);
   }
 
   window.addEventListener("message", function (ev) {
-    var m = ev.data;
-    if (!m || m.jsonrpc !== "2.0") return;
-    if (m.method === "event.theme.tokensChanged") { applyTokens(m.params); return; }
-    if (m.method === "event.locale.changed") { applyLocale(m.params && m.params.locale); return; }
-    var slot = pending[m.id];
-    if (!slot) return;
-    delete pending[m.id];
-    if (m.error) slot.reject(new Error(m.error.message || "RPC error"));
-    else slot.resolve(m.result);
+    var msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.method === "event.host.ready") {
+      var pIds = Object.keys(pendingRpc);
+      for (var pi = 0; pi < pIds.length; pi += 1) {
+        var entry = pendingRpc[pIds[pi]];
+        if (entry && entry.reqMsg) {
+          try { window.parent.postMessage(entry.reqMsg, "*"); } catch (_e) {}
+        }
+      }
+      return;
+    }
+    if (msg.id !== undefined && msg.id !== null && pendingRpc[msg.id]) {
+      var p = pendingRpc[msg.id]; delete pendingRpc[msg.id];
+      if (msg.error) p.reject(new Error(msg.error.message)); else p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "event.theme.tokensChanged" || msg.method === "event.theme.changed") applyTokens(msg.params);
+    else if (msg.method === "event.devices.changed") {
+      callRpc("devices.list", {}).then(function (d) { state.hosts = (d && d.hosts) || []; render(); });
+    }
   });
 
-  var refBtn = document.getElementById("refreshBtn");
-  if (refBtn) refBtn.addEventListener("click", loadDevices);
-  var extBtn = document.getElementById("extPingBtn");
-  if (extBtn) {
-    extBtn.addEventListener("click", function () {
-      var sel = document.getElementById("devSelect");
-      var hostId = sel ? sel.value : "";
-      call("ext.send", {
-        schema: "kuku.ext." + META.extSchema + ".v1",
-        payload: { plugin_id: META.id, action: "ping", host_id: hostId }
-      }).then(function () {
-        setLog(isZh ? "扩展指令已发送。" : "Extension action sent.");
-      }).catch(function (e) { setLog(e.message); });
-    });
-  }
+  Promise.all([
+    callRpc("ui.getDesignTokens", {}).catch(function () { return null; }),
+    callRpc("i18n.getBundle", {}).catch(function () { return null; }),
+    callRpc("config.get", {}).catch(function () { return {}; }),
+  ]).then(function (res) {
+    if (res[0]) applyTokens(res[0]);
+    if (res[1] && res[1].messages) state.messages = res[1].messages;
+    if (res[2]) state.config = Object.assign(state.config, res[2]);
+    render();
+  });
 
-  call("ui.getDesignTokens").then(applyTokens).catch(function () {});
-  call("host.info").then(function (info) { applyLocale(info && info.locale); }).catch(function () { applyLocale("en"); });
-  loadDevices();
+  callRpc("hostControl.getState", {}).then(function (hs) {
+    if (hs) {
+      state.hostState = Object.assign(state.hostState, hs);
+      render();
+    }
+  }).catch(function () {});
+
+  callRpc("devices.list", {}).then(function (dl) {
+    if (dl && dl.hosts) {
+      state.hosts = dl.hosts;
+      render();
+    }
+  }).catch(function () {});
+
+
+  (function initSurfaceLifecycle() {
+    try {
+      var qs = (window.location && window.location.search) ? String(window.location.search) : "";
+      var isSettings = qs.indexOf("surface=settings") >= 0;
+      if (isSettings && document.documentElement) {
+        document.documentElement.dataset.kukuSurface = "settings";
+      }
+      var readySent = false;
+      var lastH = 0;
+      var report = function () {
+        var rootNode = document.getElementById("app") || document.body;
+        if (!rootNode) return;
+        if (!readySent && rootNode.childNodes && rootNode.childNodes.length > 0) {
+          readySent = true;
+          try {
+            window.parent.postMessage({ jsonrpc: "2.0", id: "ready", method: "ui.ready", params: {} }, "*");
+          } catch (_e) {}
+        }
+        if (isSettings) {
+          var h = Math.ceil(rootNode.scrollHeight || rootNode.offsetHeight || 0);
+          if (h > 40 && Math.abs(h - lastH) >= 2) {
+            lastH = h;
+            try {
+              window.parent.postMessage(
+                { jsonrpc: "2.0", method: "ui.reportHeight", params: { height: h + 4 } },
+                "*"
+              );
+            } catch (_e) {}
+          }
+        }
+      };
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(report);
+        var target = document.getElementById("app") || document.body;
+        if (target) ro.observe(target);
+      }
+      if (typeof MutationObserver === "function" && document.body) {
+        var mo = new MutationObserver(report);
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true });
+      }
+      setTimeout(report, 20);
+      setTimeout(report, 140);
+    } catch (_err) {}
+  })();
 })();

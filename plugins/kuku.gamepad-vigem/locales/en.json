@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "Permissions & Security",
-        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Gamepad Passthrough & ViGEm to standalone v1.1.0 sandbox tester & virtual target configurator with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,11 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "gp.connectHint": "Connect a USB or Bluetooth controller and press any button to test live input.",
+    "gp.detected": "connected",
+    "gp.rumble": "Enable controller rumble feedback",
+    "gp.targetProfile": "Host Virtual Controller Model",
+    "gp.title": "Gamepad Passthrough & ViGEm"
+  }
 }

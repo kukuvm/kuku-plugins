@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将 KuKu-GFX 混合无损实验室升级为独立 v1.1.0 无损图块开关与带宽评估面板，内置 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,12 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "gfx.allowHost": "允许本机作为被控端发送混合无损文字图块流",
+    "gfx.circuitBreakerHint": "内置零黑屏熔断保护：全屏高动态画面或解码超时自动无缝回退纯硬件视频流。",
+    "gfx.modeAuto": "智能混合（视频底流 + 无损文字图块）",
+    "gfx.modeOff": "关闭（纯视频流）",
+    "gfx.policy": "混合无损编码策略",
+    "gfx.title": "KuKu-GFX 混合无损实验室"
+  }
 }

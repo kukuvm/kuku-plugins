@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "KuKuVM 与模擬器支援",
+  "description": "通过可扩展 EmulatorProvider 接口管理 KuKuVM 實例（启停、克隆、多开分组），并为后续 MuMu/雷电/AVD 等模擬器外掛提供统一契约。",
+  "guide": {
+    "summary": "在裝置列表中发现、查看并快速管理 KuKuVM Android 虛擬机及其他兼容模擬器實例。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用 KuKuVM 与模擬器支援外掛。\n2. 裝置列表中将自动展示虛擬机分组。\n3. 可通过裝置操作菜单启停或直連单个實例。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "基于可扩展模擬器 Provider 注册表构建，便于后续接入更多模擬器。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将 KuKuVM 与模擬器 Provider 管理器、虛擬机實例在線启停/直連控制及 10 国语言包完全拆分为独立 隔離沙箱外掛（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供模擬器 Provider 集成管理界面。"
+      }
+    ]
+  },
+  "messages": {
+    "vm.autoExpand": "在裝置列表中自动展开虛擬机主机分组",
+    "vm.connectBtn": "进入控制",
+    "vm.countBadge": "{count} 个實例",
+    "vm.emptyHint": "連線运行 KuKuVM 或兼容模擬器的主机后，可在此直接启停或进入實例。",
+    "vm.instancesTitle": "已发现的模擬器 / 虛擬机實例",
+    "vm.showStopped": "顯示已关机的模擬器實例",
+    "vm.startBtn": "啟動實例",
+    "vm.stopBtn": "关机",
+    "vm.title": "KuKuVM 与模擬器支援"
+  }
+}

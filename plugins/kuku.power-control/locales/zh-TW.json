@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "遠端電源与喚醒 (WoL)",
+  "description": "局域网 Wake-on-LAN 魔术包与自定义 Webhook 電源开关",
+  "guide": {
+    "summary": "支援遠端網路喚醒（WoL）、遠端关机/重启及電源事件 Webhook 通知。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用遠端开机与電源控制外掛。\n2. 从裝置卡片操作菜单打开電源控制。\n3. 配置目标 MAC 地址与廣播地址即可发送喚醒包。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "关机与重启操作需在弹窗中二次确认后才会下发执行。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将遠端電源与 Wake-on-LAN 喚醒面板、MAC/廣播地址校验引擎、本机网卡喚醒就绪检测、端到端加密電源 Webhook 入口及 10 国语言包完全拆分为独立 隔離沙箱外掛（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供網路喚醒与安全電源操作界面。"
+      }
+    ]
+  },
+  "messages": {
+    "pw.applyNic": "一键開啟网卡喚醒",
+    "pw.broadcastAddr": "默认局域网廣播地址",
+    "pw.hostWolTitle": "允许本机作为同网段裝置喚醒（WoL）代理节点",
+    "pw.inspectNic": "检测网卡喚醒狀態",
+    "pw.invalidIp": "请输入合法的 IPv4 廣播地址",
+    "pw.noTargets": "登录或绑定桌面主机后，可在此发送遠端开机喚醒包。",
+    "pw.offline": "離線",
+    "pw.online": "在線",
+    "pw.openWebhookBtn": "配置智能插座 / Webhook",
+    "pw.wakeBtn": "遠端开机",
+    "pw.wakeSent": "已下发 Wake-on-LAN 喚醒魔术包",
+    "pw.wakeTargets": "裝置列表（遠端喚醒）",
+    "pw.webhookDesc": "端到端加密智能插座与 IPMI 電源 Webhook"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "触控虛擬鍵位映射",
+  "description": "8 类虛擬按键/摇杆覆盖层、可视化編輯器与預設方案库",
+  "guide": {
+    "summary": "在移动端画面叠加可自定义虛擬按键、摇杆与划动盘，用于游戏与桌面快捷操作。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用触控虛擬鍵位外掛。\n2. 进入会话后点击工具栏鍵位按钮。\n3. 可加载内置預設、拖拽編輯鍵位或导入导出分享码。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "支援離線 kuku-keymap://v1 分享码与修饰键引用计数仲裁。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将触控虛擬鍵位映射升级为独立 v1.1.0 鍵位預設工作台，支援預設激活、透明度调节、離線分享码导入导出及 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供画面浮层、工具栏开关与預設編輯器。"
+      }
+    ]
+  },
+  "messages": {
+    "km.disableBtn": "關閉目前浮层",
+    "km.exportBtn": "导出分享码",
+    "km.exported": "已複製鍵位分享码",
+    "km.importBtn": "导入",
+    "km.invalidCode": "分享码格式无效",
+    "km.opacity": "默认虛擬鍵位透明度",
+    "km.title": "触控虛擬鍵位預設工作台"
+  }
+}

@@ -1,186 +1,433 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 (function () {
-  var META = {"id": "kuku.hotkeys", "titleZh": "快捷键与老板键", "titleEn": "Hotkeys & Boss Key", "descZh": "自定义远程控制快捷键映射与一键老板键（静音与隐藏托盘）", "descEn": "Custom remote shortcut bindings and one-key Boss Key (mute audio & hide tray)", "hasDevices": false, "hasExt": false, "extSchema": "", "schema": []};
-  var seq = 1;
-  var pending = {};
-  var isZh = false;
+  "use strict";
+  (function stampSurfaceAttr() {
+    try {
+      var q = new URLSearchParams((window.location && window.location.search) || "");
+      var surfMode = q.get("surface") || "workspace";
+      var th = q.get("theme");
+      if (document.documentElement) {
+        document.documentElement.dataset.kukuSurface = surfMode;
+        if (th === "dark" || th === "light") {
+          document.documentElement.dataset.kukuTheme = th;
+        }
+      }
+    } catch (_e) {}
+  })();
+  var E = globalThis.KuKuHotkeysEngine;
+  var nextRpcId = 1;
+  var pendingRpc = {};
 
-  function call(method, params) {
-    var id = seq++;
+  function getSurfaceMode() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var s = q.get("surface");
+      if (s === "settings" || s === "modal" || s === "workspace" || s === "toolbar") return s;
+    } catch (_e) {}
+    return "workspace";
+  }
+
+  function callRpc(method, params) {
+    var id = nextRpcId++;
+    var reqMsg = { jsonrpc: "2.0", id: id, method: method, params: params || {} };
     return new Promise(function (resolve, reject) {
-      pending[id] = { resolve: resolve, reject: reject };
-      window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params || {} }, "*");
+      var retryTimer = setInterval(function () {
+        if (pendingRpc[id]) {
+          try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+        } else {
+          clearInterval(retryTimer);
+        }
+      }, 180);
+      var timeoutTimer = setTimeout(function () {
+        clearInterval(retryTimer);
+        if (pendingRpc[id]) {
+          delete pendingRpc[id];
+          reject(new Error("rpc timeout: " + method));
+        }
+      }, 1500);
+      pendingRpc[id] = {
+        reqMsg: reqMsg,
+        resolve: function (val) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          resolve(val);
+        },
+        reject: function (err) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          reject(err);
+        },
+      };
+      try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
     });
   }
 
-  function setLog(txt) {
-    var el = document.getElementById("log");
-    if (el) el.textContent = String(txt);
-  }
-
-  function applyTokens(p) {
-    if (!p) return;
-    if (p.theme) document.documentElement.dataset.kukuTheme = p.theme;
-    if (p.dir) document.documentElement.dir = p.dir;
-    if (p.tokens) {
-      Object.keys(p.tokens).forEach(function (k) {
-        if (k.indexOf("--kuku-") === 0) document.documentElement.style.setProperty(k, String(p.tokens[k]));
-      });
+  function applyTokens(payload) {
+    if (!payload) return;
+    if (payload.theme) document.documentElement.dataset.kukuTheme = payload.theme;
+    if (payload.dir) document.documentElement.dir = payload.dir;
+    if (payload.tokens) {
+      var ks = Object.keys(payload.tokens);
+      for (var i = 0; i < ks.length; i += 1) {
+        if (ks[i].indexOf("--kuku-") === 0) {
+          document.documentElement.style.setProperty(ks[i], String(payload.tokens[ks[i]]));
+        }
+      }
     }
   }
 
-  function renderConfigForm(cfg) {
-    var card = document.getElementById("cfgCard");
-    if (!card) return;
-    while (card.firstChild) card.removeChild(card.firstChild);
-    if (!META.schema || META.schema.length === 0) {
-      var empty = document.createElement("pre");
-      empty.textContent = isZh
-        ? "此模块由宿主原生设置管理，点击下方按钮可同步状态。"
-        : "Managed by host native settings. Configuration is synced automatically.";
-      card.appendChild(empty);
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function makeSwitch(checked, onToggle, disabled) {
+    var btn = el("button", "kp-switch" + (checked ? " is-on" : ""));
+    btn.type = "button";
+    btn.setAttribute("role", "switch");
+    btn.setAttribute("aria-checked", checked ? "true" : "false");
+    btn.disabled = Boolean(disabled);
+    btn.addEventListener("click", function () {
+      if (!btn.disabled) onToggle(!checked);
+    });
+    return btn;
+  }
+
+  var surface = getSurfaceMode();
+  var appEl = document.getElementById("app");
+  if (surface === "settings") appEl.classList.add("is-settings");
+
+  var state = {
+    messages: {},
+    recording: false,
+    busy: false,
+    bossKey: {
+      supported: true,
+      platform: "desktop",
+      enabled: false,
+      shortcut: "Ctrl+Alt+B",
+      registered: false,
+      muteAudio: true,
+      hideTray: false,
+      errorCode: null,
+    },
+  };
+
+  function t(k, vars) {
+    var raw = (state.messages && state.messages[k]) || k;
+    if (!vars) return raw;
+    return String(raw).replace(/\{(\w+)\}/g, function (_m, key) {
+      return vars[key] !== undefined ? String(vars[key]) : "";
+    });
+  }
+
+  function stopRecording() {
+    if (!state.recording) return;
+    state.recording = false;
+    callRpc("hostControl.setBossKeyRecording", { recording: false }).catch(function () {});
+    render();
+  }
+
+  function startRecording() {
+    if (state.recording) {
+      stopRecording();
       return;
     }
-    var inputs = {};
-    META.schema.forEach(function (field) {
-      var row = document.createElement("div");
-      row.className = "row";
-      var lbl = document.createElement("label");
-      var labelObj = field.label || {};
-      lbl.textContent = (isZh ? labelObj["zh-CN"] : labelObj.en) || field.key;
-      row.appendChild(lbl);
-      var val = cfg && cfg[field.key] !== undefined ? cfg[field.key] : field.default;
-      var ctrl;
-      if (field.type === "boolean") {
-        ctrl = document.createElement("input");
-        ctrl.type = "checkbox";
-        ctrl.checked = Boolean(val);
-      } else if (field.type === "select") {
-        ctrl = document.createElement("select");
-        (field.options || []).forEach(function (opt) {
-          var o = document.createElement("option");
-          o.value = opt.value;
-          o.textContent = (isZh ? (opt.label && opt.label["zh-CN"]) : (opt.label && opt.label.en)) || opt.value;
-          ctrl.appendChild(o);
-        });
-        ctrl.value = String(val !== undefined ? val : "");
-      } else if (field.type === "number") {
-        ctrl = document.createElement("input");
-        ctrl.type = "number";
-        if (field.min !== undefined) ctrl.min = String(field.min);
-        if (field.max !== undefined) ctrl.max = String(field.max);
-        if (field.step !== undefined) ctrl.step = String(field.step);
-        ctrl.value = String(val !== undefined ? val : 0);
-      } else {
-        ctrl = document.createElement("input");
-        ctrl.type = field.type === "secret" ? "password" : "text";
-        ctrl.value = String(val !== undefined ? val : "");
-      }
-      inputs[field.key] = { field: field, ctrl: ctrl };
-      row.appendChild(ctrl);
-      card.appendChild(row);
-    });
+    state.recording = true;
+    callRpc("hostControl.setBossKeyRecording", { recording: true }).catch(function () {});
+    render();
+  }
 
-    var actions = document.createElement("div");
-    actions.className = "row";
-    var saveBtn = document.createElement("button");
-    saveBtn.type = "button";
-    saveBtn.className = "primary";
-    saveBtn.textContent = isZh ? "保存配置" : "Save Config";
-    saveBtn.addEventListener("click", function () {
-      var patch = {};
-      Object.keys(inputs).forEach(function (k) {
-        var it = inputs[k];
-        if (it.field.type === "boolean") patch[k] = Boolean(it.ctrl.checked);
-        else if (it.field.type === "number") patch[k] = Number(it.ctrl.value);
-        else patch[k] = String(it.ctrl.value);
+  function saveBossKeyPatch(patch) {
+    state.busy = true;
+    state.bossKey = Object.assign({}, state.bossKey, patch);
+    render();
+    callRpc("hostControl.setBossKey", patch)
+      .then(function (res) {
+        if (res && typeof res === "object") {
+          state.bossKey = Object.assign({}, state.bossKey, res);
+        }
+      })
+      .catch(function (err) {
+        callRpc("ui.toast", { message: String(err && err.message ? err.message : err) }).catch(function () {});
+      })
+      .finally(function () {
+        state.busy = false;
+        render();
       });
-      call("config.set", { patch: patch }).then(function () {
-        setLog(isZh ? "配置已保存。" : "Config saved.");
-        return call("ui.toast", { message: isZh ? "已保存" : "Saved" });
-      }).catch(function (e) { setLog(e.message); });
-    });
-    var resetBtn = document.createElement("button");
-    resetBtn.type = "button";
-    resetBtn.textContent = isZh ? "恢复默认" : "Reset";
-    resetBtn.addEventListener("click", function () {
-      call("config.reset").then(function () {
-        return call("config.get");
-      }).then(function (next) {
-        renderConfigForm(next || {});
-        setLog(isZh ? "已恢复默认配置。" : "Defaults restored.");
-      }).catch(function (e) { setLog(e.message); });
-    });
-    actions.appendChild(saveBtn);
-    actions.appendChild(resetBtn);
-    card.appendChild(actions);
   }
 
-  function applyLocale(locale) {
-    isZh = String(locale || "").toLowerCase().indexOf("zh") === 0;
-    document.getElementById("title").textContent = (isZh ? META.titleZh : META.titleEn) + " (ABI v1.3)";
-    document.getElementById("desc").textContent = isZh ? META.descZh : META.descEn;
-    var devLbl = document.getElementById("devLabel");
-    if (devLbl) devLbl.textContent = isZh ? "目标设备" : "Device";
-    var refBtn = document.getElementById("refreshBtn");
-    if (refBtn) refBtn.textContent = isZh ? "刷新" : "Refresh";
-    var extBtn = document.getElementById("extPingBtn");
-    if (extBtn) extBtn.textContent = isZh ? "发送扩展指令" : "Send Action";
-    call("config.get").then(function (cfg) { renderConfigForm(cfg || {}); }).catch(function () { renderConfigForm({}); });
-  }
+  window.addEventListener(
+    "keydown",
+    function (ev) {
+      if (!state.recording) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
 
-  function loadDevices() {
-    if (!META.hasDevices) return;
-    call("devices.list").then(function (res) {
-      var sel = document.getElementById("devSelect");
-      if (!sel) return;
-      while (sel.firstChild) sel.removeChild(sel.firstChild);
-      var hosts = (res && res.hosts) || [];
-      if (hosts.length === 0) {
-        var empty = document.createElement("option");
-        empty.value = "";
-        empty.textContent = isZh ? "暂无设备" : "No devices";
-        sel.appendChild(empty);
+      if (
+        ev.code === "ControlLeft" ||
+        ev.code === "ControlRight" ||
+        ev.code === "AltLeft" ||
+        ev.code === "AltRight" ||
+        ev.code === "ShiftLeft" ||
+        ev.code === "ShiftRight" ||
+        ev.code === "MetaLeft" ||
+        ev.code === "MetaRight" ||
+        ev.code === "OSLeft" ||
+        ev.code === "OSRight" ||
+        ev.code === "CapsLock" ||
+        ev.code === "NumLock"
+      ) {
         return;
       }
-      hosts.forEach(function (h) {
-        var o = document.createElement("option");
-        o.value = h.host_id;
-        o.textContent = (h.host_name || h.host_id) + (h.online ? "" : " (offline)");
-        sel.appendChild(o);
+
+      if (!ev.ctrlKey && !ev.altKey && !ev.shiftKey && !ev.metaKey && ev.key === "Escape") {
+        stopRecording();
+        return;
+      }
+
+      var mods = [];
+      var onMac = /mac|darwin/i.test(String(state.bossKey.platform || ""));
+      if (ev.ctrlKey) mods.push("Ctrl");
+      if (ev.altKey) mods.push("Alt");
+      if (ev.shiftKey) mods.push("Shift");
+      if (ev.metaKey) mods.push(onMac ? "Cmd" : "Win");
+      if (mods.length === 0) {
+        callRpc("ui.toast", { message: t("hk.errNeedModifier") }).catch(function () {});
+        return;
+      }
+
+      var mainKey = "";
+      if (/^Key[A-Z]$/.test(ev.code)) {
+        mainKey = ev.code.slice(3);
+      } else if (/^Digit[0-9]$/.test(ev.code)) {
+        mainKey = ev.code.slice(5);
+      } else if (/^F([1-9]|1[0-2])$/.test(ev.code)) {
+        mainKey = ev.code;
+      } else if (
+        [
+          "Space",
+          "Tab",
+          "Escape",
+          "Backquote",
+          "Minus",
+          "Equal",
+          "BracketLeft",
+          "BracketRight",
+          "Backslash",
+          "Semicolon",
+          "Quote",
+          "Comma",
+          "Period",
+          "Slash",
+        ].indexOf(ev.code) >= 0
+      ) {
+        mainKey = ev.code;
+      } else if (/^[a-zA-Z0-9]$/.test(ev.key)) {
+        mainKey = ev.key.toUpperCase();
+      } else {
+        callRpc("ui.toast", { message: t("hk.errUnsupportedKey") }).catch(function () {});
+        return;
+      }
+
+      var nextShortcut = mods.concat([mainKey]).join("+");
+      state.recording = false;
+      callRpc("hostControl.setBossKeyRecording", { recording: false }).catch(function () {});
+      saveBossKeyPatch({ enabled: true, shortcut: nextShortcut });
+    },
+    true
+  );
+
+  function render() {
+    clearEl(appEl);
+    var body = el("div", "kp-body");
+    var card = el("div", "kp-card");
+    var bk = state.bossKey;
+    var formatted = E.formatChordForPlatform(bk.shortcut || "Ctrl+Alt+B", bk.platform);
+
+    var head = el("div", "kp-card-row");
+    head.appendChild(el("div", "kp-title", t("hk.title")));
+    var badgeCls = "kp-badge";
+    var badgeText = t("hk.statusOff") + " · " + formatted;
+    if (bk.enabled) {
+      if (bk.registered) {
+        badgeCls = "kp-badge is-ok";
+        badgeText = t("hk.statusActive") + " · " + formatted;
+      } else if (bk.errorCode === "hotkey_conflict") {
+        badgeCls = "kp-badge is-err";
+        badgeText = t("hk.statusConflict");
+      } else {
+        badgeCls = "kp-badge is-warn";
+        badgeText = formatted;
+      }
+    }
+    head.appendChild(el("span", badgeCls, badgeText));
+    card.appendChild(head);
+    card.appendChild(el("div", "kp-subtitle", t("hk.desc")));
+
+    if (bk.supported !== false) {
+      var enableRow = el("div", "kp-card-row");
+      enableRow.appendChild(el("span", "", t("hk.enableBossKey")));
+      enableRow.appendChild(
+        makeSwitch(Boolean(bk.enabled), function (next) {
+          saveBossKeyPatch({ enabled: next });
+        }, state.busy)
+      );
+      card.appendChild(enableRow);
+
+      var recRow = el("div", "kp-card-row");
+      var recLeft = el("div", "");
+      recLeft.appendChild(el("div", "", t("hk.shortcutLabel")));
+      recLeft.appendChild(
+        el("div", "kp-subtitle", state.recording ? t("hk.recordingHint") : t("hk.recordIdleHint"))
+      );
+      recRow.appendChild(recLeft);
+
+      var recRight = el("div", "kp-topbar-right");
+      var recBtn = el(
+        "button",
+        "kp-btn is-sm" + (state.recording ? " is-primary" : ""),
+        state.recording ? t("hk.recordingBtn") : formatted
+      );
+      recBtn.type = "button";
+      recBtn.style.fontFamily = "var(--kuku-mono)";
+      recBtn.style.minWidth = "132px";
+      recBtn.addEventListener("click", function () {
+        recBtn.focus();
+        startRecording();
       });
-      if (res && res.activeHostId) sel.value = res.activeHostId;
-    }).catch(function (e) { setLog(e.message); });
+      recRight.appendChild(recBtn);
+
+      var testBtn = el("button", "kp-btn is-sm", t("hk.testBtn"));
+      testBtn.type = "button";
+      testBtn.disabled = !bk.enabled || state.busy;
+      testBtn.addEventListener("click", function () {
+        callRpc("hostControl.triggerBossKey", {}).catch(function () {});
+      });
+      recRight.appendChild(testBtn);
+      recRow.appendChild(recRight);
+      card.appendChild(recRow);
+
+      if (bk.enabled && !bk.registered && bk.errorCode) {
+        var errText =
+          bk.errorCode === "hotkey_conflict"
+            ? t("hk.errConflict")
+            : t("hk.errGeneric") + " (" + bk.errorCode + ")";
+        card.appendChild(el("div", "kp-badge is-err", errText));
+      }
+
+      var muteRow = el("div", "kp-card-row");
+      muteRow.appendChild(el("span", "", t("hk.muteAudio")));
+      muteRow.appendChild(
+        makeSwitch(Boolean(bk.muteAudio), function (next) {
+          saveBossKeyPatch({ muteAudio: next });
+        }, state.busy)
+      );
+      card.appendChild(muteRow);
+
+      var trayRow = el("div", "kp-card-row");
+      trayRow.appendChild(el("span", "", t("hk.hideTray")));
+      trayRow.appendChild(
+        makeSwitch(Boolean(bk.hideTray), function (next) {
+          saveBossKeyPatch({ hideTray: next });
+        }, state.busy)
+      );
+      card.appendChild(trayRow);
+    }
+
+    var footerRow = el("div", "kp-card-row");
+    var openB = el("button", "kp-btn is-sm is-primary", t("hk.openShortcutsBtn"));
+    openB.type = "button";
+    openB.addEventListener("click", function () {
+      callRpc("hostControl.openSurface", { target: "settings:shortcuts" }).catch(function () {});
+    });
+    footerRow.appendChild(openB);
+    card.appendChild(footerRow);
+
+    body.appendChild(card);
+    appEl.appendChild(body);
   }
 
   window.addEventListener("message", function (ev) {
-    var m = ev.data;
-    if (!m || m.jsonrpc !== "2.0") return;
-    if (m.method === "event.theme.tokensChanged") { applyTokens(m.params); return; }
-    if (m.method === "event.locale.changed") { applyLocale(m.params && m.params.locale); return; }
-    var slot = pending[m.id];
-    if (!slot) return;
-    delete pending[m.id];
-    if (m.error) slot.reject(new Error(m.error.message || "RPC error"));
-    else slot.resolve(m.result);
+    var msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.method === "event.host.ready") {
+      var pIds = Object.keys(pendingRpc);
+      for (var pi = 0; pi < pIds.length; pi += 1) {
+        var entry = pendingRpc[pIds[pi]];
+        if (entry && entry.reqMsg) {
+          try { window.parent.postMessage(entry.reqMsg, "*"); } catch (_e) {}
+        }
+      }
+      return;
+    }
+    if (msg.id !== undefined && msg.id !== null && pendingRpc[msg.id]) {
+      var p = pendingRpc[msg.id]; delete pendingRpc[msg.id];
+      if (msg.error) p.reject(new Error(msg.error.message)); else p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "event.theme.tokensChanged" || msg.method === "event.theme.changed") applyTokens(msg.params);
   });
 
-  var refBtn = document.getElementById("refreshBtn");
-  if (refBtn) refBtn.addEventListener("click", loadDevices);
-  var extBtn = document.getElementById("extPingBtn");
-  if (extBtn) {
-    extBtn.addEventListener("click", function () {
-      var sel = document.getElementById("devSelect");
-      var hostId = sel ? sel.value : "";
-      call("ext.send", {
-        schema: "kuku.ext." + META.extSchema + ".v1",
-        payload: { plugin_id: META.id, action: "ping", host_id: hostId }
-      }).then(function () {
-        setLog(isZh ? "扩展指令已发送。" : "Extension action sent.");
-      }).catch(function (e) { setLog(e.message); });
-    });
-  }
+  Promise.all([
+    callRpc("ui.getDesignTokens", {}).catch(function () { return null; }),
+    callRpc("i18n.getBundle", {}).catch(function () { return null; }),
+    callRpc("hostControl.getBossKey", {}).catch(function () { return null; }),
+  ]).then(function (res) {
+    if (res[0]) applyTokens(res[0]);
+    if (res[1] && res[1].messages) state.messages = res[1].messages;
+    if (res[2]) state.bossKey = Object.assign(state.bossKey, res[2]);
+    render();
+  });
 
-  call("ui.getDesignTokens").then(applyTokens).catch(function () {});
-  call("host.info").then(function (info) { applyLocale(info && info.locale); }).catch(function () { applyLocale("en"); });
-  loadDevices();
+  (function initSurfaceLifecycle() {
+    try {
+      var qs = (window.location && window.location.search) ? String(window.location.search) : "";
+      var isSettings = qs.indexOf("surface=settings") >= 0;
+      if (isSettings && document.documentElement) {
+        document.documentElement.dataset.kukuSurface = "settings";
+      }
+      var readySent = false;
+      var lastH = 0;
+      var report = function () {
+        var rootNode = document.getElementById("app") || document.body;
+        if (!rootNode) return;
+        if (!readySent && rootNode.childNodes && rootNode.childNodes.length > 0) {
+          readySent = true;
+          try {
+            window.parent.postMessage({ jsonrpc: "2.0", id: "ready", method: "ui.ready", params: {} }, "*");
+          } catch (_e) {}
+        }
+        if (isSettings) {
+          var h = Math.ceil(rootNode.scrollHeight || rootNode.offsetHeight || 0);
+          if (h > 40 && Math.abs(h - lastH) >= 2) {
+            lastH = h;
+            try {
+              window.parent.postMessage(
+                { jsonrpc: "2.0", method: "ui.reportHeight", params: { height: h + 4 } },
+                "*"
+              );
+            } catch (_e) {}
+          }
+        }
+      };
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(report);
+        var target = document.getElementById("app") || document.body;
+        if (target) ro.observe(target);
+      }
+      if (typeof MutationObserver === "function" && document.body) {
+        var mo = new MutationObserver(report);
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true });
+      }
+      setTimeout(report, 20);
+      setTimeout(report, 140);
+    } catch (_err) {}
+  })();
 })();

@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将远程电源与 Wake-on-LAN 唤醒面板、MAC/广播地址校验引擎、本机网卡唤醒就绪检测、端到端加密电源 Webhook 入口及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,19 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "pw.applyNic": "一键开启网卡唤醒",
+    "pw.broadcastAddr": "默认局域网广播地址",
+    "pw.hostWolTitle": "允许本机作为同网段设备唤醒（WoL）代理节点",
+    "pw.inspectNic": "检测网卡唤醒状态",
+    "pw.invalidIp": "请输入合法的 IPv4 广播地址",
+    "pw.noTargets": "登录或绑定桌面主机后，可在此发送远程开机唤醒包。",
+    "pw.offline": "离线",
+    "pw.online": "在线",
+    "pw.openWebhookBtn": "配置智能插座 / Webhook",
+    "pw.wakeBtn": "远程开机",
+    "pw.wakeSent": "已下发 Wake-on-LAN 唤醒魔术包",
+    "pw.wakeTargets": "设备列表（远程唤醒）",
+    "pw.webhookDesc": "端到端加密智能插座与 IPMI 电源 Webhook"
+  }
 }

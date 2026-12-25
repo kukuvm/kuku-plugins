@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "ko",
+  "display_name": "Gamepad Passthrough & ViGEm",
+  "description": "Physical gamepad passthrough to Windows ViGEmBus or Linux uinput",
+  "guide": {
+    "summary": "Forward physical gamepads connected to the controller to Windows (ViGEmBus Xbox 360/DS4) or Linux uinput hosts with rumble feedback.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Gamepad Passthrough & ViGEm in Plugin Center.\n2. Connect a Bluetooth or USB controller to your device.\n3. Toggle gamepad forwarding from the remote stage toolbar during a session."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Windows hosts require the ViGEmBus driver to expose virtual Xbox 360 or DualShock 4 controllers."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Gamepad Passthrough & ViGEm to standalone v1.1.0 sandbox tester & virtual target configurator with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with toolbar toggle and host controller mapping settings."
+      }
+    ]
+  },
+  "messages": {
+    "gp.connectHint": "Connect a USB or Bluetooth controller and press any button to test live input.",
+    "gp.detected": "connected",
+    "gp.rumble": "Enable controller rumble feedback",
+    "gp.targetProfile": "Host Virtual Controller Model",
+    "gp.title": "Gamepad Passthrough & ViGEm"
+  }
+}

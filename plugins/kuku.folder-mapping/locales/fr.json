@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "locale": "fr",
+  "display_name": "Folder Mapping & Sync",
+  "description": "Cross-device folder mapping and on-demand diff sync with bidirectional, push, pull, and read-only mirror modes.",
+  "guide": {
+    "summary": "Map local directories to remote device paths and perform on-demand diff sync in bidirectional, push, pull, or read-only mirror mode.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Folder Mapping & Sync in Plugin Center.\n2. Click Folder Sync on a device card or open its workspace tab.\n3. Pick local/remote paths, direction, and exclude patterns, then preview the diff plan before syncing."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Keep Protect Read-only Mirror Targets enabled to prevent accidental overwrites. Default excludes skip .git, node_modules, .DS_Store, and *.tmp."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full Folder Mapping diff planner, glob exclude engine, 4-mode sync executor, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with diff planner, exclude rules, and standalone ABI v1.3 UI."
+      }
+    ]
+  },
+  "messages": {
+    "fm.addBtn": "Add Folder Mapping",
+    "fm.addRuleTitle": "New Folder Mapping Rule",
+    "fm.dirBidir": "Bidirectional (Local ⇄ Remote)",
+    "fm.dirPull": "Pull (Remote → Local)",
+    "fm.dirPush": "Push (Local → Remote)",
+    "fm.dirReadonly": "Read-only Mirror (Remote → Local)",
+    "fm.emptyRules": "No folder mapping rules configured yet.",
+    "fm.localPathPlaceholder": "Local folder path...",
+    "fm.noConnectedHost": "Connect to a remote device first",
+    "fm.openBtn": "Open Folder Mapping",
+    "fm.pathsRequired": "Both local and remote paths are required.",
+    "fm.planSummary": "Diff preview: ↑ {up} upload · ↓ {down} download · = {skip} unchanged · {excl} excluded",
+    "fm.previewBtn": "Preview Diff",
+    "fm.readonlyGuard": "Protect read-only mirror targets",
+    "fm.remotePathPlaceholder": "Remote folder path...",
+    "fm.resolveBtn": "Default",
+    "fm.ruleCount": "{count} rules",
+    "fm.ruleNamePlaceholder": "Rule label (optional)",
+    "fm.subtitle": "Map local and remote folders with diff preview and exclude rules.",
+    "fm.syncDone": "Folder sync finished ({summary})",
+    "fm.syncNow": "Sync Now",
+    "fm.syncing": "Syncing...",
+    "fm.title": "Folder Mapping & Sync"
+  }
+}

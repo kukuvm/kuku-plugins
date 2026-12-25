@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "高级檔案傳輸与 APK 工具",
+  "description": "双栏檔案管理、剪贴板檔案同步、目錄沙箱与 APK 批量安裝",
+  "guide": {
+    "summary": "支援本機与远端裝置之间的檔案互传、剪贴板檔案同步及 Android 裝置 APK 安裝。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用檔案管理与 APK 工具。\n2. 打开檔案工作台浏览两端目錄。\n3. 支援推送、拉取或選擇 APK 安裝到受控 Android 裝置。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "傳輸并发数与剪贴板檔案同步开关可在外掛設定中配置，仅访问用户显式選擇的目錄。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send, device.list:read, fs.scoped:readwrite。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整双栏檔案管理器工作台、后台傳輸佇列抽屉、被控端目錄沙箱范围配置及 10 国语言包完全拆分为独立 隔離沙箱外掛（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供独立檔案管理与 APK 工具界面。"
+      }
+    ]
+  },
+  "messages": {
+    "ft.androidPermHint": "需要授予 Android 所有檔案访问權限才能读写公共目錄。",
+    "ft.autoOpenDir": "接收完成后自动打开目錄",
+    "ft.cancel": "取消",
+    "ft.chooseTarget": "選擇远端裝置",
+    "ft.clearFinished": "清理已完成",
+    "ft.create": "建立",
+    "ft.drives": "磁盘驱动器",
+    "ft.emptyDir": "目前目錄为空。",
+    "ft.filterPlaceholder": "筛选檔案名...",
+    "ft.folderNamePlaceholder": "输入檔案夹名称",
+    "ft.folderTag": "檔案夹",
+    "ft.grantPerm": "去授权",
+    "ft.installApk": "安裝 APK",
+    "ft.loading": "正在读取目錄...",
+    "ft.localTitle": "本機裝置",
+    "ft.newFolder": "新建檔案夹",
+    "ft.noDevices": "暂无可用远端裝置",
+    "ft.openWorkspace": "打开檔案管理器",
+    "ft.pullBtn": "拉取到本機",
+    "ft.pushBtn": "推送到远端",
+    "ft.queueBtn": "傳輸佇列 ({active}/{total})",
+    "ft.queueEmpty": "暂无傳輸任务。",
+    "ft.queueTitle": "檔案傳輸佇列",
+    "ft.remoteTitle": "远端裝置",
+    "ft.scopeFull": "完整檔案系統",
+    "ft.scopeHome": "仅用户主目錄",
+    "ft.scopeLabel": "本机被控檔案系統访问范围",
+    "ft.scopeSandbox": "仅共享沙箱目錄",
+    "ft.selectDeviceHint": "请在顶部選擇一台远端裝置以浏览檔案。",
+    "ft.sortModified": "排序：修改时间",
+    "ft.sortName": "排序：名称",
+    "ft.sortSize": "排序：大小",
+    "ft.upDir": "上级目錄",
+    "ft.uploadFiles": "選擇并上傳"
+  }
+}

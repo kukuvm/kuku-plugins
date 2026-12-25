@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "locale": "ko",
+  "display_name": "Touch Keymap Overlay",
+  "description": "Virtual touch controls, visual editor, and keymap preset packs",
+  "guide": {
+    "summary": "Overlay customizable virtual touch buttons, joysticks, and swipe pads on mobile screens for game and desktop shortcuts.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Touch Keymap Overlay in Plugin Center.\n2. Start a remote session and toggle the keymap button on the stage toolbar.\n3. Load a built-in preset or edit control positions and import/export share codes."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Supports offline kuku-keymap://v1 share codes with ref-counted modifier key arbitration."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Touch Keymap Overlay to standalone v1.1.0 Keymap Preset Studio with preset switching, opacity control, offline share-code import/export, and 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with stage overlay, toolbar toggle, and preset editor."
+      }
+    ]
+  },
+  "messages": {
+    "km.disableBtn": "Hide Overlay",
+    "km.exportBtn": "Copy Code",
+    "km.exported": "Keymap share code copied",
+    "km.importBtn": "Import",
+    "km.invalidCode": "Invalid kuku-keymap v1 share code",
+    "km.opacity": "Default Overlay Opacity",
+    "km.title": "Touch Keymap Preset Studio"
+  }
+}

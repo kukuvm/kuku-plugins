@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "实体手把透传与虛擬手把",
+  "description": "跨端手把采集与 Windows ViGEmBus / Linux uinput 虛擬映射",
+  "guide": {
+    "summary": "将主控端物理手把透传至 Windows（ViGEmBus Xbox 360/DS4）或 Linux uinput 被控端，支援震動回传。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用手把透传与 ViGEm 外掛。\n2. 連線蓝牙或 USB 物理手把。\n3. 在遠端画面工具栏中一键開啟手把透传。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "Windows 被控端需安裝 ViGEmBus 驱动以建立虛擬 Xbox 360 或 DualShock 4 手把。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将实体手把透传与虛擬手把升级为独立 v1.1.0 沙箱摇杆测试器与虛擬型号配置面板，支援 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供工具栏开关与虛擬手把类型設定。"
+      }
+    ]
+  },
+  "messages": {
+    "gp.connectHint": "連線 USB 或蓝牙物理手把并按下任意按键，即可在此实时测试输入信号。",
+    "gp.detected": "已連線",
+    "gp.rumble": "启用手把震動回传",
+    "gp.targetProfile": "被控端虛擬手把型号",
+    "gp.title": "实体手把透传与虛擬手把"
+  }
+}

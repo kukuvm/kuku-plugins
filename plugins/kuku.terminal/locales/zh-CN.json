@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将远程终端与 SSH 插件升级为独立 v1.1.0 沙箱启动器与被控策略面板（ABI 1.6.0），内置 10 国语言包。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,16 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "tm.allowHost": "允许远端访问本机交互式终端",
+    "tm.defaultShell": "默认 Shell 环境",
+    "tm.disabled": "已关闭",
+    "tm.enabled": "已启用",
+    "tm.fontSize": "终端字号 (px)",
+    "tm.noConnected": "连接远端主机后可在此一键打开交互式 PTY 终端。",
+    "tm.openBtn": "打开终端",
+    "tm.quickLaunch": "已连接终端目标",
+    "tm.shellAuto": "系统默认",
+    "tm.title": "远程终端与 SSH"
+  }
 }

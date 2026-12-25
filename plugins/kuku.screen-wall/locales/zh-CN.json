@@ -2,28 +2,34 @@
   "schema_version": 1,
   "locale": "zh-CN",
   "display_name": "多机屏幕墙",
-  "description": "在单窗口网格中实时监控并快速切换多台设备",
+  "description": "在单窗口网格中实时监控、分组管理并快速切换多台设备",
   "guide": {
-    "summary": "在可定制的网格电视墙中同时监控多台远程主机画面，支持置顶与轮播预览。",
+    "summary": "在可定制的网格屏幕墙中同时监控多台远程主机画面，支持自定义文件夹分组、增量缩略图刷新与一键进入远控/终端/文件传输。",
     "sections": [
       {
         "id": "quick-start",
         "title": "快速开始",
-        "body": "1. 在插件中心启用多屏电视墙插件。\n2. 打开电视墙工作台标签。\n3. 置顶常用设备并调整列数，点击任意画面即可进入全屏控制。"
+        "body": "1. 在插件中心启用多机屏幕墙插件。\n2. 打开屏幕墙工作台标签。\n3. 置顶常用设备并创建自定义文件夹分类，调整网格列数，双击任意在线画面即可进入全屏控制。"
       },
       {
         "id": "usage-tips",
         "title": "使用与配置",
-        "body": "同时监控多台主机时，可适当调低预览帧率或列数以节省带宽。"
+        "body": "插件使用 dHash 感知哈希增量刷新缩略图并限制最大并发数（4），降低刷新频率或按文件夹分组查看可显著节省带宽。"
       },
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send。\n本参考插件运行在 KuKu 零同源隔离沙箱与严格 CSP 中，可独立通过 .kpk 插件包更新升级。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整屏幕墙工作台完全拆分为独立 Tier-2 隔离沙箱插件（ABI 1.5.0），完整支持自定义文件夹、dHash 增量缩略图、AMOLED 批量熄屏、虚拟机开关机、全屏切换及 10 国语言包。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,100 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "desk.offline": "离线",
+    "desk.wallAdd": "选择设备",
+    "desk.wallAuto": "自动连接在线设备",
+    "desk.wallAutomatic": "自动连接已开启",
+    "desk.wallDisplay": "画面比例",
+    "desk.wallEmpty": "把设备放到同一个屏幕",
+    "desk.wallEmptyDesc": "选择要查看的设备。连接后，双击画面即可在独立窗口打开。",
+    "desk.wallEmptySource": "暂无可添加的设备。",
+    "desk.wallGrid": "每行屏幕数",
+    "desk.wallInterval": "刷新间隔",
+    "desk.wallManage": "管理设备",
+    "desk.wallNoSearch": "找不到匹配设备，请尝试其他名称。",
+    "desk.wallPreferences": "显示与连接",
+    "desk.wallReady": "连接 {n} 台设备",
+    "desk.wallReadyHint": "切换后立即生效。",
+    "desk.wallSelection": "已选 {n} 台设备",
+    "hosts.batteryBadge": "{pct}%",
+    "hosts.pathDirectP2p": "P2P 直连",
+    "hosts.pathLanDirect": "局域网直连",
+    "hosts.pathOfficialRelay": "官方验签节点",
+    "hosts.pathSelfHosted": "自建节点中转",
+    "hosts.pinNeededBadge": "需安全码",
+    "proHome.statusOnline": "在线",
+    "wall.addedToFolderToast": "已将 {name} 加入分组「{folder}」",
+    "wall.addedToast": "已固定到屏幕墙：{name}",
+    "wall.autoConnectHint": "打开屏幕墙时自动连接在线且免安全码的上墙设备",
+    "wall.badgeLive": "实时 {count}",
+    "wall.badgeOffline": "离线 {count}",
+    "wall.badgeReady": "待命 {count}",
+    "wall.batchBlackoutBtn": "批量伪息屏",
+    "wall.batchConnectedToast": "正在批量接入屏幕墙上的 {count} 台在线设备...",
+    "wall.batchWakeBtn": "批量唤醒",
+    "wall.blackoutBtn": "伪息屏",
+    "wall.bootVmBtn": "启动实例",
+    "wall.clearAllBtn": "清空屏幕墙",
+    "wall.clearFolderBtn": "清空分组",
+    "wall.connectTileBtn": "接入画面",
+    "wall.connectWithPinHint": "需输入安全码验证",
+    "wall.exitFullscreenBtn": "退出全屏",
+    "wall.fitContain": "等比完整",
+    "wall.fitContainHint": "完整保留屏幕原始比例，不裁切边缘内容",
+    "wall.fitCover": "铺满视窗",
+    "wall.fitCoverHint": "画面铺满宫格视窗，消除上下或左右黑边",
+    "wall.folderAll": "全部",
+    "wall.folderCancelBtn": "取消",
+    "wall.folderCreateBtn": "新建分组",
+    "wall.folderCreatedToast": "已创建分组：{name}",
+    "wall.folderDeleteBtn": "删除分组",
+    "wall.folderDeleteConfirm": "确定删除分组「{name}」吗？组内设备仍会保留在「全部」视图中。",
+    "wall.folderDeletedToast": "已删除分组：{name}",
+    "wall.folderEmptyDesc": "点击管理设备，将已上墙或在线设备加入该分组，便于集中巡检。",
+    "wall.folderEmptyTitle": "分组「{name}」暂无设备",
+    "wall.folderNamePlaceholder": "分组名称（如 办公室、生产服务器）",
+    "wall.folderNewTitle": "新建屏幕墙分组",
+    "wall.folderRenameBtn": "重命名",
+    "wall.folderRenameTitle": "重命名分组",
+    "wall.folderRenamedToast": "已重命名分组为：{name}",
+    "wall.folderSaveBtn": "保存",
+    "wall.fullscreenBtn": "全屏",
+    "wall.headlessTileHint": "无图形界面 Linux 主机，可直接开启持久化远程终端。",
+    "wall.layout2x2": "2x2",
+    "wall.layout3x3": "3x3",
+    "wall.layout4x4": "4x4",
+    "wall.layoutAuto": "自适应",
+    "wall.offlineTileHint": "设备当前离线，已保留上墙席位，重新上线后将自动恢复巡检。",
+    "wall.openTerminalBtn": "终端",
+    "wall.openWindowBtn": "独立窗口精控",
+    "wall.pickerDoneBtn": "完成",
+    "wall.pickerFolderSubtitle": "勾选需要加入分组「{folder}」的设备（当前 {count} 台）",
+    "wall.pickerSearchPlaceholder": "按设备名称、系统或 IP 筛选...",
+    "wall.pickerSelectAllOnline": "全选在线设备",
+    "wall.refresh1s": "1秒",
+    "wall.refresh3s": "3秒",
+    "wall.refresh5s": "5秒",
+    "wall.refreshNowBtn": "刷新",
+    "wall.refreshPaused": "已暂停",
+    "wall.refreshTileBtn": "刷新画面快照",
+    "wall.removeTileBtn": "移出屏幕墙",
+    "wall.removedFromFolderToast": "已将 {name} 移出分组「{folder}」",
+    "wall.removedToast": "已从屏幕墙移除：{name}",
+    "wall.standbyTileHint": "设备当前在线，点击「接入画面」即可开启省流实时巡检。",
+    "wall.stateConnecting": "连接中...",
+    "wall.stateHeadless": "无头终端",
+    "wall.stateLive": "实时",
+    "wall.stateOffline": "已离线",
+    "wall.stateReady": "在线 · 待命",
+    "wall.stateStopped": "已关机",
+    "wall.stopVmBtn": "关闭实例",
+    "wall.updatedJustNow": "实时同步",
+    "wall.updatedSecsAgo": "{sec}秒前",
+    "wall.viewOnlyBtn": "仅观看",
+    "wall.waitingFirstSnap": "正在抓取实时快照...",
+    "wall.wakeBtn": "唤醒",
+    "wall.openTransferBtn": "文件传输"
+  }
 }

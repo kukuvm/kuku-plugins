@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "主机 TOTP 驗證器",
+  "description": "本机離線身份驗證器（6 位動態口令）二次連線驗證、復原碼与受信任控制端策略",
+  "guide": {
+    "summary": "使用本機 AEAD 加密存储的離線 RFC 6238 動態口令为被控端提供二次連線校验。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在被控端启用主机 TOTP 動態口令外掛。\n2. 在設定中绑定驗證器 App。\n3. 選擇關閉、仅 TOTP 或密码加 TOTP 模式。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "默认可免验已信任主控端，也可開啟严格模式要求每次校验。请妥善離線儲存復原碼。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将主机 TOTP 驗證器升级为零金鑰泄露的独立 v1.1.0 安全态势面板，通过受信任原生安全弹窗完成绑定与復原碼管理，支援 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供離線本機 AEAD 金鑰存储与校验策略配置。"
+      }
+    ]
+  },
+  "messages": {
+    "ht.manageBtn": "管理驗證器绑定与復原碼",
+    "ht.notConfigured": "未绑定",
+    "ht.title": "本机離線 TOTP 動態口令校验",
+    "ht.zeroSecretNote": "零金鑰隔离边界：TOTP 种子金鑰与一次性復原碼仅存于原生 AEAD 加密仓，绝不跨越沙箱消息通道。"
+  }
+}

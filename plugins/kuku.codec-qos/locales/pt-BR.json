@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "locale": "pt-BR",
+  "display_name": "Codec & Bitrate Tuning",
+  "description": "Video codec & GPU picker, Data Saver, LAN/WAN/relay bitrate ceilings, and diagnostics badges",
+  "guide": {
+    "summary": "Tune video codec preferences, bitrate caps, target FPS, data saver mode, and P2P vs. relay fallback strategy.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Codec & Bitrate Tuning in Plugin Center.\n2. Open Settings to select preferred codec (Auto/H.264/HEVC/AV1/VP9) and bitrate profile.\n3. Changes take effect on active or next remote sessions."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Use Data Saver mode on 3M/5M relay or mobile hotspot links to minimize bandwidth and keep input latency responsive."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Codec & Bitrate Tuning to standalone v1.1.0 Dynamic Balance QoS v3 console with codec, FPS, bitrate, route policy, and 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with Dynamic Balance QoS and P2P/relay policy controls."
+      }
+    ]
+  },
+  "messages": {
+    "cq.codec": "Preferred Video Codec",
+    "cq.openDisplaySettings": "Open Display & Encoder Settings",
+    "cq.preferLan": "Prioritize LAN Direct Discovery & Zero-Relay",
+    "cq.routeMode": "Transport Route Policy",
+    "cq.showBadges": "Show advanced codec & BPP diagnostics badges",
+    "cq.title": "Codec & Dynamic Balance QoS"
+  }
+}

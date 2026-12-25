@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "快捷鍵与老闆鍵",
+  "description": "自定义遠端控制快捷鍵映射与一键老闆鍵（静音与隐藏托盘）",
+  "guide": {
+    "summary": "自定义全局快捷鍵、老闆鍵快速隐藏与远端系統热键透传規則。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用快捷鍵与老闆鍵外掛。\n2. 在設定中自定义老闆鍵及输入切換组合键。\n3. 儲存后立即在目前会话生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "部分系統级热键在桌面端可能需要辅助功能或输入监控權限才能拦截。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将快捷鍵与老闆鍵外掛升级为独立 v1.1.0 组合键预览与快捷鍵配置啟動面板，内置 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供独立快捷鍵与老闆鍵配置界面。"
+      }
+    ]
+  },
+  "messages": {
+    "hk.desc": "一鍵隱藏所有遠控視窗、自動靜音遠端聲音，並支援自訂全部遠控畫面快捷鍵。",
+    "hk.enableBossKey": "啟用一鍵老闆鍵",
+    "hk.errConflict": "目前熱鍵已被其他程式佔用，請重新錄製組合鍵。",
+    "hk.errGeneric": "全域老闆鍵註冊失敗",
+    "hk.errNeedModifier": "請至少包含 Ctrl / Alt / Shift / Cmd 修飾鍵",
+    "hk.errUnsupportedKey": "暫不支援該按鍵組合",
+    "hk.hideTray": "隱藏視窗時同時隱藏系統匣圖示",
+    "hk.muteAudio": "觸發老闆鍵時自動靜音遠端音訊",
+    "hk.openShortcutsBtn": "自訂全部遠控畫面快捷鍵 →",
+    "hk.recordIdleHint": "點擊右側按鈕可直接錄製新組合鍵",
+    "hk.recordingBtn": "請按鍵…",
+    "hk.recordingHint": "請按下修飾鍵 + 按鍵（按 Esc 取消）…",
+    "hk.shortcutLabel": "老闆鍵觸發熱鍵",
+    "hk.statusActive": "已生效",
+    "hk.statusConflict": "熱鍵衝突",
+    "hk.statusOff": "未開啟",
+    "hk.testBtn": "測試觸發",
+    "hk.title": "快捷鍵與老闆鍵"
+  }
+}

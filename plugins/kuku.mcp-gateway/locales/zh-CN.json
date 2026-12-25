@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, device.list:read。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, device.list:read。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将 AI MCP 控制网关升级为独立 v1.1.0 沙箱控制台，内置 Claude Desktop 与 Cursor MCP 配置生成器及 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,21 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "mcp.allowHost": "允许受控 AI MCP 会话访问本机被控服务",
+    "mcp.allowOperate": "允许 AI 执行控制与写操作（键鼠 / 终端输入）",
+    "mcp.copied": "已复制真实 MCP 客户端 JSON 配置",
+    "mcp.copyConfig": "复制配置",
+    "mcp.disabled": "待启动",
+    "mcp.emergencyPauseLabel": "人工紧急接管与暂停 AI 操作 (Ctrl+Alt+Shift+P)",
+    "mcp.enableService": "启动本机 AI MCP 网关服务",
+    "mcp.enabled": "运行中",
+    "mcp.listenPort": "本地回环监听端口",
+    "mcp.pauseOperateBtn": "紧急暂停 AI 操作",
+    "mcp.resumeOperateBtn": "恢复 AI 操作",
+    "mcp.runningTools": "网关运行中 · {count} 个工具",
+    "mcp.standby": "本机服务待启动",
+    "mcp.subtitle": "插件已启用；开启下方「启动本机 AI MCP 网关服务」后，Claude Desktop / Cursor 等本地 AI 客户端即可接入。",
+    "mcp.title": "AI MCP 控制网关"
+  }
 }

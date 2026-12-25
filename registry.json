@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "host_plugin_api": 1,
-  "abi_version": "1.4.0",
+  "abi_version": "1.6.0",
   "plugin_count": 19,
   "profiles": {
     "minimal": {
@@ -20,11 +20,9 @@
         "kuku.app-launcher",
         "kuku.vm-kukuvm",
         "kuku.touch-keymap",
-        "kuku.virtual-display",
         "kuku.mic-uplink",
         "kuku.power-control",
         "kuku.codec-qos",
-        "kuku.unattended-host",
         "kuku.host-totp",
         "kuku.hotkeys"
       ]
@@ -43,13 +41,11 @@
         "kuku.vm-kukuvm",
         "kuku.touch-keymap",
         "kuku.gamepad-vigem",
-        "kuku.virtual-display",
         "kuku.mic-uplink",
         "kuku.power-control",
         "kuku.piv-security",
         "kuku.labs-gfx",
         "kuku.codec-qos",
-        "kuku.unattended-host",
         "kuku.host-totp",
         "kuku.hotkeys"
       ]
@@ -58,7 +54,7 @@
   "plugins": [
     {
       "id": "kuku.app-launcher",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -90,7 +86,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -128,13 +132,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted full Remote App Launcher grid, orientation selector, shortcut/WebClip actions, APK inspector/installer bar, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将完整远程应用启动器图标网格、横竖屏方向选择、桌面快捷方式/WebClip、APK 解析安装栏及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -165,7 +182,7 @@
     },
     {
       "id": "kuku.codec-qos",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -196,7 +213,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -234,13 +259,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Codec & Bitrate Tuning to standalone v1.1.0 Dynamic Balance QoS v3 console with codec, FPS, bitrate, route policy, and 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将编解码与码率调优升级为独立 v1.1.0 动态平衡 QoS v3 调优台，支持编码格式、帧率、码率上限、路由策略及 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -269,7 +307,7 @@
     },
     {
       "id": "kuku.file-tools",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -299,7 +337,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -337,13 +383,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send, device.list:read, fs.scoped:readwrite.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send, device.list:read, fs.scoped:readwrite。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted full dual-pane File Manager workspace, transfer queue drawer, host filesystem scope selector, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将完整双栏文件管理器工作台、后台传输队列抽屉、被控端目录沙箱范围配置及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -363,7 +422,9 @@
         "ui.settings",
         "ui.workspace",
         "clipboard:readwrite",
-        "krp.ext:send"
+        "krp.ext:send",
+        "device.list:read",
+        "fs.scoped:readwrite"
       ],
       "slots": [
         "nav.workspace",
@@ -373,7 +434,7 @@
     },
     {
       "id": "kuku.folder-mapping",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -403,7 +464,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -441,13 +510,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, fs.scoped:readwrite, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted full Folder Mapping diff planner, glob exclude engine, 4-mode sync executor, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将完整文件夹映射差异规划器、Glob 忽略引擎、四模式同步执行器及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -479,7 +561,7 @@
     },
     {
       "id": "kuku.gamepad-vigem",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -507,7 +589,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -545,13 +635,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Gamepad Passthrough & ViGEm to standalone v1.1.0 sandbox tester & virtual target configurator with 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将实体手柄透传与虚拟手柄升级为独立 v1.1.0 沙箱摇杆测试器与虚拟型号配置面板，支持 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -581,7 +684,7 @@
     },
     {
       "id": "kuku.host-totp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -611,7 +714,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -649,13 +760,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Host TOTP Authenticator to zero-secret v1.1.0 posture inspector with trusted native setup dialog handoff and 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将主机 TOTP 验证器升级为零密钥泄露的独立 v1.1.0 安全态势面板，通过受信任原生安全弹窗完成绑定与恢复码管理，支持 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -681,7 +805,7 @@
     },
     {
       "id": "kuku.hotkeys",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -709,7 +833,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -747,13 +879,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Hotkeys & Boss Key plugin to standalone v1.1.0 chord inspector & shortcut settings launcher with 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将快捷键与老板键插件升级为独立 v1.1.0 组合键预览与快捷键配置启动面板，内置 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -779,7 +924,7 @@
     },
     {
       "id": "kuku.labs-gfx",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -808,7 +953,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -846,13 +999,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded KuKu-GFX Hybrid Lab to standalone v1.1.0 hybrid lossless tile configurator & bandwidth estimator with 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将 KuKu-GFX 混合无损实验室升级为独立 v1.1.0 无损图块开关与带宽评估面板，内置 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -879,7 +1045,7 @@
     },
     {
       "id": "kuku.mcp-gateway",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -906,7 +1072,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -944,13 +1118,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, device.list:read.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, device.list:read.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded AI MCP Gateway to standalone v1.1.0 sandbox console with Claude Desktop & Cursor MCP JSON config generator and 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将 AI MCP 控制网关升级为独立 v1.1.0 沙箱控制台，内置 Claude Desktop 与 Cursor MCP 配置生成器及 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -977,7 +1164,7 @@
     },
     {
       "id": "kuku.mic-uplink",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -1007,7 +1194,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1045,13 +1240,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Microphone Uplink to standalone v1.1.0 Opus uplink bandwidth estimator & echo-suppression settings console with 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将麦克风上行与虚拟麦克风升级为独立 v1.1.0 Opus 语音带宽估算与回声抑制设置面板，内置 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1080,7 +1288,7 @@
     },
     {
       "id": "kuku.piv-security",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -1107,7 +1315,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1145,13 +1361,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Hardware PIV Security Key plugin to zero-PIN v1.1.0 smart-card status & lock-on-removal policy console with 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将 PIV 硬件安全密钥插件升级为零 PIN 泄露的独立 v1.1.0 智能卡状态与拔卡锁定策略面板，支持 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1177,7 +1406,7 @@
     },
     {
       "id": "kuku.port-mapping",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -1205,7 +1434,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1243,13 +1480,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted full TCP & SOCKS5 Port Mapping console, 9 service presets, target probing, free-port picker, ephemeral tunnel manager, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将完整 TCP 与 SOCKS5 端口映射控制台、9 类服务预设模板、目标探测、空闲端口分配、临时隧道管理及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1268,7 +1518,8 @@
         "storage.local",
         "ui.settings",
         "device.list:read",
-        "krp.ext:send"
+        "krp.ext:send",
+        "ui.workspace"
       ],
       "slots": [
         "device.action",
@@ -1278,7 +1529,7 @@
     },
     {
       "id": "kuku.power-control",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -1309,7 +1560,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1347,13 +1606,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted Remote Power & Wake-on-LAN console, MAC/broadcast validator, host NIC WoL readiness inspector, E2EE Power Webhook handoff, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将远程电源与 Wake-on-LAN 唤醒面板、MAC/广播地址校验引擎、本机网卡唤醒就绪检测、端到端加密电源 Webhook 入口及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1372,7 +1644,8 @@
         "storage.local",
         "ui.settings",
         "device.list:read",
-        "krp.ext:send"
+        "krp.ext:send",
+        "ui.workspace"
       ],
       "slots": [
         "device.action",
@@ -1382,7 +1655,7 @@
     },
     {
       "id": "kuku.screen-wall",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -1395,6 +1668,8 @@
         "macos",
         "linux",
         "android_full",
+        "android_controller",
+        "ios",
         "web",
         "store_bundled"
       ],
@@ -1404,21 +1679,29 @@
         "en": "Multi-Screen Wall"
       },
       "description": {
-        "zh-CN": "在单窗口网格中实时监控并快速切换多台设备",
-        "en": "Monitor and jump between multiple remote devices in a live grid"
+        "zh-CN": "在单窗口网格中实时监控、分组管理并快速切换多台设备",
+        "en": "Monitor, organize in custom folders, and jump between multiple remote devices in a live grid"
       },
       "i18n": {
         "default_locale": "en",
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
         "summary": {
-          "en": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with auto-cycling previews.",
-          "zh-CN": "在可定制的网格电视墙中同时监控多台远程主机画面，支持置顶与轮播预览。"
+          "en": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with custom folders, incremental dHash thumbnails, and one-click session jumps.",
+          "zh-CN": "在可定制的网格屏幕墙中同时监控多台远程主机画面，支持自定义文件夹分组、增量缩略图刷新与一键进入远控/终端/文件传输。"
         },
         "sections": [
           {
@@ -1428,8 +1711,8 @@
               "zh-CN": "快速开始"
             },
             "body": {
-              "en": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, adjust grid columns, and click any tile to jump into full control.",
-              "zh-CN": "1. 在插件中心启用多屏电视墙插件。\n2. 打开电视墙工作台标签。\n3. 置顶常用设备并调整列数，点击任意画面即可进入全屏控制。"
+              "en": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, organize them into custom folders, adjust grid layout, and double-click any live tile to jump into full control.",
+              "zh-CN": "1. 在插件中心启用多机屏幕墙插件。\n2. 打开屏幕墙工作台标签。\n3. 置顶常用设备并创建自定义文件夹分类，调整网格列数，双击任意在线画面即可进入全屏控制。"
             }
           },
           {
@@ -1439,8 +1722,8 @@
               "zh-CN": "使用与配置"
             },
             "body": {
-              "en": "Lowering preview FPS or tile count reduces bandwidth usage when monitoring many hosts simultaneously.",
-              "zh-CN": "同时监控多台主机时，可适当调低预览帧率或列数以节省带宽。"
+              "en": "The plugin polls changed thumbnails using perceptual dHash diffing with bounded concurrency (4). Lowering refresh cadence or switching to All vs. folder view reduces bandwidth when monitoring many hosts.",
+              "zh-CN": "插件使用 dHash 感知哈希增量刷新缩略图并限制最大并发数（4），降低刷新频率或按文件夹分组查看可显著节省带宽。"
             }
           },
           {
@@ -1450,13 +1733,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send.\nThis reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send。\n本参考插件运行在 KuKu 零同源隔离沙箱与严格 CSP 中，可独立通过 .kpk 插件包更新升级。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted full Screen Wall workspace into standalone Tier-2 sandbox plugin (ABI 1.5.0) with custom folders, dHash incremental live thumbnails, batch AMOLED blackout, VM lifecycle controls, fullscreen toggle, and 10-locale translations.",
+                "zh-CN": "将完整屏幕墙工作台完全拆分为独立 Tier-2 隔离沙箱插件（ABI 1.5.0），完整支持自定义文件夹、dHash 增量缩略图、AMOLED 批量熄屏、虚拟机开关机、全屏切换及 10 国语言包。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1476,6 +1772,8 @@
         "ui.settings",
         "ui.workspace",
         "device.list:read",
+        "session.lifecycle:read",
+        "session.frame:snapshot",
         "krp.ext:send"
       ],
       "slots": [
@@ -1486,7 +1784,7 @@
     },
     {
       "id": "kuku.terminal",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 3,
@@ -1516,7 +1814,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1554,13 +1860,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Remote Terminal & SSH plugin to standalone v1.1.0 sandbox launcher & host policy console (ABI 1.6.0) with 10-locale bundles.",
+                "zh-CN": "将远程终端与 SSH 插件升级为独立 v1.1.0 沙箱启动器与被控策略面板（ABI 1.6.0），内置 10 国语言包。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1592,7 +1911,7 @@
     },
     {
       "id": "kuku.touch-keymap",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -1623,7 +1942,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1661,13 +1988,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Upgraded Touch Keymap Overlay to standalone v1.1.0 Keymap Preset Studio with preset switching, opacity control, offline share-code import/export, and 10-locale bundles (ABI 1.6.0).",
+                "zh-CN": "将触控虚拟键位映射升级为独立 v1.1.0 键位预设工作台，支持预设激活、透明度调节、离线分享码导入导出及 10 国语言包（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1697,206 +2037,8 @@
       "manifest_path": "plugins/kuku.touch-keymap/manifest.json"
     },
     {
-      "id": "kuku.unattended-host",
-      "version": "1.0.0",
-      "publisher": "kuku-official",
-      "trust_tier": "official",
-      "runtime_tier": 2,
-      "topology": "host_only",
-      "category": "ops",
-      "license": "Apache-2.0",
-      "host_plugin_api": 1,
-      "supported_platforms": [
-        "windows",
-        "macos",
-        "linux",
-        "store_bundled"
-      ],
-      "store_bundled": true,
-      "display_name": {
-        "zh-CN": "无人值守与防休眠",
-        "en": "Unattended & Keep-Awake"
-      },
-      "description": {
-        "zh-CN": "系统防休眠保活、开机预登录与锁屏前后台守护服务控制",
-        "en": "System keep-awake guard and pre-login / lockscreen background host service controls"
-      },
-      "i18n": {
-        "default_locale": "en",
-        "locales_dir": "locales",
-        "supported_locales": [
-          "en",
-          "zh-CN"
-        ]
-      },
-      "guide": {
-        "summary": {
-          "en": "Keep desktop hosts awake during remote access, manage unattended service startup, and configure idle auto-lock behavior.",
-          "zh-CN": "管理被控端防休眠保活、无人值守开机自启与空闲自动锁屏策略。"
-        },
-        "sections": [
-          {
-            "id": "quick-start",
-            "title": {
-              "en": "Quick Start",
-              "zh-CN": "快速开始"
-            },
-            "body": {
-              "en": "1. Enable Unattended & Keep-Awake on your desktop host.\n2. Open Settings to configure sleep prevention and idle lock thresholds.\n3. Save to apply immediately to the host agent.",
-              "zh-CN": "1. 在桌面端启用无人值守与保活插件。\n2. 在设置中调整防休眠与空闲锁屏阈值。\n3. 保存后立即下发至本机被控服务。"
-            }
-          },
-          {
-            "id": "usage-tips",
-            "title": {
-              "en": "Usage & Configuration",
-              "zh-CN": "使用与配置"
-            },
-            "body": {
-              "en": "Pre-login privileged system daemons keep plugins hard-disabled for security isolation.",
-              "zh-CN": "登录前系统级特权服务中插件会被强制硬禁用，确保系统安全隔离。"
-            }
-          },
-          {
-            "id": "permissions",
-            "title": {
-              "en": "Permissions & Security",
-              "zh-CN": "权限与安全"
-            },
-            "body": {
-              "en": "Declared permissions: storage.local, ui.settings.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
-            }
-          }
-        ]
-      },
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-24",
-          "changes": [
-            {
-              "type": "feat",
-              "text": {
-                "en": "Initial official plugin release with unattended keep-awake settings UI.",
-                "zh-CN": "官方插件首个正式版本，提供无人值守保活与锁屏设置界面。"
-              }
-            }
-          ]
-        }
-      ],
-      "permissions": [
-        "storage.local",
-        "ui.settings"
-      ],
-      "slots": [
-        "settings.section"
-      ],
-      "manifest_path": "plugins/kuku.unattended-host/manifest.json"
-    },
-    {
-      "id": "kuku.virtual-display",
-      "version": "1.0.0",
-      "publisher": "kuku-official",
-      "trust_tier": "official",
-      "runtime_tier": 3,
-      "topology": "dual_peer",
-      "category": "display",
-      "license": "Apache-2.0",
-      "host_plugin_api": 1,
-      "supported_platforms": [
-        "windows",
-        "macos",
-        "store_bundled"
-      ],
-      "store_bundled": true,
-      "display_name": {
-        "zh-CN": "虚拟显示器与无线副屏",
-        "en": "Virtual Display & Wireless Screen"
-      },
-      "description": {
-        "zh-CN": "无头虚拟屏 VDD 驱动管理与跨设备无线扩展副屏",
-        "en": "Headless virtual display driver (VDD) and wireless second screen"
-      },
-      "i18n": {
-        "default_locale": "en",
-        "locales_dir": "locales",
-        "supported_locales": [
-          "en",
-          "zh-CN"
-        ]
-      },
-      "guide": {
-        "summary": {
-          "en": "Create virtual monitors or attach wireless extended displays so headless hosts can render crisp desktop resolutions.",
-          "zh-CN": "为无头主机或扩展场景创建虚拟显示器或连接无线副屏，输出清晰桌面分辨率。"
-        },
-        "sections": [
-          {
-            "id": "quick-start",
-            "title": {
-              "en": "Quick Start",
-              "zh-CN": "快速开始"
-            },
-            "body": {
-              "en": "1. Enable Virtual Display & Wireless Screen in Plugin Center.\n2. Click Virtual Display on a connected host card.\n3. Select desired resolution and refresh rate to add or remove a virtual screen.",
-              "zh-CN": "1. 在插件中心启用虚拟显示器与无线副屏插件。\n2. 在已连接主机卡片点击虚拟显示器。\n3. 选择分辨率与刷新率即可增删虚拟屏幕。"
-            }
-          },
-          {
-            "id": "usage-tips",
-            "title": {
-              "en": "Usage & Configuration",
-              "zh-CN": "使用与配置"
-            },
-            "body": {
-              "en": "Virtual monitor creation depends on host OS driver availability (e.g., Windows IDD or macOS virtual display).",
-              "zh-CN": "虚拟显示器能力依赖被控端系统驱动（如 Windows IDD 或 macOS 虚拟显示接口）。"
-            }
-          },
-          {
-            "id": "permissions",
-            "title": {
-              "en": "Permissions & Security",
-              "zh-CN": "权限与安全"
-            },
-            "body": {
-              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
-            }
-          }
-        ]
-      },
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-24",
-          "changes": [
-            {
-              "type": "feat",
-              "text": {
-                "en": "Initial official plugin release with resolution presets and wireless screen toggle.",
-                "zh-CN": "官方插件首个正式版本，提供分辨率预设与无线副屏控制界面。"
-              }
-            }
-          ]
-        }
-      ],
-      "permissions": [
-        "storage.local",
-        "ui.settings",
-        "device.list:read",
-        "krp.ext:send"
-      ],
-      "slots": [
-        "device.action",
-        "settings.section"
-      ],
-      "manifest_path": "plugins/kuku.virtual-display/manifest.json"
-    },
-    {
       "id": "kuku.vm-kukuvm",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -1928,7 +2070,15 @@
         "locales_dir": "locales",
         "supported_locales": [
           "en",
-          "zh-CN"
+          "zh-CN",
+          "zh-TW",
+          "ja",
+          "es",
+          "de",
+          "pt-BR",
+          "ru",
+          "ko",
+          "fr"
         ]
       },
       "guide": {
@@ -1966,13 +2116,26 @@
               "zh-CN": "权限与安全"
             },
             "body": {
-              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+              "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+              "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
             }
           }
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Extracted KuKuVM & EmulatorProvider manager, live VM instance start/stop/connect controls, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+                "zh-CN": "将 KuKuVM 与模拟器 Provider 管理器、虚拟机实例在线启停/直连控制及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -1991,7 +2154,9 @@
         "storage.local",
         "ui.settings",
         "device.list:read",
-        "krp.ext:send"
+        "krp.ext:send",
+        "ui.workspace",
+        "session.lifecycle:read"
       ],
       "slots": [
         "device.action",

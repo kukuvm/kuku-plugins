@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "locale": "es",
+  "display_name": "Hotkeys & Boss Key",
+  "description": "Custom remote shortcut bindings and one-key Boss Key (mute audio & hide tray)",
+  "guide": {
+    "summary": "Customize global shortcuts, boss key hide/show behavior, and remote hotkey pass-through rules.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Hotkeys & Boss Key in Plugin Center.\n2. Open Settings to assign custom key combos for hiding windows or toggling remote input.\n3. Save to apply immediately across active sessions."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Some OS-reserved shortcuts may require accessibility or input monitoring permission on desktop hosts."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Hotkeys & Boss Key plugin to standalone v1.1.0 chord inspector & shortcut settings launcher with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone hotkeys configuration UI."
+      }
+    ]
+  },
+  "messages": {
+    "hk.desc": "OS-level global shortcut hooks are registered by the native desktop shell without exposing raw keystrokes to plugins.",
+    "hk.enableBossKey": "Enable One-Key Boss Key",
+    "hk.errConflict": "This shortcut is already in use by another app. Please record a different combo.",
+    "hk.errGeneric": "Failed to register global shortcut",
+    "hk.errNeedModifier": "Please include Ctrl, Alt, Shift, or Cmd/Win",
+    "hk.errUnsupportedKey": "Unsupported key combination",
+    "hk.hideTray": "Also hide system tray icon when hidden",
+    "hk.muteAudio": "Mute remote audio when Boss Key triggers",
+    "hk.openShortcutsBtn": "Customize Shortcuts & Boss Key",
+    "hk.recordIdleHint": "Click the shortcut button on the right to record a new key combo",
+    "hk.recordingBtn": "Press keys...",
+    "hk.recordingHint": "Press modifier + key now (Esc to cancel)...",
+    "hk.shortcutLabel": "Boss Key Shortcut",
+    "hk.statusActive": "Active",
+    "hk.statusConflict": "Hotkey Conflict",
+    "hk.statusOff": "Off",
+    "hk.testBtn": "Test",
+    "hk.title": "Hotkeys & Boss Key"
+  }
+}

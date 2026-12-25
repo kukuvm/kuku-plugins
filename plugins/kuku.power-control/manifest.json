@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "kuku.power-control",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "kuku-official",
   "trust_tier": "official",
   "runtime_tier": 2,
@@ -40,7 +40,8 @@
     "storage.local",
     "ui.settings",
     "device.list:read",
-    "krp.ext:send"
+    "krp.ext:send",
+    "ui.workspace"
   ],
   "slots": [
     {
@@ -62,7 +63,15 @@
     },
     {
       "id": "settings.section",
-      "mode": "custom_panel"
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "远程电源与唤醒 (WoL)",
+          "en": "Remote Power & WoL"
+        },
+        "icon": "sliders"
+      }
     }
   ],
   "search_keywords": [
@@ -102,7 +111,15 @@
     "locales_dir": "locales",
     "supported_locales": [
       "en",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "es",
+      "de",
+      "pt-BR",
+      "ru",
+      "ko",
+      "fr"
     ]
   },
   "guide": {
@@ -140,13 +157,26 @@
           "zh-CN": "权限与安全"
         },
         "body": {
-          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
         }
       }
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Extracted Remote Power & Wake-on-LAN console, MAC/broadcast validator, host NIC WoL readiness inspector, E2EE Power Webhook handoff, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+            "zh-CN": "将远程电源与 Wake-on-LAN 唤醒面板、MAC/广播地址校验引擎、本机网卡唤醒就绪检测、端到端加密电源 Webhook 入口及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+          }
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-24",

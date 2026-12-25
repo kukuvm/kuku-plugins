@@ -9,11 +9,9 @@
     "kuku.app-launcher",
     "kuku.vm-kukuvm",
     "kuku.touch-keymap",
-    "kuku.virtual-display",
     "kuku.mic-uplink",
     "kuku.power-control",
     "kuku.codec-qos",
-    "kuku.unattended-host",
     "kuku.host-totp",
     "kuku.hotkeys"
   ]

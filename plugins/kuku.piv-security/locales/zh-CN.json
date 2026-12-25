@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将 PIV 硬件安全密钥插件升级为零 PIN 泄露的独立 v1.1.0 智能卡状态与拔卡锁定策略面板，支持 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,10 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "piv.lockOnRemoval": "拔出硬件安全密钥时自动锁定客户端",
+    "piv.openSecurityBtn": "打开安全与硬件密钥设置",
+    "piv.title": "PIV 硬件安全密钥（YubiKey / 智能卡）",
+    "piv.zeroPinNote": "PIV PIN 码输入与智能卡 APDU 签名仅在原生受信任安全内核执行，绝不暴露给插件沙箱。"
+  }
 }

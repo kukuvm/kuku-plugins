@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "编解码与位元率调优",
+  "description": "视频編碼器与 GPU 選擇、省流模式、LAN/WAN/中繼位元率上限与高级诊断徽标",
+  "guide": {
+    "summary": "调整视频編碼偏好、位元率上限、目标幀率、省流模式及 P2P/中繼回退策略。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用编解码与位元率调优外掛。\n2. 在設定中選擇首选編碼（自动/H.264/HEVC/AV1/VP9）与位元率档位。\n3. 策略会在目前或下次会话生效。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "在 3M/5M 中繼或移动热点下建议開啟省流模式以降低带宽并保持操作跟手。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将编解码与位元率调优升级为独立 v1.1.0 动态平衡 QoS v3 调优台，支援編碼格式、幀率、位元率上限、路由策略及 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供动态平衡 QoS 与 P2P/中繼策略调节。"
+      }
+    ]
+  },
+  "messages": {
+    "cq.codec": "首选视频编解码格式",
+    "cq.openDisplaySettings": "打开画面与显卡編碼設定",
+    "cq.preferLan": "局域网直連优先（免中繼零限速）",
+    "cq.routeMode": "傳輸链路路由策略",
+    "cq.showBadges": "顯示高级編碼与位元率诊断徽标",
+    "cq.title": "编解码与动态位元率调优"
+  }
+}

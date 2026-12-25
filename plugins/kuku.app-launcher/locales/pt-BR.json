@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "locale": "pt-BR",
+  "display_name": "App Launcher & Icons",
+  "description": "List and launch apps on remote Android devices with desktop shortcuts, WebClip links, and quick APK install entry.",
+  "guide": {
+    "summary": "Browse, pin, and launch applications directly on connected remote hosts with cached icons and quick shortcuts.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable App Launcher in Plugin Center.\n2. Open the Apps workspace tab or use the device action button.\n3. Click any app tile to launch it on the selected host."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Icon caches are refreshed automatically on demand and stored locally per device. Disable auto-refresh in plugin settings on slow narrowband links."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full Remote App Launcher grid, orientation selector, shortcut/WebClip actions, APK inspector/installer bar, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone ABI v1.3 UI, app launcher workspace, and icon sync."
+      }
+    ]
+  },
+  "messages": {
+    "al.apkInstaller": "Quick APK Installer",
+    "al.apkPathPlaceholder": "Local .apk file path...",
+    "al.autoLoad": "Auto-load app list on connect",
+    "al.chooseTarget": "Select Android target",
+    "al.emptyApps": "No apps loaded yet. Click Refresh Apps to query the device.",
+    "al.inspectBtn": "Inspect",
+    "al.installBtn": "Install APK",
+    "al.installing": "Installing...",
+    "al.launchBtn": "Launch",
+    "al.loadingApps": "Loading installed applications...",
+    "al.noTargets": "No Android targets available",
+    "al.openWorkspace": "Open App Launcher",
+    "al.oriAuto": "Orientation: Auto",
+    "al.oriLandscape": "Landscape",
+    "al.oriPortrait": "Portrait",
+    "al.pickApk": "Choose APK",
+    "al.pinBtn": "Shortcut",
+    "al.refreshBtn": "Refresh Apps",
+    "al.searchPlaceholder": "Search app or package...",
+    "al.selectTargetHint": "Select a connected or online Android device above.",
+    "al.showSystem": "System Apps",
+    "al.title": "App Launcher & Icons"
+  }
+}

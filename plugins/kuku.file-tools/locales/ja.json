@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "display_name": "File Manager & APK Tools",
+  "description": "Dual-pane file manager, file clipboard sync, scope sandbox, and APK installer",
+  "guide": {
+    "summary": "Transfer files between local and remote devices, sync clipboard items, and install APK packages on Android targets.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable File Manager & APK Tools in Plugin Center.\n2. Open the Files workspace tab to browse both endpoints.\n3. Drag, push, pull, or select an APK file to install on supported Android hosts."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Transfer concurrency and clipboard file sync limits can be tuned inside plugin settings. Only user-selected directories are accessed."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send, device.list:read, fs.scoped:readwrite.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full dual-pane File Manager workspace, transfer queue drawer, host filesystem scope selector, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone file manager and APK helper UI."
+      }
+    ]
+  },
+  "messages": {
+    "ft.androidPermHint": "Android All-Files Access is required to transfer files outside app storage.",
+    "ft.autoOpenDir": "Open destination folder after receive",
+    "ft.cancel": "Cancel",
+    "ft.chooseTarget": "Select remote device",
+    "ft.clearFinished": "Clear completed",
+    "ft.create": "Create",
+    "ft.drives": "Drives",
+    "ft.emptyDir": "This directory is empty.",
+    "ft.filterPlaceholder": "Filter files...",
+    "ft.folderNamePlaceholder": "Folder name",
+    "ft.folderTag": "Folder",
+    "ft.grantPerm": "Grant Permission",
+    "ft.installApk": "APK",
+    "ft.loading": "Loading directory...",
+    "ft.localTitle": "Local Computer",
+    "ft.newFolder": "New Folder",
+    "ft.noDevices": "No remote devices available",
+    "ft.openWorkspace": "Open File Manager",
+    "ft.pullBtn": "Download",
+    "ft.pushBtn": "Upload",
+    "ft.queueBtn": "Queue ({active}/{total})",
+    "ft.queueEmpty": "No recent file transfers.",
+    "ft.queueTitle": "Transfer Queue",
+    "ft.remoteTitle": "Remote Device",
+    "ft.scopeFull": "Full Filesystem",
+    "ft.scopeHome": "User Home Only",
+    "ft.scopeLabel": "Host Filesystem Access Scope",
+    "ft.scopeSandbox": "Shared Sandbox Folder",
+    "ft.selectDeviceHint": "Select a remote device above to browse its filesystem.",
+    "ft.sortModified": "Sort: Modified",
+    "ft.sortName": "Sort: Name",
+    "ft.sortSize": "Sort: Size",
+    "ft.upDir": "Parent folder",
+    "ft.uploadFiles": "Pick & Upload"
+  }
+}

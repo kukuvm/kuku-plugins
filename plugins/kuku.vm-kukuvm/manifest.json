@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "kuku.vm-kukuvm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "kuku-official",
   "trust_tier": "official",
   "runtime_tier": 2,
@@ -41,7 +41,9 @@
     "storage.local",
     "ui.settings",
     "device.list:read",
-    "krp.ext:send"
+    "krp.ext:send",
+    "ui.workspace",
+    "session.lifecycle:read"
   ],
   "slots": [
     {
@@ -108,7 +110,15 @@
     "locales_dir": "locales",
     "supported_locales": [
       "en",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "es",
+      "de",
+      "pt-BR",
+      "ru",
+      "ko",
+      "fr"
     ]
   },
   "guide": {
@@ -146,13 +156,26 @@
           "zh-CN": "权限与安全"
         },
         "body": {
-          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+          "en": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+          "zh-CN": "声明权限：storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace, session.lifecycle:read。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
         }
       }
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Extracted KuKuVM & EmulatorProvider manager, live VM instance start/stop/connect controls, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0).",
+            "zh-CN": "将 KuKuVM 与模拟器 Provider 管理器、虚拟机实例在线启停/直连控制及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+          }
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-24",

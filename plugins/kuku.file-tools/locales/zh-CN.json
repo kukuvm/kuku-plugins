@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, ui.workspace, clipboard:readwrite, krp.ext:send, device.list:read, fs.scoped:readwrite。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整双栏文件管理器工作台、后台传输队列抽屉、被控端目录沙箱范围配置及 10 国语言包完全拆分为独立 隔离沙箱插件（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,40 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "ft.androidPermHint": "需要授予 Android 所有文件访问权限才能读写公共目录。",
+    "ft.autoOpenDir": "接收完成后自动打开目录",
+    "ft.cancel": "取消",
+    "ft.chooseTarget": "选择远端设备",
+    "ft.clearFinished": "清理已完成",
+    "ft.create": "创建",
+    "ft.drives": "磁盘驱动器",
+    "ft.emptyDir": "当前目录为空。",
+    "ft.filterPlaceholder": "筛选文件名...",
+    "ft.folderNamePlaceholder": "输入文件夹名称",
+    "ft.folderTag": "文件夹",
+    "ft.grantPerm": "去授权",
+    "ft.installApk": "安装 APK",
+    "ft.loading": "正在读取目录...",
+    "ft.localTitle": "本地设备",
+    "ft.newFolder": "新建文件夹",
+    "ft.noDevices": "暂无可用远端设备",
+    "ft.openWorkspace": "打开文件管理器",
+    "ft.pullBtn": "拉取到本地",
+    "ft.pushBtn": "推送到远端",
+    "ft.queueBtn": "传输队列 ({active}/{total})",
+    "ft.queueEmpty": "暂无传输任务。",
+    "ft.queueTitle": "文件传输队列",
+    "ft.remoteTitle": "远端设备",
+    "ft.scopeFull": "完整文件系统",
+    "ft.scopeHome": "仅用户主目录",
+    "ft.scopeLabel": "本机被控文件系统访问范围",
+    "ft.scopeSandbox": "仅共享沙箱目录",
+    "ft.selectDeviceHint": "请在顶部选择一台远端设备以浏览文件。",
+    "ft.sortModified": "排序：修改时间",
+    "ft.sortName": "排序：名称",
+    "ft.sortSize": "排序：大小",
+    "ft.upDir": "上级目录",
+    "ft.uploadFiles": "选择并上传"
+  }
 }

@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "Permissions & Security",
-        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full Remote App Launcher grid, orientation selector, shortcut/WebClip actions, APK inspector/installer bar, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,28 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "al.apkInstaller": "Quick APK Installer",
+    "al.apkPathPlaceholder": "Local .apk file path...",
+    "al.autoLoad": "Auto-load app list on connect",
+    "al.chooseTarget": "Select Android target",
+    "al.emptyApps": "No apps loaded yet. Click Refresh Apps to query the device.",
+    "al.inspectBtn": "Inspect",
+    "al.installBtn": "Install APK",
+    "al.installing": "Installing...",
+    "al.launchBtn": "Launch",
+    "al.loadingApps": "Loading installed applications...",
+    "al.noTargets": "No Android targets available",
+    "al.openWorkspace": "Open App Launcher",
+    "al.oriAuto": "Orientation: Auto",
+    "al.oriLandscape": "Landscape",
+    "al.oriPortrait": "Portrait",
+    "al.pickApk": "Choose APK",
+    "al.pinBtn": "Shortcut",
+    "al.refreshBtn": "Refresh Apps",
+    "al.searchPlaceholder": "Search app or package...",
+    "al.selectTargetHint": "Select a connected or online Android device above.",
+    "al.showSystem": "System Apps",
+    "al.title": "App Launcher & Icons"
+  }
 }

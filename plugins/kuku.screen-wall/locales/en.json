@@ -2,28 +2,34 @@
   "schema_version": 1,
   "locale": "en",
   "display_name": "Multi-Screen Wall",
-  "description": "Monitor and jump between multiple remote devices in a live grid",
+  "description": "Monitor, organize in custom folders, and jump between multiple remote devices in a live grid",
   "guide": {
-    "summary": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with auto-cycling previews.",
+    "summary": "Monitor multiple remote hosts and screens simultaneously in a configurable bento grid wall with custom folders, incremental dHash thumbnails, and one-click session jumps.",
     "sections": [
       {
         "id": "quick-start",
         "title": "Quick Start",
-        "body": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, adjust grid columns, and click any tile to jump into full control."
+        "body": "1. Enable Multi-Screen Wall in Plugin Center.\n2. Open the Screen Wall workspace tab.\n3. Pin favorite devices, organize them into custom folders, adjust grid layout, and double-click any live tile to jump into full control."
       },
       {
         "id": "usage-tips",
         "title": "Usage & Configuration",
-        "body": "Lowering preview FPS or tile count reduces bandwidth usage when monitoring many hosts simultaneously."
+        "body": "The plugin polls changed thumbnails using perceptual dHash diffing with bounded concurrency (4). Lowering refresh cadence or switching to All vs. folder view reduces bandwidth when monitoring many hosts."
       },
       {
         "id": "permissions",
         "title": "Permissions & Security",
-        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center."
+        "body": "Declared permissions: storage.local, ui.settings, ui.workspace, device.list:read, session.lifecycle:read, session.frame:snapshot, krp.ext:send.\nThis reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP and can be updated independently via .kpk packages."
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full Screen Wall workspace into standalone Tier-2 sandbox plugin (ABI 1.5.0) with custom folders, dHash incremental live thumbnails, batch AMOLED blackout, VM lifecycle controls, fullscreen toggle, and 10-locale translations."
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,100 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "desk.offline": "Offline",
+    "desk.wallAdd": "Choose devices",
+    "desk.wallAuto": "Auto-connect online devices",
+    "desk.wallAutomatic": "Auto-connect is on",
+    "desk.wallDisplay": "Fit",
+    "desk.wallEmpty": "See your devices side by side",
+    "desk.wallEmptyDesc": "Choose which devices to show. Once connected, double-click a screen to open it in its own window.",
+    "desk.wallEmptySource": "No devices available to add.",
+    "desk.wallGrid": "Grid layout",
+    "desk.wallInterval": "Refresh interval",
+    "desk.wallManage": "Manage devices",
+    "desk.wallNoSearch": "No matches. Try another device name.",
+    "desk.wallPreferences": "Display and connection",
+    "desk.wallReady": "Connect {n} devices",
+    "desk.wallReadyHint": "Changes take effect immediately.",
+    "desk.wallSelection": "{n} devices selected",
+    "hosts.batteryBadge": "{pct}%",
+    "hosts.pathDirectP2p": "P2P Direct",
+    "hosts.pathLanDirect": "LAN Direct",
+    "hosts.pathOfficialRelay": "Official Relay",
+    "hosts.pathSelfHosted": "Self-Hosted Relay",
+    "hosts.pinNeededBadge": "PIN",
+    "proHome.statusOnline": "Online",
+    "wall.addedToFolderToast": "Added {name} to \"{folder}\"",
+    "wall.addedToast": "Pinned to Screen Wall: {name}",
+    "wall.autoConnectHint": "Automatically connect online no-PIN wall devices when opening Screen Wall",
+    "wall.badgeLive": "Live {count}",
+    "wall.badgeOffline": "Offline {count}",
+    "wall.badgeReady": "Standby {count}",
+    "wall.batchBlackoutBtn": "Dim All",
+    "wall.batchConnectedToast": "Connecting {count} online device(s) on Screen Wall...",
+    "wall.batchWakeBtn": "Wake All",
+    "wall.blackoutBtn": "Blackout",
+    "wall.bootVmBtn": "Start VM",
+    "wall.clearAllBtn": "Clear Wall",
+    "wall.clearFolderBtn": "Clear Folder",
+    "wall.connectTileBtn": "Connect Stream",
+    "wall.connectWithPinHint": "Requires security PIN",
+    "wall.exitFullscreenBtn": "Exit Fullscreen",
+    "wall.fitContain": "Fit",
+    "wall.fitContainHint": "Preserve full screen aspect ratio without cropping",
+    "wall.fitCover": "Fill",
+    "wall.fitCoverHint": "Fill tile viewport edge-to-edge",
+    "wall.folderAll": "All",
+    "wall.folderCancelBtn": "Cancel",
+    "wall.folderCreateBtn": "New Folder",
+    "wall.folderCreatedToast": "Created folder: {name}",
+    "wall.folderDeleteBtn": "Delete Folder",
+    "wall.folderDeleteConfirm": "Delete folder \"{name}\"? All devices stay pinned in All.",
+    "wall.folderDeletedToast": "Deleted folder: {name}",
+    "wall.folderEmptyDesc": "Manage this folder to pin existing or newly discovered devices here for focused monitoring.",
+    "wall.folderEmptyTitle": "No devices in \"{name}\"",
+    "wall.folderNamePlaceholder": "Folder name (e.g. Office, Prod Servers)",
+    "wall.folderNewTitle": "New Screen Wall Folder",
+    "wall.folderRenameBtn": "Rename",
+    "wall.folderRenameTitle": "Rename Folder",
+    "wall.folderRenamedToast": "Renamed folder to: {name}",
+    "wall.folderSaveBtn": "Save",
+    "wall.fullscreenBtn": "Fullscreen",
+    "wall.headlessTileHint": "Headless Linux server (no GUI display). Launch Remote Terminal directly.",
+    "wall.layout2x2": "2x2",
+    "wall.layout3x3": "3x3",
+    "wall.layout4x4": "4x4",
+    "wall.layoutAuto": "Auto",
+    "wall.offlineTileHint": "Device is currently offline. It stays pinned and will recover automatically when back online.",
+    "wall.openTerminalBtn": "Terminal",
+    "wall.openWindowBtn": "Control in Window",
+    "wall.pickerDoneBtn": "Done",
+    "wall.pickerFolderSubtitle": "Toggle devices for folder \"{folder}\" ({count} in folder)",
+    "wall.pickerSearchPlaceholder": "Filter by device name, OS, or IP...",
+    "wall.pickerSelectAllOnline": "Pin All Online",
+    "wall.refresh1s": "1s",
+    "wall.refresh3s": "3s",
+    "wall.refresh5s": "5s",
+    "wall.refreshNowBtn": "Refresh",
+    "wall.refreshPaused": "Paused",
+    "wall.refreshTileBtn": "Refresh Snapshot",
+    "wall.removeTileBtn": "Remove from Wall",
+    "wall.removedFromFolderToast": "Removed {name} from \"{folder}\"",
+    "wall.removedToast": "Removed from Screen Wall: {name}",
+    "wall.standbyTileHint": "Device is online. Click Connect Stream to start live snapshot inspection.",
+    "wall.stateConnecting": "Connecting...",
+    "wall.stateHeadless": "Headless Terminal",
+    "wall.stateLive": "LIVE",
+    "wall.stateOffline": "Offline",
+    "wall.stateReady": "Online · Standby",
+    "wall.stateStopped": "Stopped",
+    "wall.stopVmBtn": "Stop VM",
+    "wall.updatedJustNow": "Live",
+    "wall.updatedSecsAgo": "{sec}s ago",
+    "wall.viewOnlyBtn": "View Only",
+    "wall.waitingFirstSnap": "Capturing live snapshot...",
+    "wall.wakeBtn": "Wake",
+    "wall.openTransferBtn": "File Transfer"
+  }
 }

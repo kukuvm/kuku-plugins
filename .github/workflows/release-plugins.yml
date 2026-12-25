@@ -12,6 +12,11 @@ permissions:
 jobs:
   sign-and-publish:
     runs-on: ubuntu-latest
+    env:
+      KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX: ${{ secrets.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX }}
+      KUKU_ADMIN_TOKEN: ${{ secrets.KUKU_ADMIN_TOKEN }}
+      KUKU_CLOUD_URL: ${{ vars.KUKU_CLOUD_URL || 'https://api.kukuvm.com' }}
+      KUKU_PLUGINS_CDN_BASE: ${{ vars.KUKU_PLUGINS_CDN_BASE || 'https://downloads.kukuvm.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,20 +25,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run standalone Node unit tests before packaging
+        run: node --test plugins/*/tests/engine.test.mjs
       - name: Pack and Ed25519-sign official .kpk archives
-        env:
-          KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX: ${{ secrets.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX }}
         run: |
           python3 scripts/pack-official-plugins.py \
             --plugins-dir plugins \
             --out-dir dist-kpk
-      - name: Publish signed artifacts to kuku-cloud (if configured)
+      - name: Publish signed artifacts to Marketplace API (if configured)
         if: ${{ env.KUKU_ADMIN_TOKEN != '' && env.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX != '' }}
-        env:
-          KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX: ${{ secrets.KUKU_OFFICIAL_PLUGIN_SIGN_KEY_HEX }}
-          KUKU_ADMIN_TOKEN: ${{ secrets.KUKU_ADMIN_TOKEN }}
-          KUKU_CLOUD_URL: ${{ vars.KUKU_CLOUD_URL || 'https://api.kukuvm.com' }}
-          KUKU_PLUGINS_CDN_BASE: ${{ vars.KUKU_PLUGINS_CDN_BASE || 'https://downloads.kukuvm.com' }}
         run: |
           python3 scripts/publish-official-plugins.py \
             --index dist-kpk/catalog-index.json

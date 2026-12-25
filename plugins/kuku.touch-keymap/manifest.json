@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "kuku.touch-keymap",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "kuku-official",
   "trust_tier": "official",
   "runtime_tier": 2,
@@ -71,7 +71,15 @@
     },
     {
       "id": "settings.section",
-      "mode": "schema_auto"
+      "mode": "entry",
+      "entry": "ui/index.html",
+      "ui": {
+        "label": {
+          "zh-CN": "触控虚拟键位映射",
+          "en": "Touch Keymap Overlay"
+        },
+        "icon": "sliders"
+      }
     }
   ],
   "search_keywords": [
@@ -104,7 +112,15 @@
     "locales_dir": "locales",
     "supported_locales": [
       "en",
-      "zh-CN"
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "es",
+      "de",
+      "pt-BR",
+      "ru",
+      "ko",
+      "fr"
     ]
   },
   "guide": {
@@ -142,13 +158,26 @@
           "zh-CN": "权限与安全"
         },
         "body": {
-          "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis plugin runs inside the KuKu least-privilege sandbox and can be disabled at any time in Plugin Center.",
-          "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+          "en": "Declared permissions: storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages.",
+          "zh-CN": "声明权限：storage.local, ui.settings, ui.toolbar, session.input:inject, krp.ext:send。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
         }
       }
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "feat",
+          "text": {
+            "en": "Upgraded Touch Keymap Overlay to standalone v1.1.0 Keymap Preset Studio with preset switching, opacity control, offline share-code import/export, and 10-locale bundles (ABI 1.6.0).",
+            "zh-CN": "将触控虚拟键位映射升级为独立 v1.1.0 键位预设工作台，支持预设激活、透明度调节、离线分享码导入导出及 10 国语言包（ABI 1.6.0）。"
+          }
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-24",

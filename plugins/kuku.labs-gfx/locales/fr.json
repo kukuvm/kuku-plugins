@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "locale": "fr",
+  "display_name": "KuKu-GFX Hybrid Lab",
+  "description": "Experimental hybrid video and lossless tile sharpness codec",
+  "guide": {
+    "summary": "Toggle experimental KuKu-GFX hybrid lossless screen tile encoding alongside H.264/HEVC/AV1 streams for sharp desktop text.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable KuKu-GFX Hybrid Lab in Plugin Center.\n2. Configure tile compression level and fallback threshold in Settings.\n3. Connect to a compatible host to activate hybrid tile patching."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Built-in circuit breakers automatically fall back to pure video frames if decoding lags or drops occur."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded KuKu-GFX Hybrid Lab to standalone v1.1.0 hybrid lossless tile configurator & bandwidth estimator with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with experimental hybrid tile controls."
+      }
+    ]
+  },
+  "messages": {
+    "gfx.allowHost": "Allow hybrid lossless tile encoding when this device is controlled",
+    "gfx.circuitBreakerHint": "Zero-black-screen circuit breaker falls back to pure hardware video automatically on high motion.",
+    "gfx.modeAuto": "Auto Hybrid (Video + Lossless Text Tiles)",
+    "gfx.modeOff": "Off (Pure Video Stream)",
+    "gfx.policy": "Hybrid Lossless Tile Policy",
+    "gfx.title": "KuKu-GFX Hybrid Lossless Lab"
+  }
+}

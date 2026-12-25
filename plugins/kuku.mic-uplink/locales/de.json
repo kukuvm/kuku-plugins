@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "locale": "de",
+  "display_name": "Microphone Uplink",
+  "description": "Consent-gated microphone audio uplink into a host virtual mic",
+  "guide": {
+    "summary": "Stream controller microphone audio to a host virtual microphone with explicit consent indicators and loopback echo suppression.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Microphone Uplink in Plugin Center.\n2. Start a remote session and click the Mic button on the stage toolbar.\n3. Confirm host consent and speak normally; toggle off anytime to stop capture."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Microphone audio is transmitted only while explicitly toggled on and never recorded by the plugin."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, ui.toolbar, krp.ext:send.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Microphone Uplink to standalone v1.1.0 Opus uplink bandwidth estimator & echo-suppression settings console with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with stage toolbar toggle and echo suppression settings."
+      }
+    ]
+  },
+  "messages": {
+    "mic.consentNote": "Audio capture is strictly push-to-enable during active sessions with a visible host indicator and zero local recording.",
+    "mic.echoSuppression": "Loopback Echo Suppression (prevent host speaker feedback)",
+    "mic.title": "Microphone Uplink & Virtual Mic"
+  }
+}

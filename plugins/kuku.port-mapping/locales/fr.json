@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "locale": "fr",
+  "display_name": "Port Mapping & SOCKS5",
+  "description": "TCP port forwarding (-L) and dynamic LAN SOCKS5 (-D) tunnels",
+  "guide": {
+    "summary": "Forward TCP ports and spin up local SOCKS5 tunnels over the encrypted KuKu session without opening firewall ports.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Port Mapping & SOCKS5 in Plugin Center.\n2. Click Port Mapping on a device card to add local/remote port rules.\n3. Toggle rules on or enable auto-reconnect to restore tunnels automatically."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Desktop and mobile clients support port mapping rules; web runtime is excluded due to browser socket limits."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read, krp.ext:send, ui.workspace.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Extracted full TCP & SOCKS5 Port Mapping console, 9 service presets, target probing, free-port picker, ephemeral tunnel manager, and 10-locale bundles into standalone sandbox plugin (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with TCP/SOCKS5 rule UI and auto-reconnect option."
+      }
+    ]
+  },
+  "messages": {
+    "pm.allowHost": "Allow incoming port forwarding on this host",
+    "pm.autoReconnect": "Auto-restore tunnels on reconnect",
+    "pm.cancel": "Cancel",
+    "pm.closeBtn": "Close",
+    "pm.connectTunnel": "Connect Tunnel",
+    "pm.connecting": "Connecting...",
+    "pm.copied": "Local listen address copied",
+    "pm.editBtn": "Edit",
+    "pm.emptyRules": "No port forwarding rules for this device yet.",
+    "pm.ephemeralTitle": "Active Ephemeral Tunnels",
+    "pm.freePort": "Auto Port",
+    "pm.invalidField": "Please check field: {field}",
+    "pm.localPortPlaceholder": "Local port",
+    "pm.namePlaceholder": "Rule name",
+    "pm.newRule": "New Rule",
+    "pm.noDevices": "No eligible devices available",
+    "pm.openBtn": "Open Port Forwarding",
+    "pm.openWeb": "Open in Browser",
+    "pm.probeBtn": "Probe",
+    "pm.save": "Save Rule",
+    "pm.targetPortPlaceholder": "Remote port",
+    "pm.title": "Port Mapping & SOCKS5",
+    "pm.webUnsupported": "Local socket listening requires the desktop or mobile client."
+  }
+}

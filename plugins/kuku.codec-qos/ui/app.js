@@ -1,76 +1,338 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 (function () {
-  var seq = 1;
-  var pending = {};
+  "use strict";
+  (function stampSurfaceAttr() {
+    try {
+      var q = new URLSearchParams((window.location && window.location.search) || "");
+      var surfMode = q.get("surface") || "workspace";
+      var th = q.get("theme");
+      if (document.documentElement) {
+        document.documentElement.dataset.kukuSurface = surfMode;
+        if (th === "dark" || th === "light") {
+          document.documentElement.dataset.kukuTheme = th;
+        }
+      }
+    } catch (_e) {}
+  })();
+  var E = globalThis.KuKuCodecQosEngine;
+  var SVG_NS = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
+  var nextRpcId = 1;
+  var pendingRpc = {};
 
-  function call(method, params) {
-    var id = seq++;
+  function getSurfaceMode() {
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      var s = q.get("surface");
+      if (s === "settings" || s === "modal" || s === "workspace" || s === "toolbar") return s;
+    } catch (_e) {}
+    return "workspace";
+  }
+
+  function callRpc(method, params) {
+    var id = nextRpcId++;
+    var reqMsg = { jsonrpc: "2.0", id: id, method: method, params: params || {} };
     return new Promise(function (resolve, reject) {
-      pending[id] = { resolve: resolve, reject: reject };
-      window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params || {} }, "*");
+      var retryTimer = setInterval(function () {
+        if (pendingRpc[id]) {
+          try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
+        } else {
+          clearInterval(retryTimer);
+        }
+      }, 180);
+      var timeoutTimer = setTimeout(function () {
+        clearInterval(retryTimer);
+        if (pendingRpc[id]) {
+          delete pendingRpc[id];
+          reject(new Error("rpc timeout: " + method));
+        }
+      }, 1500);
+      pendingRpc[id] = {
+        reqMsg: reqMsg,
+        resolve: function (val) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          resolve(val);
+        },
+        reject: function (err) {
+          clearInterval(retryTimer);
+          clearTimeout(timeoutTimer);
+          reject(err);
+        },
+      };
+      try { window.parent.postMessage(reqMsg, "*"); } catch (_e) {}
     });
   }
 
-  function applyTokens(p) {
-    if (!p) return;
-    if (p.theme) document.documentElement.dataset.kukuTheme = p.theme;
-    if (p.dir) document.documentElement.dir = p.dir;
-    if (p.tokens) {
-      Object.keys(p.tokens).forEach(function (k) {
-        if (k.indexOf("--kuku-") === 0) document.documentElement.style.setProperty(k, String(p.tokens[k]));
-      });
+  function applyTokens(payload) {
+    if (!payload) return;
+    if (payload.theme) document.documentElement.dataset.kukuTheme = payload.theme;
+    if (payload.dir) document.documentElement.dir = payload.dir;
+    if (payload.tokens) {
+      var ks = Object.keys(payload.tokens);
+      for (var i = 0; i < ks.length; i += 1) {
+        if (ks[i].indexOf("--kuku-") === 0) {
+          document.documentElement.style.setProperty(ks[i], String(payload.tokens[ks[i]]));
+        }
+      }
     }
   }
 
-  function applyLocale(locale) {
-    var zh = String(locale || "").toLowerCase().indexOf("zh") === 0;
-    document.getElementById("title").textContent = zh ? "编解码与码率调优 (ABI v1.3)" : "Codec & Bitrate Tuning (ABI v1.3)";
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function iconSvg(kind) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "15");
+    svg.setAttribute("height", "15");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    function add(tag, attrs) {
+      var c = document.createElementNS(SVG_NS, tag);
+      var ks = Object.keys(attrs);
+      for (var i = 0; i < ks.length; i += 1) c.setAttribute(ks[i], String(attrs[ks[i]]));
+      svg.appendChild(c);
+    }
+    if (kind === "folder") {
+      add("path", { d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" });
+    } else if (kind === "file") {
+      add("path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" });
+      add("polyline", { points: "14 2 14 8 20 8" });
+    } else if (kind === "refresh") {
+      add("path", { d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" });
+      add("path", { d: "M3 3v5h5" });
+      add("path", { d: "M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" });
+      add("path", { d: "M16 16h5v5" });
+    } else if (kind === "plus") {
+      add("line", { x1: 12, y1: 5, x2: 12, y2: 19 });
+      add("line", { x1: 5, y1: 12, x2: 19, y2: 12 });
+    } else if (kind === "trash") {
+      add("path", { d: "M3 6h18" });
+      add("path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" });
+      add("path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" });
+    } else if (kind === "upload") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "17 8 12 3 7 8" });
+      add("line", { x1: 12, y1: 3, x2: 12, y2: 15 });
+    } else if (kind === "download") {
+      add("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" });
+      add("polyline", { points: "7 10 12 15 17 10" });
+      add("line", { x1: 12, y1: 15, x2: 12, y2: 3 });
+    } else if (kind === "play") {
+      add("polygon", { points: "6 3 20 12 6 21 6 3" });
+    } else if (kind === "copy") {
+      add("rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 });
+      add("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" });
+    } else if (kind === "shield") {
+      add("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" });
+    } else if (kind === "terminal") {
+      add("polyline", { points: "4 17 10 11 4 5" });
+      add("line", { x1: 12, y1: 19, x2: 20, y2: 19 });
+    } else if (kind === "power") {
+      add("path", { d: "M18.36 6.64a9 9 0 1 1-12.73 0" });
+      add("line", { x1: 12, y1: 2, x2: 12, y2: 12 });
+    } else {
+      add("rect", { x: 2, y: 3, width: 20, height: 14, rx: 2 });
+      add("line", { x1: 8, y1: 21, x2: 16, y2: 21 });
+      add("line", { x1: 12, y1: 17, x2: 12, y2: 21 });
+    }
+    return svg;
+  }
+
+  function makeSwitch(checked, onToggle, disabled) {
+    var btn = el("button", "kp-switch" + (checked ? " is-on" : ""));
+    btn.type = "button";
+    btn.setAttribute("role", "switch");
+    btn.setAttribute("aria-checked", checked ? "true" : "false");
+    btn.disabled = Boolean(disabled);
+    btn.addEventListener("click", function () {
+      if (!btn.disabled) onToggle(!checked);
+    });
+    return btn;
+  }
+
+  var surface = getSurfaceMode();
+  var appEl = document.getElementById("app");
+  if (surface === "settings") appEl.classList.add("is-settings");
+
+  var state = {
+    messages: {},
+    config: { show_diagnostics_badges: false },
+    qos: { preferred_codec: "auto", target_fps: 60, max_bitrate_kbps: 12000 },
+    net: { prefer_lan: true, route_mode: "auto" },
+    stats: { transportKind: "unknown", rttMs: 0, fps: 0, connected: false },
+  };
+  function t(k) { return (state.messages && state.messages[k]) || k; }
+
+  function render() {
+    clearEl(appEl);
+    var body = el("div", "kp-body");
+    var card = el("div", "kp-card");
+    var head = el("div", "kp-card-row");
+    head.appendChild(el("div", "kp-title", t("cq.title")));
+    if (state.stats.connected) {
+      head.appendChild(el("span", "kp-badge is-ok", state.stats.transportKind + " · " + Math.round(state.stats.rttMs || 0) + " ms"));
+    }
+    card.appendChild(head);
+
+    var g = el("div", "kp-grid-2");
+    var cField = el("div", "kp-field");
+    cField.appendChild(el("span", "kp-label", t("cq.codec")));
+    var cSel = el("select", "kp-select");
+    E.CODECS.forEach(function (c) {
+      var o = el("option", "", c.toUpperCase());
+      o.value = c;
+      o.selected = (state.qos.preferred_codec || "auto") === c;
+      cSel.appendChild(o);
+    });
+    cSel.addEventListener("change", function (ev) {
+      state.qos.preferred_codec = ev.target.value;
+      callRpc("media.setQos", { preferred_codec: ev.target.value }).catch(function () {});
+    });
+    cField.appendChild(cSel);
+    g.appendChild(cField);
+
+    var rField = el("div", "kp-field");
+    rField.appendChild(el("span", "kp-label", t("cq.routeMode")));
+    var rSel = el("select", "kp-select");
+    E.ROUTES.forEach(function (rm) {
+      var o = el("option", "", rm);
+      o.value = rm;
+      o.selected = (state.net.route_mode || "auto") === rm;
+      rSel.appendChild(o);
+    });
+    rSel.addEventListener("change", function (ev) {
+      state.net.route_mode = ev.target.value;
+      callRpc("network.setPolicy", { route_mode: ev.target.value }).catch(function () {});
+    });
+    rField.appendChild(rSel);
+    g.appendChild(rField);
+    card.appendChild(g);
+
+    var lanRow = el("div", "kp-card-row");
+    lanRow.appendChild(el("span", "", t("cq.preferLan")));
+    lanRow.appendChild(
+      makeSwitch(state.net.prefer_lan !== false, function (next) {
+        state.net.prefer_lan = next;
+        render();
+        callRpc("network.setPolicy", { prefer_lan: next }).catch(function () {});
+      })
+    );
+    card.appendChild(lanRow);
+
+    var diagRow = el("div", "kp-card-row");
+    diagRow.appendChild(el("span", "", t("cq.showBadges")));
+    diagRow.appendChild(
+      makeSwitch(Boolean(state.config.show_diagnostics_badges), function (next) {
+        state.config.show_diagnostics_badges = next;
+        render();
+        callRpc("config.set", { show_diagnostics_badges: next }).catch(function () {});
+      })
+    );
+    card.appendChild(diagRow);
+
+    var moreB = el("button", "kp-btn is-sm", t("cq.openDisplaySettings"));
+    moreB.style.alignSelf = "flex-start";
+    moreB.addEventListener("click", function () {
+      callRpc("hostControl.openSurface", { target: "settings:display" });
+    });
+    card.appendChild(moreB);
+    body.appendChild(card);
+    appEl.appendChild(body);
   }
 
   window.addEventListener("message", function (ev) {
-    var m = ev.data;
-    if (!m || m.jsonrpc !== "2.0") return;
-    if (m.method === "event.theme.tokensChanged") { applyTokens(m.params); return; }
-    if (m.method === "event.locale.changed") { applyLocale(m.params && m.params.locale); return; }
-    var slot = pending[m.id];
-    if (!slot) return;
-    delete pending[m.id];
-    if (m.error) slot.reject(new Error(m.error.message || "RPC error"));
-    else slot.resolve(m.result);
+    var msg = ev.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.method === "event.host.ready") {
+      var pIds = Object.keys(pendingRpc);
+      for (var pi = 0; pi < pIds.length; pi += 1) {
+        var entry = pendingRpc[pIds[pi]];
+        if (entry && entry.reqMsg) {
+          try { window.parent.postMessage(entry.reqMsg, "*"); } catch (_e) {}
+        }
+      }
+      return;
+    }
+    if (msg.id !== undefined && msg.id !== null && pendingRpc[msg.id]) {
+      var p = pendingRpc[msg.id]; delete pendingRpc[msg.id];
+      if (msg.error) p.reject(new Error(msg.error.message)); else p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "event.theme.tokensChanged" || msg.method === "event.theme.changed") applyTokens(msg.params);
   });
 
-  function refresh() {
-    Promise.all([call("network.getStats"), call("network.getPolicy"), call("media.getQos")]).then(function (arr) {
-      var st = arr[0] || {};
-      var np = arr[1] || {};
-      var qos = arr[2] || {};
-      document.getElementById("stats").textContent =
-        "Transport: " + (st.transportKind || "unknown") + " | RTT: " + (st.rttMs || 0) + " ms | FPS: " + (st.fps || 0);
-      if (qos.preferred_codec) document.getElementById("codec").value = qos.preferred_codec;
-      if (qos.profile) document.getElementById("profile").value = qos.profile;
-      if (qos.target_fps) document.getElementById("fps").value = qos.target_fps;
-      if (qos.max_bitrate_kbps) document.getElementById("bitrate").value = qos.max_bitrate_kbps;
-      if (qos.data_compression) document.getElementById("comp").value = qos.data_compression;
-      if (np.route_mode) document.getElementById("route").value = np.route_mode;
-    }).catch(function (e) { document.getElementById("log").textContent = e.message; });
-  }
-
-  document.getElementById("applyBtn").addEventListener("click", function () {
-    Promise.all([
-      call("network.setPolicy", { route_mode: document.getElementById("route").value }),
-      call("media.setQos", {
-        preferred_codec: document.getElementById("codec").value,
-        profile: document.getElementById("profile").value,
-        target_fps: Number(document.getElementById("fps").value || 60),
-        max_bitrate_kbps: Number(document.getElementById("bitrate").value || 12000),
-        data_compression: document.getElementById("comp").value
-      })
-    ]).then(function (res) {
-      document.getElementById("log").textContent = JSON.stringify(res, null, 2);
-      return call("ui.toast", { message: "QoS policy updated" });
-    }).catch(function (e) { document.getElementById("log").textContent = e.message; });
+  Promise.all([
+    callRpc("ui.getDesignTokens", {}).catch(function () { return null; }),
+    callRpc("i18n.getBundle", {}).catch(function () { return null; }),
+    callRpc("config.get", {}).catch(function () { return {}; }),
+    callRpc("media.getQos", {}).catch(function () { return {}; }),
+    callRpc("network.getPolicy", {}).catch(function () { return {}; }),
+    callRpc("network.getStats", {}).catch(function () { return {}; }),
+  ]).then(function (res) {
+    if (res[0]) applyTokens(res[0]);
+    if (res[1] && res[1].messages) state.messages = res[1].messages;
+    if (res[2]) state.config = Object.assign(state.config, res[2]);
+    if (res[3]) state.qos = Object.assign(state.qos, res[3]);
+    if (res[4]) state.net = Object.assign(state.net, res[4]);
+    if (res[5]) state.stats = Object.assign(state.stats, res[5]);
+    render();
   });
 
-  call("ui.getDesignTokens").then(applyTokens).catch(function () {});
-  call("host.info").then(function (info) { applyLocale(info.locale); }).catch(function () {});
-  refresh();
+
+  (function initSurfaceLifecycle() {
+    try {
+      var qs = (window.location && window.location.search) ? String(window.location.search) : "";
+      var isSettings = qs.indexOf("surface=settings") >= 0;
+      if (isSettings && document.documentElement) {
+        document.documentElement.dataset.kukuSurface = "settings";
+      }
+      var readySent = false;
+      var lastH = 0;
+      var report = function () {
+        var rootNode = document.getElementById("app") || document.body;
+        if (!rootNode) return;
+        if (!readySent && rootNode.childNodes && rootNode.childNodes.length > 0) {
+          readySent = true;
+          try {
+            window.parent.postMessage({ jsonrpc: "2.0", id: "ready", method: "ui.ready", params: {} }, "*");
+          } catch (_e) {}
+        }
+        if (isSettings) {
+          var h = Math.ceil(rootNode.scrollHeight || rootNode.offsetHeight || 0);
+          if (h > 40 && Math.abs(h - lastH) >= 2) {
+            lastH = h;
+            try {
+              window.parent.postMessage(
+                { jsonrpc: "2.0", method: "ui.reportHeight", params: { height: h + 4 } },
+                "*"
+              );
+            } catch (_e) {}
+          }
+        }
+      };
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(report);
+        var target = document.getElementById("app") || document.body;
+        if (target) ro.observe(target);
+      }
+      if (typeof MutationObserver === "function" && document.body) {
+        var mo = new MutationObserver(report);
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true });
+      }
+      setTimeout(report, 20);
+      setTimeout(report, 140);
+    } catch (_err) {}
+  })();
 })();

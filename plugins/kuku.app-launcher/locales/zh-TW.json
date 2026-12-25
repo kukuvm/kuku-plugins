@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "應用啟動器与图标",
+  "description": "列出并一键啟動被控 Android 裝置的應用，支援桌面快捷方式、WebClip 与 APK 快速安裝入口。",
+  "guide": {
+    "summary": "浏览、固定并一键啟動远端主机應用，支援图标缓存与快捷啟動入口。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用應用啟動器。\n2. 打开應用工作台标签或点击裝置操作按钮。\n3. 点击任意應用图标即可在目标主机啟動。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "图标缓存按需在本機按裝置存储。窄带網路下可在外掛設定中调整缓存与重新整理选项。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, ui.workspace, device.list:read, krp.ext:send。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将完整遠端應用啟動器图标网格、横竖屏方向選擇、桌面快捷方式/WebClip、APK 解析安裝栏及 10 国语言包完全拆分为独立 隔離沙箱外掛（ABI 1.6.0）。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供独立 ABI v1.3 界面、應用工作台与图标同步。"
+      }
+    ]
+  },
+  "messages": {
+    "al.apkInstaller": "APK 快速解析与安裝",
+    "al.apkPathPlaceholder": "本機 .apk 檔案路径...",
+    "al.autoLoad": "連線裝置后自动拉取應用列表",
+    "al.chooseTarget": "選擇 Android 裝置",
+    "al.emptyApps": "暂未加载應用列表，请点击右上角“重新整理應用”。",
+    "al.inspectBtn": "解析包信息",
+    "al.installBtn": "安裝 APK",
+    "al.installing": "安裝中...",
+    "al.launchBtn": "啟動",
+    "al.loadingApps": "正在拉取已安裝應用...",
+    "al.noTargets": "暂无可用 Android 裝置",
+    "al.openWorkspace": "打开應用啟動器",
+    "al.oriAuto": "方向：自动",
+    "al.oriLandscape": "横屏啟動",
+    "al.oriPortrait": "竖屏啟動",
+    "al.pickApk": "選擇 APK",
+    "al.pinBtn": "快捷方式",
+    "al.refreshBtn": "重新整理應用",
+    "al.searchPlaceholder": "搜索應用名称或包名...",
+    "al.selectTargetHint": "请在顶部選擇一台 Android 裝置或虛擬机。",
+    "al.showSystem": "系統應用",
+    "al.title": "應用啟動器与图标"
+  }
+}

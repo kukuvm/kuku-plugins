@@ -4,27 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gamepad Passthrough & ViGEm</title>
-    <style>
-      :root { --kuku-bg: #f8fafc; --kuku-surface: #fff; --kuku-fg: #0f172a; --kuku-muted: #64748b; --kuku-border: #e2e8f0; --kuku-primary: #2563eb; --kuku-primary-fg: #fff; --kuku-radius: 8px; --kuku-font: system-ui, sans-serif; }
-      body { margin: 0; padding: 12px; font: 12.5px/1.45 var(--kuku-font); color: var(--kuku-fg); background: var(--kuku-bg); }
-      h1 { font-size: 14px; margin: 0 0 4px; }
-      p.desc { margin: 0 0 10px; font-size: 11.5px; color: var(--kuku-muted); }
-      .card { background: var(--kuku-surface); border: 1px solid var(--kuku-border); border-radius: var(--kuku-radius); padding: 10px; margin-bottom: 8px; }
-      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-      .row:first-child { margin-top: 0; }
-      label { font-size: 11.5px; color: var(--kuku-muted); }
-      select, input[type=text], input[type=number], button { font: inherit; font-size: 12px; padding: 5px 8px; border-radius: var(--kuku-radius); border: 1px solid var(--kuku-border); background: var(--kuku-surface); color: var(--kuku-fg); }
-      button.primary { background: var(--kuku-primary); color: var(--kuku-primary-fg); border-color: var(--kuku-primary); cursor: pointer; }
-      pre { margin: 0; font-size: 11px; color: var(--kuku-muted); white-space: pre-wrap; }
-    </style>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <h1 id="title">Gamepad Passthrough & ViGEm</h1>
-    <p class="desc" id="desc">Physical gamepad passthrough to Windows ViGEmBus or Linux uinput</p>
-    <div class="card" id="cfgCard"></div>
-    
-    <div class="card"><div class="row"><button id="extPingBtn" class="primary" type="button">Send Action</button></div></div>
-    <div class="card"><pre id="log">Ready.</pre></div>
+    <div id="app" class="kp-root"></div>
+    <script src="./engine.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

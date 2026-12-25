@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publishes signed official `.kpk` archives from `catalog-index.json` to R2/CDN
-(optional) and registers them in `kuku-cloud` via `POST /api/admin/plugins/official`."""
+(optional) and registers them in the KuKu Marketplace API (`POST /api/admin/plugins/official`)."""
 
 import argparse
 import json
@@ -20,8 +20,8 @@ def upload_artifacts_if_configured(
     base_dir: Path,
     rel_file: str,
     r2_bucket: str,
-    server94_ssh: str,
-    server94_dir: str,
+    origin_ssh: str,
+    origin_dir: str,
     dry_run: bool,
 ) -> None:
     local_file = base_dir / rel_file
@@ -33,14 +33,14 @@ def upload_artifacts_if_configured(
             print(f"[DRY-RUN] upload R2: {' '.join(cmd)}")
         else:
             subprocess.run(cmd, check=True)
-    if server94_ssh:
-        remote_target = f"{server94_dir.rstrip('/')}/{rel_file}"
+    if origin_ssh:
+        remote_target = f"{origin_dir.rstrip('/')}/{rel_file}"
         remote_parent = os.path.dirname(remote_target)
         if dry_run:
-            print(f"[DRY-RUN] upload Server 94: {local_file} -> {server94_ssh}:{remote_target}")
+            print(f"[DRY-RUN] upload origin CDN: {local_file} -> {origin_ssh}:{remote_target}")
         else:
-            subprocess.run(["ssh", server94_ssh, f"mkdir -p '{remote_parent}'"], check=True)
-            subprocess.run(["scp", str(local_file), f"{server94_ssh}:{remote_target}"], check=True)
+            subprocess.run(["ssh", origin_ssh, f"mkdir -p '{remote_parent}'"], check=True)
+            subprocess.run(["scp", str(local_file), f"{origin_ssh}:{remote_target}"], check=True)
 
 
 def post_official_release(cloud_url: str, admin_token: str, payload: dict) -> dict:
@@ -80,10 +80,10 @@ def main() -> int:
     )
     parser.add_argument("--platform-target", default="any")
     parser.add_argument("--r2-bucket", default=os.environ.get("KUKU_PLUGINS_R2_BUCKET", ""))
-    parser.add_argument("--server94-ssh", default=os.environ.get("KUKU_SERVER94_SSH", ""))
+    parser.add_argument("--origin-ssh", default=os.environ.get("KUKU_ORIGIN_CDN_SSH", ""))
     parser.add_argument(
-        "--server94-dir",
-        default=os.environ.get("KUKU_SERVER94_PLUGINS_DIR", "/var/www/downloads"),
+        "--origin-dir",
+        default=os.environ.get("KUKU_ORIGIN_PLUGINS_DIR", "/var/www/downloads"),
     )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -122,8 +122,8 @@ def main() -> int:
             base_dir,
             rel_file,
             args.r2_bucket.strip(),
-            args.server94_ssh.strip(),
-            args.server94_dir,
+            args.origin_ssh.strip(),
+            args.origin_dir,
             args.dry_run,
         )
 

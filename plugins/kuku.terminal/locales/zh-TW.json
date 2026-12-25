@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-TW",
+  "display_name": "遠端終端機与 SSH",
+  "description": "低延迟交互式遠端終端機与 SSH 回退連線",
+  "guide": {
+    "summary": "免 SSH 打开跨平台遠端終端機（Windows/macOS/Linux），支援 SSH 回退与字体設定。",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "快速开始",
+        "body": "1. 在外掛中心启用遠端終端機与 SSH 外掛。\n2. 打开終端機工作台或在裝置卡片点击終端機入口。\n3. 可在外掛設定中调整字号与默认 Shell。"
+      },
+      {
+        "id": "usage-tips",
+        "title": "使用与配置",
+        "body": "已适配商店合规要求，仅使用声明的会话与扩展消息權限。"
+      },
+      {
+        "id": "permissions",
+        "title": "權限与安全",
+        "body": "声明權限：storage.local, ui.settings, ui.toolbar, ui.workspace, device.list:read, krp.ext:send。\n本 开源示范外掛运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支援通过 .kpk 外掛包独立热更新。"
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将遠端終端機与 SSH 外掛升级为独立 v1.1.0 沙箱啟動器与被控策略面板（ABI 1.6.0），内置 10 国语言包。"
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "官方外掛首个正式版本，提供 PTY 終端機啟動器与 Shell 偏好設定。"
+      }
+    ]
+  },
+  "messages": {
+    "tm.allowHost": "允许远端访问本机交互式終端機",
+    "tm.defaultShell": "默认 Shell 环境",
+    "tm.disabled": "已關閉",
+    "tm.enabled": "已啟用",
+    "tm.fontSize": "終端機字号 (px)",
+    "tm.noConnected": "連線远端主机后可在此一键打开交互式 PTY 終端機。",
+    "tm.openBtn": "打开終端機",
+    "tm.quickLaunch": "已連線終端機目标",
+    "tm.shellAuto": "系統默认",
+    "tm.title": "遠端終端機与 SSH"
+  }
+}

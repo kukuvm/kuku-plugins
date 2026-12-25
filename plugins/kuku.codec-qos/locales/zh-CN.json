@@ -19,11 +19,17 @@
       {
         "id": "permissions",
         "title": "权限与安全",
-        "body": "声明权限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本插件运行在 KuKu 最小权限沙箱中，随时可在插件中心关闭。"
+        "body": "声明权限：storage.local, ui.settings, network.policy:read, network.policy:write, media.qos:write。\n本 开源示范沙箱插件运行在 KuKu 零同源隔离沙箱与严格 CSP（ABI 1.6.0）中，支持通过 .kpk 插件包独立热更新。"
       }
     ]
   },
   "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "将编解码与码率调优升级为独立 v1.1.0 动态平衡 QoS v3 调优台，支持编码格式、帧率、码率上限、路由策略及 10 国语言包（ABI 1.6.0）。"
+      }
+    ],
     "1.0.0": [
       {
         "type": "feat",
@@ -31,5 +37,12 @@
       }
     ]
   },
-  "messages": {}
+  "messages": {
+    "cq.codec": "首选视频编解码格式",
+    "cq.openDisplaySettings": "打开画面与显卡编码设置",
+    "cq.preferLan": "局域网直连优先（免中继零限速）",
+    "cq.routeMode": "传输链路路由策略",
+    "cq.showBadges": "显示高级编码与码率诊断徽标",
+    "cq.title": "编解码与动态码率调优"
+  }
 }

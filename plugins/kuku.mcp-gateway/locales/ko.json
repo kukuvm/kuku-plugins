@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "locale": "ko",
+  "display_name": "AI MCP Gateway",
+  "description": "Expose local device and terminal controls safely via MCP",
+  "guide": {
+    "summary": "Expose a guarded local MCP gateway so approved AI agents can inspect devices and invoke safe automation tools without SSH.",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable AI MCP Gateway on a desktop host.\n2. Configure the listen port (default 17580) and allowed tool scopes in Settings.\n3. Connect your MCP client to the local endpoint with your issued token."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "This plugin only runs on desktop hosts and is disabled by default on mobile and web clients."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings, device.list:read.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded AI MCP Gateway to standalone v1.1.0 sandbox console with Claude Desktop & Cursor MCP JSON config generator and 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with standalone MCP gateway configuration panel."
+      }
+    ]
+  },
+  "messages": {
+    "mcp.allowHost": "Enable local MCP control gateway on this desktop",
+    "mcp.allowOperate": "Allow AI to execute control actions (keyboard, mouse & terminal)",
+    "mcp.copied": "MCP JSON configuration copied",
+    "mcp.copyConfig": "Copy JSON",
+    "mcp.disabled": "Standby",
+    "mcp.emergencyPauseLabel": "Human Emergency Override (Ctrl+Alt+Shift+P)",
+    "mcp.enableService": "Start Local AI MCP Gateway Server",
+    "mcp.enabled": "Running",
+    "mcp.listenPort": "Loopback Listen Port",
+    "mcp.pauseOperateBtn": "Pause AI Control",
+    "mcp.resumeOperateBtn": "Resume AI Control",
+    "mcp.runningTools": "Gateway Running · {count} tools",
+    "mcp.standby": "Local Service Standby",
+    "mcp.subtitle": "Plugin is enabled. Turn on the local gateway switch below to let Claude Desktop, Cursor, or local AI clients connect.",
+    "mcp.title": "AI MCP Control Gateway"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "locale": "ko",
+  "display_name": "Hardware PIV Security Key",
+  "description": "Smart-card PIV authentication and automatic lock on key removal",
+  "guide": {
+    "summary": "Authenticate and unlock E2EE portable vaults using hardware PIV smart cards or security keys (slots 9A/9D/9C).",
+    "sections": [
+      {
+        "id": "quick-start",
+        "title": "Quick Start",
+        "body": "1. Enable Hardware PIV Security Key in Plugin Center.\n2. Insert your PIV-compatible token and open Settings.\n3. Verify slot detection and choose piv_or_passphrase or hardware_only protection mode."
+      },
+      {
+        "id": "usage-tips",
+        "title": "Usage & Configuration",
+        "body": "Keep a backup key or passphrase when using piv_or_passphrase mode to avoid permanent lockout."
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions & Security",
+        "body": "Declared permissions: storage.local, ui.settings.\nThis open-source reference plugin runs inside KuKu's zero-same-origin sandbox iframe with strict CSP (ABI 1.6.0) and can be updated independently via .kpk packages."
+      }
+    ]
+  },
+  "changelog": {
+    "1.1.0": [
+      {
+        "type": "feat",
+        "text": "Upgraded Hardware PIV Security Key plugin to zero-PIN v1.1.0 smart-card status & lock-on-removal policy console with 10-locale bundles (ABI 1.6.0)."
+      }
+    ],
+    "1.0.0": [
+      {
+        "type": "feat",
+        "text": "Initial official plugin release with hardware PIV status and slot policy UI."
+      }
+    ]
+  },
+  "messages": {
+    "piv.lockOnRemoval": "Automatically lock client vault when hardware key is removed",
+    "piv.openSecurityBtn": "Open Hardware Security & Vault Settings",
+    "piv.title": "Hardware PIV / YubiKey Security",
+    "piv.zeroPinNote": "Hardware PIV PIN prompts and APDU signing execute exclusively inside the trusted native security core."
+  }
+}

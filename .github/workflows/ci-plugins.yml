@@ -16,19 +16,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate every official plugin manifest & assets
+      - name: Run standalone Node unit tests across all official plugins
+        run: node --test plugins/*/tests/engine.test.mjs
+      - name: Validate manifests, 10-locale parity, strict CSP & URL rules
         run: |
           python3 - <<'PY'
-          import json
+          import json, re
           from pathlib import Path
+
+          CANONICAL = ["en", "zh-CN", "zh-TW", "ja", "es", "de", "pt-BR", "ru", "ko", "fr"]
           manifests = sorted(Path("plugins").glob("*/manifest.json"))
-          assert manifests, "no manifests found"
+          assert len(manifests) >= 17, f"expected >= 17 official plugins, found {len(manifests)}"
           for mp in manifests:
+              pdir = mp.parent
               doc = json.loads(mp.read_text(encoding="utf-8"))
-              assert doc["id"].startswith("kuku."), mp
-              assert (mp.parent / "ui" / "index.html").is_file(), f"missing ui/index.html for {doc['id']}"
-              assert (mp.parent / "ui" / "app.js").is_file(), f"missing ui/app.js for {doc['id']}"
-          print(f"OK: validated {len(manifests)} plugin packages")
+              pid = doc["id"]
+              assert pid.startswith("kuku.") and pid == pdir.name, mp
+              assert doc.get("license") == "Apache-2.0", f"{pid}: expected Apache-2.0"
+              assert (pdir / "ui" / "index.html").is_file(), f"{pid}: missing ui/index.html"
+              assert (pdir / "ui" / "engine.js").is_file(), f"{pid}: missing ui/engine.js"
+              assert (pdir / "ui" / "app.js").is_file(), f"{pid}: missing ui/app.js"
+              assert (pdir / "ui" / "styles.css").is_file(), f"{pid}: missing ui/styles.css"
+              assert (pdir / "tests" / "engine.test.mjs").is_file(), f"{pid}: missing tests/engine.test.mjs"
+              en_loc = json.loads((pdir / "locales" / "en.json").read_text(encoding="utf-8"))
+              en_keys = sorted(en_loc.get("messages", {}).keys())
+              for loc in CANONICAL:
+                  lp = pdir / "locales" / f"{loc}.json"
+                  assert lp.is_file(), f"{pid}: missing locale {loc}.json"
+                  ldoc = json.loads(lp.read_text(encoding="utf-8"))
+                  assert sorted(ldoc.get("messages", {}).keys()) == en_keys, f"{pid}: key mismatch in {loc}.json"
+              for sf in list(pdir.rglob("*.js")) + list(pdir.rglob("*.mjs")) + list(pdir.rglob("*.html")):
+                  code = sf.read_text(encoding="utf-8")
+                  assert "innerHTML" not in code and "outerHTML" not in code, f"{sf}: forbidden innerHTML"
+                  assert "eval(" not in code and "new Function(" not in code, f"{sf}: forbidden eval"
+                  assert not re.search(r"\b(https?|wss?)://", code), f"{sf}: forbidden literal URL"
+          print(f"OK: validated {len(manifests)} official plugins (10 locales + strict CSP + tests)")
           PY
       - name: Pack all official .kpk archives
         run: python3 scripts/pack-official-plugins.py --plugins-dir plugins --out-dir /tmp/kuku-kpk-ci
