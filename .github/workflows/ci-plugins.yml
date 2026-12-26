@@ -26,7 +26,7 @@ jobs:
 
           CANONICAL = ["en", "zh-CN", "zh-TW", "ja", "es", "de", "pt-BR", "ru", "ko", "fr"]
           manifests = sorted(Path("plugins").glob("*/manifest.json"))
-          assert len(manifests) >= 17, f"expected >= 17 official plugins, found {len(manifests)}"
+          assert len(manifests) == 8, f"expected 8 official plugins, found {len(manifests)}"
           for mp in manifests:
               pdir = mp.parent
               doc = json.loads(mp.read_text(encoding="utf-8"))

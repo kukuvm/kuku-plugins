@@ -6,18 +6,9 @@
     "kuku.port-mapping",
     "kuku.mcp-gateway",
     "kuku.screen-wall",
-    "kuku.file-tools",
     "kuku.folder-mapping",
     "kuku.app-launcher",
     "kuku.vm-kukuvm",
-    "kuku.touch-keymap",
-    "kuku.gamepad-vigem",
-    "kuku.mic-uplink",
-    "kuku.power-control",
-    "kuku.piv-security",
-    "kuku.labs-gfx",
-    "kuku.codec-qos",
-    "kuku.host-totp",
-    "kuku.hotkeys"
+    "kuku.piv-security"
   ]
 }

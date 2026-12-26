@@ -1,6 +1,6 @@
 # Contributing to `kuku-plugins`
 
-Welcome! This repository hosts the **17 official plugins (`v1.1.0`, ABI v1.6.0)** (`kuku.*`) and reviewed community plugins (`dev.<handle>.*`) for **KuKu Remote** under `Apache-2.0`.
+Welcome! This repository hosts the **8 official plugins (`v1.1.0`, ABI v1.6.0)** (`kuku.*`) and reviewed community plugins (`dev.<handle>.*`) for **KuKu Remote** under `Apache-2.0`.
 
 ## Quick Workflow (`init -> keygen -> dev -> lint -> pack --sign-key -> verify -> publish`)
 
