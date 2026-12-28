@@ -138,6 +138,7 @@
     lastSnapAtMs: {},
     refreshingKeys: {},
     sweepActive: false,
+    configLoaded: false,
     docHidden: typeof document !== "undefined" ? document.hidden : false,
     prefsOpen: false,
     pickerOpen: false,
@@ -433,7 +434,7 @@
       pollTimer = null;
     }
     var ms = state.config.refreshIntervalMs;
-    if (ms > 0 && !state.docHidden) {
+    if (state.configLoaded && ms > 0 && !state.docHidden) {
       pollTimer = setInterval(function () {
         sweepLiveTiles();
       }, ms);
@@ -473,7 +474,9 @@
         render();
       }
       maybeAutoConnectOnline();
-      sweepLiveTiles();
+      if (state.configLoaded && state.config.refreshIntervalMs > 0 && !state.docHidden) {
+        sweepLiveTiles();
+      }
     }).catch(function () {});
   }
 
@@ -484,8 +487,12 @@
         state.prevAutoConnect = Boolean(state.config.autoConnectOnline);
         reschedulePolling();
         render();
+        return true;
       }
-    }).catch(function () {});
+      return false;
+    }).catch(function () {
+      return false;
+    });
   }
 
   function loadLocale(loc) {
@@ -1353,7 +1360,9 @@
       } else {
         state.nowMs = Date.now();
         reschedulePolling();
-        sweepLiveTiles();
+        if (state.configLoaded && state.config.refreshIntervalMs > 0) {
+          sweepLiveTiles();
+        }
       }
     });
     window.addEventListener("keydown", function (ev) {
@@ -1376,14 +1385,17 @@
       if (info && info.locale) state.locale = info.locale;
       return loadLocale(state.locale);
     }).catch(function () {}),
-    reloadStoredConfig(),
-    callRpc("config.get").then(function (cfg) {
-      if (cfg && typeof cfg.refresh_interval_sec === "number" && state.config.refreshIntervalMs === 3000) {
-        var ms = cfg.refresh_interval_sec <= 1 ? 1000 : cfg.refresh_interval_sec <= 3 ? 3000 : 5000;
-        state.config.refreshIntervalMs = ms;
-      }
-    }).catch(function () {}),
+    reloadStoredConfig().then(function (hasStored) {
+      if (hasStored) return;
+      return callRpc("config.get").then(function (cfg) {
+        if (cfg && typeof cfg.refresh_interval_sec === "number" && state.config.refreshIntervalMs === 3000) {
+          var ms = cfg.refresh_interval_sec <= 1 ? 1000 : cfg.refresh_interval_sec <= 3 ? 3000 : 5000;
+          state.config.refreshIntervalMs = ms;
+        }
+      }).catch(function () {});
+    }),
   ]).then(function () {
+    state.configLoaded = true;
     return refreshInventory();
   }).then(function () {
     reschedulePolling();
