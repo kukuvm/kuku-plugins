@@ -34,6 +34,7 @@
   var lastReportedError = "";
   var reportedErrorCount = 0;
   var SLOW_RPC_METHODS = {
+    "devices.connect": 45000,
     "fs.pickUploadFiles": 60000,
     "fs.pushFile": 60000,
     "fs.pullFile": 60000,
@@ -237,6 +238,7 @@
       readonly_guard: true,
     },
     hosts: [],
+    inventory: { cloudNodes: [], discovered: [], bookmarks: [] },
     rules: [],
     draft: {
       hostId: "",
@@ -264,9 +266,91 @@
     return callRpc("storage.setJson", { key: "folder_mapping_rules", value: next }).catch(function () {});
   }
 
+  function listSelectableDevices() {
+    var out = [];
+    var seen = {};
+    (state.hosts || []).forEach(function (h) {
+      if (!h || !h.connected || !h.targets || !h.targets.length || seen[h.host_id]) return;
+      seen[h.host_id] = true;
+      out.push({
+        host_id: h.host_id,
+        host_name: h.host_name || h.host_id,
+        host_platform: h.host_platform || "",
+        target_id: h.targets[0].id,
+        connected: true,
+        addr: h.addr || "",
+      });
+    });
+    var inv = state.inventory || {};
+    (inv.cloudNodes || []).forEach(function (n) {
+      if (!n || !n.device_id || !n.online || seen[n.device_id]) return;
+      seen[n.device_id] = true;
+      out.push({
+        host_id: n.device_id,
+        host_name: n.display_name || n.device_id,
+        host_platform: n.os_platform || "",
+        target_id: (n.targets && n.targets[0] && n.targets[0].id) || "",
+        connected: false,
+        addr: (n.lan_addrs && n.lan_addrs[0]) || "",
+      });
+    });
+    (inv.discovered || []).forEach(function (p) {
+      var id = p && p.beacon && p.beacon.host_id;
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      out.push({
+        host_id: id,
+        host_name: (p.beacon && p.beacon.host_name) || id,
+        host_platform: (p.beacon && p.beacon.os_platform) || "lan",
+        target_id: "",
+        connected: false,
+        addr: p.addr || "",
+      });
+    });
+    (inv.bookmarks || []).forEach(function (b) {
+      if (!b || !b.host_id || !b.addr || seen[b.host_id]) return;
+      seen[b.host_id] = true;
+      out.push({
+        host_id: b.host_id,
+        host_name: b.host_name || b.host_id,
+        host_platform: b.host_platform || "",
+        target_id: "",
+        connected: false,
+        addr: b.addr || "",
+      });
+    });
+    return out;
+  }
+
   function resolveHostTarget(hostId) {
-    var connected = state.hosts.filter(function (h) { return h.connected && h.targets && h.targets.length > 0; });
-    return connected.find(function (h) { return h.host_id === hostId; }) || connected[0] || null;
+    var all = listSelectableDevices();
+    return all.find(function (h) { return h.host_id === hostId; }) || all[0] || null;
+  }
+
+  function ensureTransferHostConnected(host) {
+    if (host.connected && host.target_id) {
+      return Promise.resolve({ hostId: host.host_id, targetId: host.target_id });
+    }
+    return callRpc("devices.connect", {
+      hostId: host.host_id,
+      targetId: host.target_id || undefined,
+      label: host.host_name,
+      platform: host.host_platform,
+      savedAddr: host.addr || null,
+      transferOnly: true,
+    }).then(function (res) {
+      var connectedHostId = (res && res.hostId) || host.host_id;
+      var connectedTargetId = (res && res.targetId) || host.target_id || "";
+      if (connectedTargetId) {
+        return { hostId: connectedHostId, targetId: connectedTargetId };
+      }
+      return callRpc("devices.list", {}).then(function (d) {
+        state.hosts = (d && d.hosts) || [];
+        var fresh = state.hosts.find(function (h) { return h.host_id === connectedHostId && h.connected && h.targets && h.targets.length > 0; });
+        if (!fresh) throw new Error(t("fm.noConnectedHost"));
+        return { hostId: fresh.host_id, targetId: fresh.targets[0].id };
+      });
+    });
   }
 
   function previewRule(rule) {
@@ -277,10 +361,13 @@
     }
     state.busyRuleId = rule.id;
     render();
-    Promise.all([
-      callRpc("fs.listLocal", { path: rule.localPath }),
-      callRpc("fs.listRemote", { hostId: host.host_id, targetId: host.targets[0].id, path: rule.remotePath }),
-    ])
+    ensureTransferHostConnected(host)
+      .then(function (conn) {
+        return Promise.all([
+          callRpc("fs.listLocal", { path: rule.localPath }),
+          callRpc("fs.listRemote", { hostId: conn.hostId, targetId: conn.targetId, path: rule.remotePath }),
+        ]);
+      })
       .then(function (res) {
         state.previews[rule.id] = E.computeFolderDiffPlan(
           rule,
@@ -304,50 +391,51 @@
       callRpc("ui.toast", { message: t("fm.noConnectedHost") });
       return;
     }
-    var targetId = host.targets[0].id;
     state.busyRuleId = rule.id;
     render();
-    Promise.all([
-      callRpc("fs.listLocal", { path: rule.localPath }),
-      callRpc("fs.listRemote", { hostId: host.host_id, targetId: targetId, path: rule.remotePath }),
-    ])
-      .then(function (res) {
-        var plan = E.computeFolderDiffPlan(
-          rule,
-          (res[0] && res[0].entries) || [],
-          (res[1] && res[1].entries) || [],
-          state.config.readonly_guard !== false
-        );
-        state.previews[rule.id] = plan;
-        var chain = Promise.resolve();
-        plan.uploads.forEach(function (u) {
-          chain = chain.then(function () {
-            return callRpc("fs.pushFile", {
-              hostId: host.host_id,
-              targetId: targetId,
-              localPath: u.localPath,
-              remoteDir: rule.remotePath,
+    ensureTransferHostConnected(host)
+      .then(function (conn) {
+        return Promise.all([
+          callRpc("fs.listLocal", { path: rule.localPath }),
+          callRpc("fs.listRemote", { hostId: conn.hostId, targetId: conn.targetId, path: rule.remotePath }),
+        ]).then(function (res) {
+          var plan = E.computeFolderDiffPlan(
+            rule,
+            (res[0] && res[0].entries) || [],
+            (res[1] && res[1].entries) || [],
+            state.config.readonly_guard !== false
+          );
+          state.previews[rule.id] = plan;
+          var chain = Promise.resolve();
+          plan.uploads.forEach(function (u) {
+            chain = chain.then(function () {
+              return callRpc("fs.pushFile", {
+                hostId: conn.hostId,
+                targetId: conn.targetId,
+                localPath: u.localPath,
+                remoteDir: rule.remotePath,
+              });
             });
           });
-        });
-        plan.downloads.forEach(function (d) {
-          chain = chain.then(function () {
-            return callRpc("fs.pullFile", {
-              hostId: host.host_id,
-              targetId: targetId,
-              remotePath: d.remotePath,
-              localDir: rule.localPath,
+          plan.downloads.forEach(function (d) {
+            chain = chain.then(function () {
+              return callRpc("fs.pullFile", {
+                hostId: conn.hostId,
+                targetId: conn.targetId,
+                remotePath: d.remotePath,
+                localDir: rule.localPath,
+              });
             });
           });
-        });
-        return chain.then(function () {
-          var summary = "↑" + plan.uploads.length + " ↓" + plan.downloads.length + " =" + plan.skippedCount;
-          var nextRules = state.rules.map(function (r) {
-            return r.id === rule.id ? Object.assign({}, r, { lastSyncSummary: summary, lastSyncAtMs: Date.now() }) : r;
+          return chain.then(function () {
+            var summary = "↑" + plan.uploads.length + " ↓" + plan.downloads.length + " =" + plan.skippedCount;
+            var nextRules = state.rules.map(function (r) {
+              return r.id === rule.id ? Object.assign({}, r, { lastSyncSummary: summary, lastSyncAtMs: Date.now() }) : r;
+            });
+            state.busyRuleId = null;
+            saveRules(nextRules);
+            callRpc("ui.toast", { message: t("fm.syncDone", { summary: summary }) });
           });
-          state.busyRuleId = null;
-          saveRules(nextRules);
-          callRpc("ui.toast", { message: t("fm.syncDone", { summary: summary }) });
         });
       })
       .catch(function (err) {
@@ -396,8 +484,8 @@
       return;
     }
 
-    var connected = state.hosts.filter(function (h) { return h.connected && h.targets && h.targets.length > 0; });
-    if (!state.draft.hostId && connected[0]) state.draft.hostId = connected[0].host_id;
+    var selectable = listSelectableDevices();
+    if (!state.draft.hostId && selectable[0]) state.draft.hostId = selectable[0].host_id;
 
     var body = el("div", "kp-body");
     var form = el("div", "kp-card");
@@ -405,11 +493,12 @@
 
     var g1 = el("div", "kp-grid-2");
     var hSel = el("select", "kp-select");
-    if (!connected.length) {
+    if (!selectable.length) {
       hSel.appendChild(el("option", "", t("fm.noConnectedHost")));
     } else {
-      connected.forEach(function (h) {
-        var o = el("option", "", h.host_name + " (" + h.host_platform + ")");
+      selectable.forEach(function (h) {
+        var suffix = h.connected ? "" : " · ⚡";
+        var o = el("option", "", h.host_name + (h.host_platform ? " (" + h.host_platform + ")" : "") + suffix);
         o.value = h.host_id;
         o.selected = state.draft.hostId === h.host_id;
         hSel.appendChild(o);
@@ -588,8 +677,12 @@
         render();
       });
     } else if (msg.method === "event.devices.changed") {
-      callRpc("devices.list", {}).then(function (d) {
-        state.hosts = (d && d.hosts) || [];
+      Promise.all([
+        callRpc("devices.list", {}).catch(function () { return {}; }),
+        callRpc("devices.listInventory", {}).catch(function () { return {}; }),
+      ]).then(function (pair) {
+        state.hosts = (pair[0] && pair[0].hosts) || [];
+        if (pair[1]) state.inventory = pair[1];
         render();
       });
     }
@@ -602,6 +695,7 @@
     callRpc("devices.list", {}).catch(function () { return {}; }),
     callRpc("storage.getJson", { key: "folder_mapping_rules" }).catch(function () { return null; }),
     callRpc("hostControl.getState", {}).catch(function () { return {}; }),
+    callRpc("devices.listInventory", {}).catch(function () { return {}; }),
   ]).then(function (res) {
     if (res[0]) applyTokens(res[0]);
     if (res[1] && res[1].messages) state.messages = res[1].messages;
@@ -613,6 +707,7 @@
     if (res[3] && res[3].hosts) state.hosts = res[3].hosts;
     if (res[4] && Array.isArray(res[4].value)) state.rules = res[4].value;
     if (res[5] && res[5].folderMappingDeviceId) state.draft.hostId = res[5].folderMappingDeviceId;
+    if (res[6]) state.inventory = res[6];
     render();
   });
 

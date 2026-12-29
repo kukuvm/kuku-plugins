@@ -2,6 +2,20 @@
 
 All notable bug fixes, enhancements, and release notes are documented in this file.
 
+## [v0.1.9.056] - 2026-12-30
+
+> **Upgrade official kuku.folder-mapping plugin to 1.1.1 with headless transferOnly auto-connect from devices.listInventory without opening remote desktop** · 官方文件夹映射插件 kuku.folder-mapping 升级至 1.1.1：支持直接选择未连接在线/局域网/书签设备静默建连同步，无需打开远程桌面
+
+### Bug Fixes & Changes (English)
+- Upgrade official kuku.folder-mapping plugin to 1.1.1 with headless transferOnly auto-connect from devices.listInventory without opening remote desktop
+
+### 更新与修复内容 (中文)
+- 官方文件夹映射插件 kuku.folder-mapping 升级至 1.1.1：支持直接选择未连接在线/局域网/书签设备静默建连同步，无需打开远程桌面
+
+### 🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+
+- **[@CyrilPeng](https://github.com/CyrilPeng)** ([#129](https://github.com/kukuvm/kuku-remote/pull/129)): Decouple file transfer from remote desktop sessions, enabling direct file transfer without desktop connection and preserving active transfers on desktop close · 解耦文件传输与远程桌面会话管理，支持直接发起文件传输并在关闭远程桌面时保留传输任务
+
 ## [v0.1.9.053] - 2026-12-29
 
 > **Bump kuku.port-mapping 1.1.1 (auto_start + rule_id fixes) and kuku.screen-wall 1.1.1 (preserve scroll across auto-refresh) and sync registry.json** · 更新 kuku.port-mapping 1.1.1（修复 auto_start 与 rule_id）与 kuku.screen-wall 1.1.1（自动刷新保留滚动位置）并同步 registry.json

@@ -166,7 +166,7 @@
     },
     {
       "id": "kuku.folder-mapping",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "publisher": "kuku-official",
       "trust_tier": "official",
       "runtime_tier": 2,
@@ -249,6 +249,19 @@
         ]
       },
       "changelog": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-30",
+          "changes": [
+            {
+              "type": "feat",
+              "text": {
+                "en": "Support selecting online/LAN/saved devices and automatically connecting via headless transfer-only KRP sessions without opening remote desktop.",
+                "zh-CN": "支持直接选择在线/局域网/已保存设备并通过无桌面纯文件 KRP 会话静默建连同步，无需先连接远程桌面。"
+              }
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-25",
