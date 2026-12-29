@@ -2,6 +2,21 @@
 
 All notable bug fixes, enhancements, and release notes are documented in this file.
 
+## [v0.1.9.053] - 2026-12-29
+
+> **Bump kuku.port-mapping 1.1.1 (auto_start + rule_id fixes) and kuku.screen-wall 1.1.1 (preserve scroll across auto-refresh) and sync registry.json** · 更新 kuku.port-mapping 1.1.1（修复 auto_start 与 rule_id）与 kuku.screen-wall 1.1.1（自动刷新保留滚动位置）并同步 registry.json
+
+### Bug Fixes & Changes (English)
+- Bump kuku.port-mapping 1.1.1 (auto_start + rule_id fixes) and kuku.screen-wall 1.1.1 (preserve scroll across auto-refresh) and sync registry.json
+
+### 更新与修复内容 (中文)
+- 更新 kuku.port-mapping 1.1.1（修复 auto_start 与 rule_id）与 kuku.screen-wall 1.1.1（自动刷新保留滚动位置）并同步 registry.json
+
+### 🙏 Community Contributors & Acknowledgements / 社区贡献致谢
+
+- **[@Azincc](https://github.com/Azincc)** ([#123](https://github.com/kukuvm/kuku-remote/pull/123)): Optimize single-subscriber drag encode backlog draining and UDP-only feedback regression test · 优化单订阅者拖拽窗口编码积压排空与纯 UDP 反馈回归测试
+- **[@taogl88](https://github.com/taogl88)** ([#124](https://github.com/kukuvm/kuku-remote/pull/124)): Refine Windows lockscreen auto-unlock tri-state status and pairing race handling (#111) · 完善 Windows 锁屏自动解锁三态响应与配对竞态修复（#111）
+
 ## [v0.1.9.051] - 2026-12-28
 
 > **Respect paused state (refreshIntervalMs=0) in kuku.screen-wall across inventory updates, visibility changes, and startup** · 电视墙插件 kuku.screen-wall 在设为暂停（refreshIntervalMs=0）及切回可见/收到设备变更时严格禁止自动抓图刷新

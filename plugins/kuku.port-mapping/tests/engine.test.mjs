@@ -21,3 +21,17 @@ test("validateRuleDraft and formatAddr support TCP and SOCKS5 modes", () => {
   assert.equal(E.isHttpOpenableRule({ mode: "tcp", local_port: 5173, target_port: 5173 }), true);
   assert.equal(E.isHttpOpenableRule({ mode: "socks5", local_port: 10808, target_port: 0 }), false);
 });
+
+test("port-mapping plugin sends rule_id and auto_start and reads rule_id on edit/toggle/delete (fb_929174db)", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const appSrc = fs.readFileSync(path.join(dir, "..", "ui", "app.js"), "utf8");
+
+  assert.match(appSrc, /var ruleId = r\.rule_id \|\| r\.id;/);
+  assert.match(appSrc, /rule_id: ed\.id \|\| undefined,/);
+  assert.match(appSrc, /auto_start: ed\.autoStart !== false,/);
+  assert.doesNotMatch(appSrc, /portMapping\.toggleRule", \{ ruleId: r\.id,/);
+  assert.doesNotMatch(appSrc, /portMapping\.deleteRule", \{ ruleId: r\.id \}/);
+});

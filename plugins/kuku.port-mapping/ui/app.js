@@ -386,6 +386,7 @@
         targetHost: "127.0.0.1",
         targetPort: "8080",
         enabled: true,
+        autoStart: true,
       };
       render();
     });
@@ -435,6 +436,7 @@
     } else {
       allRules.forEach(function (rv) {
         var r = rv.rule || rv;
+        var ruleId = r.rule_id || r.id;
         var st = rv.status || (r.enabled ? "waiting_connection" : "disabled");
         var rc = el("div", "kp-card");
         var headRow = el("div", "kp-card-row");
@@ -447,7 +449,7 @@
         var rWrap = el("div", "kp-topbar-right");
         rWrap.appendChild(
           makeSwitch(Boolean(r.enabled), function (next) {
-            callRpc("portMapping.toggleRule", { ruleId: r.id, enabled: next }).then(function () { return syncPm(); });
+            callRpc("portMapping.toggleRule", { ruleId: ruleId, enabled: next }).then(function () { return syncPm(); });
           })
         );
         headRow.appendChild(rWrap);
@@ -502,7 +504,7 @@
         var edB = el("button", "kp-btn is-sm", t("pm.editBtn"));
         edB.addEventListener("click", function () {
           state.editor = {
-            id: r.id,
+            id: ruleId,
             mode: r.mode || "tcp",
             name: r.name || "",
             bindIp: r.bind_ip || "127.0.0.1",
@@ -510,6 +512,7 @@
             targetHost: r.target_host || "127.0.0.1",
             targetPort: String(r.target_port || "8080"),
             enabled: r.enabled !== false,
+            autoStart: r.auto_start !== false,
           };
           render();
         });
@@ -518,7 +521,7 @@
         var delB = el("button", "kp-btn is-sm is-danger");
         delB.appendChild(iconSvg("trash"));
         delB.addEventListener("click", function () {
-          callRpc("portMapping.deleteRule", { ruleId: r.id }).then(function () { return syncPm(); });
+          callRpc("portMapping.deleteRule", { ruleId: ruleId }).then(function () { return syncPm(); });
         });
         btnBar.appendChild(delB);
         rc.appendChild(btnBar);
@@ -626,7 +629,7 @@
         }
         callRpc("portMapping.upsertRule", {
           rule: {
-            id: ed.id || undefined,
+            rule_id: ed.id || undefined,
             device_id: curDevId,
             name: ed.name.trim() || (v.mode === "socks5" ? "SOCKS5" : "TCP " + v.targetPort),
             mode: v.mode,
@@ -635,6 +638,7 @@
             target_host: v.targetHost,
             target_port: v.targetPort,
             enabled: ed.enabled !== false,
+            auto_start: ed.autoStart !== false,
           },
         })
           .then(function () {

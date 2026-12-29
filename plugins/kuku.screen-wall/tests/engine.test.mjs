@@ -120,3 +120,19 @@ test("computeEffectiveGridColumns and runBoundedPool behave predictably", async 
   });
   assert.ok(peak <= 3);
 });
+
+test("screen-wall render preserves body, folder strip, and dialog scroll positions across auto-refresh (fb_25e69f69)", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const appSrc = fs.readFileSync(path.join(dir, "..", "ui", "app.js"), "utf8");
+
+  assert.match(appSrc, /function captureScrollSnapshot\(\)/);
+  assert.match(appSrc, /function restoreScrollSnapshot\(snap, opts\)/);
+  assert.match(appSrc, /var scrollSnap = captureScrollSnapshot\(\);[\s\S]*?appEl\.textContent = "";/);
+  assert.match(appSrc, /nextBody\.scrollTop = resetBody \? 0 : snap\.bodyScrollTop;/);
+  assert.match(appSrc, /nextFolderList\.scrollLeft = snap\.folderScrollLeft;/);
+  assert.match(appSrc, /nextDialogBody\.scrollTop = snap\.dialogScrollTop;/);
+  assert.match(appSrc, /restoreScrollSnapshot\(scrollSnap, opts\);/);
+});

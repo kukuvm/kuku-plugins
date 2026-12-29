@@ -276,11 +276,11 @@
     return btn;
   }
 
-  function persistConfig(nextCfg) {
+  function persistConfig(nextCfg, renderOpts) {
     state.config = E.normalizeWallConfig(nextCfg);
     callRpc("storage.setJson", { key: "wall_config", value: state.config }).catch(function () {});
     reschedulePolling();
-    render();
+    render(renderOpts);
   }
 
   function toast(msg) {
@@ -509,8 +509,66 @@
     render();
   }
 
-  function render() {
+  function captureScrollSnapshot() {
+    var bodyEl = appEl ? appEl.querySelector(".kw-body") : null;
+    var folderListEl = appEl ? appEl.querySelector(".kw-folders-list") : null;
+    var dialogBodyEl = appEl ? appEl.querySelector(".kw-dialog-body") : null;
+    var searchEl = appEl ? appEl.querySelector('.kw-dialog-body input[type="search"]') : null;
+    var searchFocused = Boolean(searchEl && document.activeElement === searchEl);
+    var docScrollEl = document.scrollingElement || document.documentElement || document.body;
+    return {
+      bodyScrollTop: bodyEl ? bodyEl.scrollTop : 0,
+      bodyScrollLeft: bodyEl ? bodyEl.scrollLeft : 0,
+      folderScrollLeft: folderListEl ? folderListEl.scrollLeft : 0,
+      dialogScrollTop: dialogBodyEl ? dialogBodyEl.scrollTop : 0,
+      winScrollY: typeof window !== "undefined" ? (window.scrollY || (docScrollEl ? docScrollEl.scrollTop : 0) || 0) : 0,
+      searchFocused: searchFocused,
+      searchSelStart: searchFocused && typeof searchEl.selectionStart === "number" ? searchEl.selectionStart : null,
+      searchSelEnd: searchFocused && typeof searchEl.selectionEnd === "number" ? searchEl.selectionEnd : null,
+    };
+  }
+
+  function restoreScrollSnapshot(snap, opts) {
+    if (!appEl || !snap) return;
+    var resetBody = Boolean(opts && opts.resetBodyScroll);
+    var apply = function () {
+      var nextBody = appEl.querySelector(".kw-body");
+      if (nextBody) {
+        nextBody.scrollTop = resetBody ? 0 : snap.bodyScrollTop;
+        nextBody.scrollLeft = resetBody ? 0 : snap.bodyScrollLeft;
+      }
+      var nextFolderList = appEl.querySelector(".kw-folders-list");
+      if (nextFolderList) {
+        nextFolderList.scrollLeft = snap.folderScrollLeft;
+      }
+      var nextDialogBody = appEl.querySelector(".kw-dialog-body");
+      if (nextDialogBody) {
+        nextDialogBody.scrollTop = snap.dialogScrollTop;
+      }
+      if (!resetBody && snap.winScrollY > 0 && typeof window !== "undefined" && typeof window.scrollTo === "function") {
+        window.scrollTo(0, snap.winScrollY);
+      }
+    };
+    apply();
+    if (snap.searchFocused) {
+      var nextSearch = appEl.querySelector('.kw-dialog-body input[type="search"]');
+      if (nextSearch && typeof nextSearch.focus === "function") {
+        try {
+          nextSearch.focus({ preventScroll: true });
+          if (snap.searchSelStart !== null && snap.searchSelEnd !== null && typeof nextSearch.setSelectionRange === "function") {
+            nextSearch.setSelectionRange(snap.searchSelStart, snap.searchSelEnd);
+          }
+        } catch (_e) {}
+      }
+    }
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(apply);
+    }
+  }
+
+  function render(opts) {
     if (!appEl) return;
+    var scrollSnap = captureScrollSnapshot();
     appEl.textContent = "";
 
     var tiles = computeTiles();
@@ -656,7 +714,7 @@
     allPill.appendChild(el("span", "", t("wall.folderAll")));
     allPill.appendChild(el("span", "kw-folder-count", state.config.items.length));
     allPill.addEventListener("click", function () {
-      persistConfig(E.setActiveWallFolder(state.config, null));
+      persistConfig(E.setActiveWallFolder(state.config, null), { resetBodyScroll: true });
     });
     fList.appendChild(allPill);
 
@@ -669,7 +727,7 @@
       pill.appendChild(el("span", "", f.name));
       pill.appendChild(el("span", "kw-folder-count", E.resolveFolderItemCount(state.config, f.id)));
       pill.addEventListener("click", function () {
-        persistConfig(E.setActiveWallFolder(state.config, f.id));
+        persistConfig(E.setActiveWallFolder(state.config, f.id), { resetBodyScroll: true });
       });
       fList.appendChild(pill);
     });
@@ -748,6 +806,7 @@
     if (state.folderDialog) appEl.appendChild(renderFolderDialog());
     if (state.deleteFolderConfirm && folder) appEl.appendChild(renderDeleteFolderDialog(folder));
     if (state.folderAssignItem) appEl.appendChild(renderAssignFolderDialog(state.folderAssignItem));
+    restoreScrollSnapshot(scrollSnap, opts);
   }
 
   function renderTile(tile, caps, folder) {
